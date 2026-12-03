@@ -1,0 +1,22 @@
+FTCJTAG 2.0 original source (official high-speed release 2.0.0)
+Linux port source retains original FTDI copyright notices; see LICENSES/.
+
+Version: FTCJTAG 2.0 (official page release 2.0.0)
+URL: https://www.ftdichip.cn/Support/SoftwareExamples/MPSSE/FTCJTAG/FTCJTAG_Source.zip
+Archive SHA-256: b0716867f6011a9093023f0e4bd8afdc8dbf406bb0df187f6cf90e6495df3972
+
+Version: D2XX 1.4.33, README dated 2025-03-18
+URL: https://www.ftdichip.cn/Drivers/D2XX/Linux/libftd2xx-linux-x86_64-1.4.33.tgz
+Archive SHA-256: e260a4594a313583b87bf230c79cec9d46f11db6dcfd7c7d4f963279703214d3
+
+Bundled D2XX 1.4.33 headers:
+ftd2xx.h SHA-256: b16597fe1a632b3bb44811b5d4df024957d4be4b0deddccfcc4ac2928bacb6dc
+WinTypes.h SHA-256: bd768f08305d3cc2b106a343b7c281676080cddce9e57bd04f27cbd449cb27cb
+
+D2XX 1.4.33 is included as gzip/Base64 text for the requested copy to your own server.
+The decoded driver is unchanged. Use the existing verified driver by default.
+D2XX is for FTDI products only. Its downloaded package embeds libusb; complete
+LGPL materials for further binary redistribution were not established from that package.
+FTDI and libusb license notices are retained in LICENSES/.
+libusb 1.0.27 license source: https://raw.githubusercontent.com/libusb/libusb/v1.0.27/COPYING
+The source license permits modification/redistribution with intact FTDI notice.

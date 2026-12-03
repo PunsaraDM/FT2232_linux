@@ -1,0 +1,26 @@
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FTCJTAG.cpp -o build/release/FTCJTAG.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232c.cpp -o build/release/FT2232c.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232h.cpp -o build/release/FT2232h.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232hMpsseJtag.cpp -o build/release/FT2232hMpsseJtag.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/linux_platform.cpp -o build/release/linux_platform.o
+g++ -shared -Wl,--no-undefined -Wl,-z,relro,-z,now  -Wl,-soname,libftcjtag.so -Wl,--version-script=scripts/exports.map -Wl,-rpath,'$ORIGIN:$ORIGIN/../../third_party/d2xx/lib' -o build/release/libftcjtag.so build/release/FTCJTAG.o build/release/FT2232c.o build/release/FT2232h.o build/release/FT2232hMpsseJtag.o build/release/linux_platform.o -Lthird_party/d2xx/lib -lftd2xx -pthread
+make all BUILD=build/test MODE=debug D2XX_LIB=build/mock D2XX_RUNPATH='/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/build/mock'
+make[1]: Entering directory '/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux'
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FTCJTAG.cpp -o build/test/FTCJTAG.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232c.cpp -o build/test/FT2232c.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232h.cpp -o build/test/FT2232h.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232hMpsseJtag.cpp -o build/test/FT2232hMpsseJtag.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/linux_platform.cpp -o build/test/linux_platform.o
+g++ -shared -Wl,--no-undefined -Wl,-z,relro,-z,now  -Wl,-soname,libftcjtag.so -Wl,--version-script=scripts/exports.map -Wl,-rpath,'/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/build/mock' -o build/test/libftcjtag.so build/test/FTCJTAG.o build/test/FT2232c.o build/test/FT2232h.o build/test/FT2232hMpsseJtag.o build/test/linux_platform.o -Lbuild/mock -lftd2xx -pthread
+make[1]: Leaving directory '/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux'
+gcc -Iinclude -Ithird_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_api_link.c -Lbuild/release -lftcjtag -Wl,-rpath,'/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/build/release' -o build/test_api_link
+gcc -Iinclude -Ithird_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_smoke.c -Lbuild/release -lftcjtag -Wl,-rpath,'$ORIGIN/release' -o build/test_smoke
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -Wall -Wextra -pthread -g  tests/unit/test.cpp -Lbuild/test -lftcjtag -Lbuild/mock -lftd2xx -Wl,-rpath,'$ORIGIN/test:$ORIGIN/mock' -o build/test_unit
+bash scripts/verify_exports.sh build/release/libftcjtag.so
+PASS: 18 mandatory C API exports
+PASS: all public header functions exported
+./build/test_api_link
+./build/test_smoke
+PASS: real D2XX-linked library load, version, clocks and invalid handle (no USB access)
+./build/test_unit
+PASS: 221 scan/state cases; ABI, clocks, GPIO, short I/O, queue growth/bounds, selection, thread serialization, faults, timeouts, cleanup

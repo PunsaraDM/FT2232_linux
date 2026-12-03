@@ -1,0 +1,3806 @@
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Future Technology
+Devices International
+Ltd
+FT2232H
+Dual High Speed USB to
+Multipurpose UART/FIFO IC
+• FT245B-style FIFO interface option with bi-
+The FT2232H is FTDI’s 5th generation of USB
+directional data bus and simple 4 wire
+devices. The FT2232H is a USB 2.0 High Speed
+handshake interface.
+(480 Mb/s) to UART/FIFO IC. It has the capability
+• Highly integrated design includes +1.8 V LDO
+of being configured in a variety of industry
+regulator for VCORE, integrated POR function
+standard serial or parallel interfaces. The FT2232H
+and on chip clock multiplier PLL (12 MHz – 480
+has the following advanced features:
+MHz).
+• Single chip USB to dual serial / parallel ports • Asynchronous serial UART interface option with
+with a variety of configurations. full hardware handshaking and modem
+• Entire USB protocol handled on the chip. No interface signals.
+USB specific firmware programming required. • Fully assisted hardware or X-On / X-Off
+• USB 2.0 High Speed (480 Mbits/Second) and software handshaking.
+Full Speed (12 Mbits/Second) compatible. • UART Interface supports 7/8 bit data, 1/2 stop
+• Dual Multi-Protocol Synchronous Serial Engine bits, and Odd/Even/Mark/Space/No Parity.
+(MPSSE) to simplify synchronous serial protocol • Auto-transmit enable control for RS485 serial
+(USB to JTAG, I2C, SPI or bit-bang) design. applications using TXDEN pin.
+• Dual independent UART or FIFO or MPSSE • Operational configuration mode and USB
+ports. Description strings configurable in external
+• Independent Baud rate generators. EEPROM over the USB interface.
+• RS232/RS422/RS485 UART Transfer Data Rate • Configurable I/O drive strength (4, 8, 12 or 16
+up to 12 Mbaud. (RS232 Data Rate limited by mA) and slew rate.
+external level shifter). • Low operating and USB suspend current.
+• USB to parallel FIFO transfer data rate up to 8 • Supports bus powered, self-powered and high-
+Mbyte/Sec. power bus powered USB configurations.
+• Single channel synchronous FIFO mode for • UHCI/OHCI/EHCI host controller compatible.
+transfers upto 40 Mbytes/Sec. • USB Bulk data transfer mode (512 byte packets
+• CPU-style FIFO interface mode simplifies CPU in High Speed mode).
+interface design. • +1.8 V (chip core) and +3.3 V I/O interfacing
+• MCU host bus emulation mode configuration (+5 V Tolerant).
+option. • Extended -40°C to 85°C industrial operating
+• Fast Opto-Isolated serial interface option. temperature range.
+• FTDI’s royalty-free Virtual Com Port (VCP) and • Compact 64-LD Lead Free LQFP or QFN
+Direct (D2XX) drivers eliminate the package.
+requirement for USB driver development in • Available in compact Pb-free 56 Pin VQFN
+most cases. packages (RoHS compliant).
+• Adjustable receive buffer timeout. • +3.3 V single supply operating voltage range.
+• Option for transmit and receive LED drive • ESD protection for FT2232H IO’s:
+signals on each channel. Human Body Model (HBM) ±2 kV,
+• Enhanced bit-bang Mode interface option with Machine Mode (MM) ±200 V,
+RD# and WR# strobes. Charge Device Model (CDM) ±500 V,
+Latch-up free.
+Neither the whole nor any part of the information contained in, or the product described in this manual, may be adapted, or reproduced
+in any material or electronic form without the prior written consent of the copyright holder. This product and its documentation are
+supplied on an as-is basis and no warranty as to their suitability for any particular purpose is either made or implied. Future Technology
+Devices International Ltd will not accept any claim for damages howsoever arising as a result of use or failure of this product. Your
+statutory rights are not affected. This product or any variant of it is not intended for use in any medical appliance, device, or system in
+which the failure of the product might reasonably be expected to result in personal injury. This document provides preliminary
+information that may be subject to change without notice. No freedom to use patents or other intellectual property rights is implied by
+the publication of this document. Future Technology Devices International Ltd, Unit 1, 2 Seaward Place, Centurion Business Park,
+Glasgow, G41 1HH, United Kingdom.
+Copyright © Future Technology Devices International Limited 1
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+1 Typical Applications
+• Single chip USB to dual channel UART (RS232,
+• Single chip USB to Host Bus Emulation (as
+RS422 or RS485).
+CPU).
+• Single chip USB to dual channel FIFO.
+• PDA to USB data transfer.
+• Single chip USB to dual channel JTAG.
+• USB Smart Card Readers.
+• Single chip USB to dual channel SPI.
+• USB Instrumentation.
+• Single chip USB to dual channel I2C.
+• USB Industrial Control
+• Single chip USB to dual channel Bit-Bang.
+• USB MP3 Player Interface.
+• Single chip USB to dual combination of any of
+• USB FLASH Card Reader / Writers.
+above interfaces.
+• Set Top Box PC - USB interface.
+• Single chip USB to Fast Serial Optic Interface.
+• USB Digital Camera Interface.
+• Single chip USB to CPU target interface (as
+memory), double and independent. • USB Bar Code Readers.
+1.1 Driver Support
+Royalty free VIRTUAL COM PORT (VCP) and D2XX Direct Drivers are available for the following
+Operating Systems (OS):
+• Windows
+• Linux
+• Mac
+• Android (J2xx / D2xx only)
+See the following website link for the full driver support list including OS versions and legacy OS.
+https://ftdichip.com/drivers/
+Virtual COM Port (VCP) drivers cause the USB device to appear as an additional COM port available to
+the PC. Application software can access the USB device in the same way as it would access a standard
+COM port.
+D2XX Direct Drivers allow direct access to the USB device through a DLL. Application software can
+access the USB device through a series of DLL function calls. The functions available are listed in the
+D2XX Programmer's Guide document which is available from the Documents section of our website.
+Please also refer to the Installation Guides webpage for details on how to install the drivers.
+https://ftdichip.com/document/installation-guides/
+The following additional installation guides, application notes and technical notes are also available:
+• AN_108 Command Processor for MPSSE and MCU Host Bus Emulation Modes
+• AN_110 Programmers Guide for High-Speed FTCJTAG DLL
+• AN_113 Interfacing FT2232H Hi-Speed Devices to I2C Bus
+• AN_114 Interfacing FT2232H Hi-Speed Devices to SPI Bus
+• AN_135 MPSSE Basics
+• AN_177 User Guide for LibMPSSE-I2C
+• AN_178 User Guide for LibMPSSE-SPI
+• TN_104 Guide to Debugging Customers Failed Driver Installation
+Copyright © Future Technology Devices International Limited 2
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+1.2 Part Numbers
+Part Number Package
+FT2232HL-xxxx 64 Pin LQFP
+FT2232HQ-xxxx 64 Pin QFN
+FT2232H-56Q-xxxx 56 Pin VQFN
+Note: Packaging code for xxxx is:
+- Reel: Taped and Reel (LQFP =1000 pcs per reel, QFN-64 =4000 pcs per reel, QFN-56 = 3000 pcs per
+reel)
+- Tray: Tray packing, (LQFP =160 pcs per tray, QFN-64 =260 pcs per tray, QFN-56 = 260 pcs per tray)
+Please refer to section 8 for all package mechanical parameters.
+1.3 USB Compliant
+The FT2232H is fully compliant with the USB 2.0 specification and has been given the USB-IF Test-ID
+(TID) 40720019.
+The timing of the rise/fall time of the USB signals is not only dependant on the USB signal drivers, it is
+also dependant system and is affected by factors such as PCB layout, external components and any
+transient protection present on the USB signals. For USB compliance these may require a slight
+adjustment. This timing can be modified through a programmable setting stored in the same external
+EEPROM that is used for the USB descriptors. Timing can also be changed by adding appropriate passive
+components to the USB signals.
+Copyright © Future Technology Devices International Limited 3
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+2 FT2232H Block Diagram
+VCC 3V3 IN 120 MHz
+Bau1d2 R0a MteHz
+ADBUS0
+Generator
+ADBUS1
+ADBUS2
+Dual Port TX
+Buffer ADBUS3
+V1.8OUT 1. L 8 D V O olt 4K Bytes A A D D B B U U S S 4 5
+Regulator
+Dual Port RX ADBUS6
+Buffer MPSSE/ ADBUS7
+4K Bytes Multi-
+purpose ACBUS0
+UART/FIFO
+EECS Controller ACBUS1
+EEPROM ACBUS2
+EESK Interface ACBUS3
+EEDATA ACBUS4
+ACBUS5
+ACBUS6
+ACBUS7
+OSCI
+OSCO
+USBDP USB Protocol Engine PWREN#
+And FIFO Control
+UTMI PHY SUSPEND#
+USBDM
+RREF
+120 MHz
+Bau1d2 R0a MteHz
+BDBUS0
+Generator
+BDBUS1
+BDBUS2
+Dual Port TX
+Buffer BDBUS3
+RESET 4K Bytes BDBUS4
+RESET# Generator BDBUS5
+Dual Port RX BDBUS6
+Buffer MPSSE/ BDBUS7
+4K Bytes Multi-
+TEST purpose BCBUS0
+UART/FIFO
+Controller BCBUS1
+BCBUS2
+BCBUS3
+BCBUS4
+BCBUS5
+BCBUS6
+PWRSAV# /
+BCBUS7
+Figure 2.1 FT2232H Block Diagram
+For a description of each function, please refer to Section 4.
+Copyright © Future Technology Devices International Limited 4
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Table of Contents
+1 Typical Applications ............................................... 2
+1.1 Driver Support ..................................................................... 2
+1.2 Part Numbers ...................................................................... 3
+1.3 USB Compliant ..................................................................... 3
+2 FT2232H Block Diagram ........................................ 4
+3 Device Pin Out and Signal Description ................... 8
+3.1 64-Pin LQFP and QFN Package ............................................ 8
+3.1.1 Schematic Symbol ..................................................................................... 8
+3.1.2 Pin Descriptions ........................................................................................ 8
+3.1.3 Common Pins .......................................................................................... 10
+3.1.4 Configured Pins ....................................................................................... 11
+3.1.4.1 FT2232H pins used in an RS232 Interface .................................................. 11
+3.1.4.2 FT2232H pins used in an FT245 Style Synchronous FIFO Interface ................ 11
+3.1.4.3 FT2232H pins used in an FT245 Style Asynchronous FIFO Interface .............. 12
+3.1.4.4 FT2232H pins used in a Synchronous or Asynchronous Bit-Bang Interface ..... 13
+3.1.4.5 FT2232H pins used in an MPSSE ............................................................... 14
+3.1.4.6 FT2232H Pins used as a Fast Serial Interface ............................................. 15
+3.1.4.7 FT2232H Pins Configured as a CPU-style FIFO Interface .............................. 15
+3.1.4.8 FT2232H Pins Configured as a Host Bus Emulation Interface ........................ 16
+3.2 56-Pin VQFN Package ........................................................ 16
+3.2.1 Schematic Symbol for FT2232H-56Q .......................................................... 17
+3.2.2 Pin Descriptions for FT2232H-56Q ............................................................. 17
+3.2.3 Common Pins for FT2232H-56Q ................................................................ 19
+3.2.4 Configured Pins for FT2232H-56Q .............................................................. 20
+3.2.4.1 FT2232H-56Q pins used in an RS232 interface ........................................... 20
+3.2.4.2 FT2232H-56Q pins used in an FT245 Style Synchronous FIFO Interface ......... 20
+3.2.4.3 FT2232H-56Q pins used in an FT245 Style Asynchronous FIFO Interface ....... 21
+3.2.4.4 FT2232H-56Q pins used in a Synchronous or Asynchronous Bit-Bang Interface
+22
+3.2.4.5 FT2232H-56Q pins used in an MPSSE ........................................................ 23
+3.2.4.6 FT2232H-56Q Pins used as a Fast Serial Interface ...................................... 24
+3.2.4.7 FT2232H-56Q Pins Configured as a CPU-style FIFO Interface........................ 24
+3.2.4.8 FT2232H-56Q Pins Configured as a Host Bus Emulation Interface ................. 24
+4 Function Description ............................................ 26
+4.1 Key Features ..................................................................... 26
+4.2 Functional Block Descriptions ............................................ 26
+4.3 Dual Port FT232 UART Interface Mode Description ............ 28
+Copyright © Future Technology Devices International Limited 5
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+4.3.1 Dual Port RS232 Configuration .................................................................. 28
+4.3.2 Dual Port RS422 Configuration .................................................................. 29
+4.3.3 Dual Port RS485 Configuration .................................................................. 30
+4.4 FT245 Synchronous FIFO Interface Mode Description ....... 31
+4.4.1 FT245 Synchronous FIFO Read Operation ................................................... 32
+4.4.2 FT245 Synchronous FIFO Write Operation ................................................... 32
+4.5 FT245 Asynchronous FIFO Interface Mode Description ..... 32
+4.6 MPSSE Interface Mode Description .................................... 34
+4.6.1 MPSSE Adaptive Clocking ......................................................................... 35
+4.7 MCU Host Bus Emulation Mode .......................................... 35
+4.7.1 MCU Host Bust Emulation Mode Signal Timing – Write Cycle ......................... 36
+4.7.2 MCU Host Bust Emulation Mode Signal Timing – Read Cycle .......................... 37
+4.8 Fast Opto-Isolated Serial Interface Mode Description ....... 38
+4.8.1 Outgoing Fast Serial Data ......................................................................... 39
+4.8.2 Incoming Fast Serial Data......................................................................... 39
+4.8.3 Fast Opto-Isolated Serial Data Interface Example ........................................ 40
+4.9 CPU-Style FIFO Interface Mode Description ...................... 40
+4.10 Synchronous and Asynchronous Bit-Bang Interface Mode
+Description....................................................................................... 42
+4.11 RS232 UART Mode LED Interface Description .................... 44
+4.12 Send Immediate / Wake Up (SIWU#) ............................... 45
+4.13 FT2232H Mode Selection ................................................... 46
+4.13.1 Do I need an EEPROM? ............................................................................ 46
+5 Devices Characteristics and Ratings .................... 47
+5.1 Absolute Maximum Ratings ............................................... 47
+5.2 DC Characteristics ............................................................. 47
+5.3 ESD Tolerance ................................................................... 49
+5.4 Thermal Characteristics ..................................................... 49
+6 FT2232H Configurations ...................................... 50
+6.1 USB Bus Powered Configuration ........................................ 50
+6.2 USB Self Powered Configuration ........................................ 52
+6.3 Oscillator Configuration ..................................................... 54
+7 EEPROM Configuration ......................................... 55
+7.1 Default EEPROM Configuration .......................................... 56
+8 Package Parameters ............................................ 57
+Copyright © Future Technology Devices International Limited 6
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+8.1 FT2232HQ, QFN-64 Package Dimensions ........................... 57
+8.2 FT2232HL, LQFP-64 Package Dimensions .......................... 58
+8.3 FT2232H-56Q, VQFN-56 Package Dimensions ................... 59
+8.4 Solder Reflow Profile ......................................................... 60
+9 Contact Information ............................................ 62
+Appendix A – References ................................................... 63
+Document References ...................................................................... 63
+Acronyms and Abbreviations ............................................................ 63
+Appendix B – List of Figures and Tables ............................. 65
+List of Tables .................................................................................... 65
+List of Figures .................................................................................. 66
+Appendix C – Revision History ........................................... 68
+Copyright © Future Technology Devices International Limited 7
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+3 Device Pin Out and Signal Description
+3.1 64-Pin LQFP and QFN Package
+The 64-pin LQFP and 64-pin QFN have the same pin numbering for specific functions. This pin numbering
+is illustrated in the schematic symbol shown in Figure 3.1.
+3.1.1 Schematic Symbol
+Copyright © Future Technology Devices International Limited 8
+5
+4
+1
+666
+1
+0
+9
+78
+6
+4
+321
+2
+3
+3
+V
+V
+R
+R
+R
+DD
+R
+E
+EEE
+O
+O
+T
+E
+E
+MP
+E
+S
+EEE
+S
+S
+E
+G IN
+G O U
+F
+E T #
+C S
+C L K
+D A T
+C I
+C O
+S T
+T
+A
+10
+AGND
+4
+VPHY
+9
+F
+1
+VPLL
+GND
+T
+5
+GND
+12
+VCORE
+2
+GND
+11
+37
+VCORE
+2
+GND
+15
+64
+VCORE
+3
+GND
+25
+2
+GND
+35
+2 3
+0 1
+V V
+C C
+C C
+I I O O
+H
+G G
+N N
+D D
+4 5 7 1
+42
+L
+VCCIO
+56
+VCCIO
+S
+A D B
+A D B
+A D B
+A D B
+A D B
+A D B
+A D B
+A D B
+A C B
+A C B
+A C B
+A C B
+A C B
+A C B
+A C B
+A C B
+B D B
+B D B
+B D B
+B D B
+B D B
+B D B
+B D B
+B D B
+B C B
+B C B
+B C B
+B C B
+B C B
+B C B
+B C B
+B C B
+P W R
+U S P E
+UUUUUUUU
+UUUUUUUU
+UUUUUUUU
+UUUUUUUU
+EN
+SSSSSSSS
+SSSSSSSS
+SSSSSSSS
+SSSSSSSS
+N
+D
+01234567
+01234567
+01234567
+01234567
+#
+#
+11112222
+22223333
+33444444
+45555555
+63
+67891234
+67890234
+89013456
+82345789
+06
+Figure 3.1 FT2232H Schematic Symbol
+3.1.2 Pin Descriptions
+This section describes the operation of the FT2232H pins for 64-pin LQFP and 64-pin QFN. Both the LQFP
+and the QFN packages have the same function on each pin. The function of many pins is determined by
+the configuration of the FT2232H. The following table details the function of each pin dependent on the
+configuration of the interface. Each of the functions is described in the following table (Note: The
+convention used throughout this document for active low signals is the signal name followed by#). Pins
+marked ** default to tri-stated inputs with an internal 75 KΩ (approx.) pull up resistor to VCCIO.
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+FT2232HL and FT2232HQ (64-pin)
+Pin Pin functions (depends on configuration)
+ASYNC 245 Fast CPU
+Pin Pin 245 ASYNC SYNC Host Bus
+Serial FIFO MPSSE Serial Style
+# Name FIFO Bit-bang Bit-bang Emulation
+(RS232) SYNC interface FIFO
+Channel A
+16 ADBUS0 TXD D0 D0 D0 D0 TCK/SK USES D0 AD0
+17 ADBUS1 RXD D1 D1 D1 D1 TDI/DO CHAN NE D1 AD1
+L B
+18 ADBUS2 RTS# D2 D2 D2 D2 TDO/DI D2 AD2
+19 ADBUS3 CTS# D3 D3 D3 D3 TMS/CS D3 AD3
+21 ADBUS4 DTR# D4 D4 D4 D4 GPIOL0 D4 AD4
+22 ADBUS5 DSR# D5 D5 D5 D5 GPIOL1 D5 AD5
+23 ADBUS6 DCD# D6 D6 D6 D6 GPIOL2 D6 AD6
+24 ADBUS7 RI# D7 D7 D7 D7 GPIOL3 D7 AD7
+26 ACBUS0 TXDEN RXF# RXF# ** ** GPIOH0 CS# A8
+27 ACBUS1 ** TXE# TXE# WRSTB WRSTB GPIOH1 A0 A9
+28 ACBUS2 ** RD# RD# RDS#T B# RDS#T B# GPIOH2 RD# A10
+29 ACBUS3 RXLED# WR# WR# ** ** GPIOH3 WR# A11
+30 ACBUS4 TXLED# SIWUA SIWUA SIWUA SIWUA GPIOH4 Note 1 A12
+32 ACBUS5 ** CLKOUT ** ** ** GPIOH5 ** A13
+33 ACBUS6 ** OE# ** ** ** GPIOH6 ** A14
+34 ACBUS7 ** ** ** ** ** GPIOH7 ** A15
+Channel B
+38 BDBUS0 TXD D0 D0 D0 TCK/SK FSDI D0 CS#
+39 BDBUS1 RXD D1 D1 D1 TDI/DO FSCLK D1 ALE
+40 BDBUS2 RTS# D2 D2 D2 TDO/DI FSDO D2 RD#
+41 BDBUS3 CTS# D3 D3 D3 TMS/CS FSCTS D3 WR#
+43 BDBUS4 DTR# D4 D4 D4 GPIOL0 D4 IORDY
+44 BDBUS5 DSR# D5 D5 D5 GPIOL1 D5 CLKOUT
+45 BDBUS6 DCD# D6 D6 D6 GPIOL2 D6 I/O0
+46 BDBUS7 RI# D7 D7 D7 GPIOL3 D7 I/O1
+48 BCBUS0 TXDEN RXF# ** ** GPIOH0 CS# **
+52 BCBUS1 ** TXE# WRSTB WRSTB GPIOH1 A0 **
+53 BCBUS2 ** RD# RDS#T B# RDS#T B# GPIOH2 RD# **
+54 BCBUS3 RXLED# WR# ** ** GPIOH3 WR# **
+55 BCBUS4 TXLED# SIWUB SIWUB SIWUB GPIOH4 SIWUB Note 1 **
+57 BCBUS5 ** ** ** ** GPIOH5 ** **
+58 BCBUS6 ** ** ** ** GPIOH6 ** **
+59 BCBUS7 PWRSAV PWRSAV PWRSAV PWRSAV PWRSAV GPIOH7 PWRSAV PWRS PWRSAV
+60 PWREN PW#R EN PW#R EN PW#R EN PW#R EN PW#R EN PWREN PW#R EN PAWVR#E PWR#E N#
+SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUNS#P E SUSPEND
+36
+D# D# D# D# D# D# D# D# ND# #
+Configuration memory interface
+63 EECS
+62 EECLK
+61 EEDATA
+Table 3.1 FT2232H Pin Configurations for 64-pin QFN and LQFP package
+Note1: To wake up the USB device in this mode, put ACBUS0 from “High” to “LOW”, set ACBUS1 “High”,
+and put ACBUS3 from “High” to “LOW”. The same also applies on the equivalent Channel B pins
+Note: Initial Pin States - The device will start up as two UART ports. Therefore, pins which are output in
+UART mode will be driving out. If an application uses MPSSE or bit-bang, ensure that any external signals
+do not drive into these pins and cause contention until the application has configured the mode and
+direction of these lines. If a different mode other than UART is set in the EEPROM, the pins will change to
+the selected mode after the device has read the EEPROM.
+Copyright © Future Technology Devices International Limited 9
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+3.1.3 Common Pins
+The operation of the following FT2232H pins are the same regardless of the configured mode:-
+Pin No. Name Type Description
+POWER
+12,37,64 VCORE +1.8 V input. Core supply voltage input.
+Input
+POWER +3.3 V input. I/O interface power supply input. Failure to
+20,31,42,56 VCCIO
+Input connect all VCCIO pins will result in failure of the device.
+POWER +3.3 V input. Internal PHY PLL power supply input. It is
+9 VPLL
+Input recommended that this supply is filtered using an LC filter.
++3.3 V Input. Internal USB PHY power supply input. Note that
+POWER this cannot be connected directly to the USB supply. A +3.3V
+4 VPHY
+Input regulator must be used. It is recommended that this supply is
+filtered using an LC filter.
+POWER
+50 VREGIN +3.3 V Input. Integrated 1.8 V voltage regulator input.
+Input
+POWER +1.8 V Output. Integrated voltage regulator output. Connect to
+49 VREGOUT
+Output VCORE with 3.3 µF filter capacitor.
+POWER
+10 AGND 0 V Analog ground.
+Input
+1,5,11,15, POWER
+GND 0 V Ground input.
+25,35,47,51 Input
+Table 3.2 Power and Ground for 64-pin QFN and LQFP package
+Pin No. Name Type Description
+2 OSCI INPUT Oscillator input.
+3 OSCO OUTPUT Oscillator output.
+Current reference – connect via a 12 KΩ resistor @ 1% to
+6 REF INPUT
+GND.
+7 DM I/O USB Data Signal Minus.
+8 DP I/O USB Data Signal Plus.
+IC test pin – for normal operation should be connected to
+13 TEST INPUT
+GND.
+14 RESET# INPUT Reset input (active low).
+Active low power-enable output.
+PWREN# = 0: Normal operation.
+PWREN# =1: USB SUSPEND mode or device has not been
+60 PWREN# OUTPUT
+configured.
+This can be used by external circuitry to power down logic
+when device is in USB suspend or has not been configured.
+36 SUSPEND# OUTPUT Active low when USB is in suspend mode.
+USB Power Save input. This is an EEPROM configurable option
+used when the FT2232H is used in a self-powered mode and is
+used to prevent forcing current down the USB lines when the
+host or hub is powered off.
+PWRSAV# = 1 : Normal Operation
+PWRSAV# = 0: FT2232H forced into SUSPEND mode.
+59 PWRSAV# INPUT
+PWRSAV# can be connected to GND (via a 10 KΩ resistor)
+and another resistor (e.g. 4K7) connected to the VBUS of the
+USB connector. When this input goes high, then it indicates to
+the FT2232H that it is connected to a host PC. When the host
+or hub is powered down then the FT2232H is held in SUSPEND
+mode.
+Table 3.3 Common Function pins for 64-pin QFN and LQFP package
+Copyright © Future Technology Devices International Limited 10
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Pin No. Name Type Description
+63 EECS I/O EEPROM – Chip Select. Tri-State during device reset.
+EECLK OUTPUT Clock signal to EEPROM. Tri-State during device reset. When
+62
+not in reset, this outputs the EEPROM clock.
+EEDATA I/O EEPROM – Data I/O Connect directly to Data-In of the EEPROM
+and to Data-Out of the EEPROM via a 2.2 K resistor. Also, pull
+61
+Data-Out of the EEPROM to VCC via a 10 K resistor for correct
+operation. Tri-State during device reset.
+Table 3.4 EEPROM Interface Group for 64-pin QFN and LQFP package
+3.1.4 Configured Pins
+The following sections describe the function of the configurable pins referred to in Table 3.1 which is
+determined by how the FT2232H is configured.
+3.1.4.1 FT2232H pins used in an RS232 Interface
+The FT2232H channel A or channel B can be configured as an RS232 interface. When configured in this
+mode, the pins used and the descriptions of the signals are shown in Table 3.5.
+Channel Channel
+A B Name Type RS232 Configuration Description
+Pin No. Pin No.
+16 38 TXD OUTPUT TXD = transmitter output
+17 39 RXD INPUT RXD = receiver input
+18 40 RTS# OUTPUT RTS# = Ready To send handshake output
+19 41 CTS# INPUT CTS# = Clear To Send handshake input
+21 43 DTR# OUTPUT DTR# = Data Transmit Ready modem signaling line
+22 44 DSR# INPUT DSR# = Data Set Ready modem signaling line
+23 45 DCD# INPUT DCD# = Data Carrier Detect modem signaling line
+RI# = Ring Indicator Control Input. When the Remote
+Wake up option is enabled in the EEPROM, taking RI#
+24 46 RI# INPUT
+low can be used to resume the PC USB Host controller
+from suspend. (Also see note 1, 2, 3 in section 4.12)
+TXDEN = (TTL level). For use with RS485 level
+26 48 TXDEN OUTPUT
+converters.
+RXLED = Receive signaling output when data is
+transferred from FT2232H to USB Host. Pulses low
+29 54 RXLED# OUTPUT
+when receiving data (RXD) via USB. This should be
+connected to an LED.
+TXLED = Transmit signaling output when data is
+transferred from USB Host to FT2232H. Pulses low
+30 55 TXLED# OUTPUT
+when transmitting data (TXD) via USB. This should be
+connected to an LED.
+Table 3.5 Channel A and Channel B RS232 Configured Pin Descriptions
+3.1.4.2 FT2232H pins used in an FT245 Style Synchronous FIFO Interface
+The FT2232H only channel A can be configured as a FT245 style synchronous FIFO interface. When
+configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.6. To
+enter this mode the external EEPROM must be set to make port A 245 mode. A software command (Set
+Bit Mode option) is then sent by the application to the FTDI driver to tell the chip to enter single channel
+synchronous FIFO mode. In this mode the ‘B’ channel is not available as all resources have been switched
+onto channel A. In this mode, data is written or read on the rising edge of the CLKOUT.
+Copyright © Future Technology Devices International Limited 11
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Channel
+A Name Type FT245 Configuration Description
+Pin No.
+24,23,22,
+21, D7 to D0 bidirectional FIFO data. This bus is normally input
+ADBUS[7:0] I/O
+19,18,17, unless OE# is low.
+16
+When high, do not read data from the FIFO. When low, there
+is data available in the FIFO which can be read by driving RD#
+low. When in synchronous mode, data is transferred on every
+26 RXF# OUTPUT
+clock that RXF# and RD# are both low. Note that the OE# pin
+must be driven low at least 1 clock period before asserting
+RD# low.
+When high, do not write data into the FIFO. When low, data
+can be written into the FIFO by driving WR# low. When in
+27 TXE# OUTPUT
+synchronous mode, data is transferred on every clock that
+TXE# and WR# are both low.
+Enables the current FIFO data byte to be driven onto D0...D7
+when RD# goes low. The next FIFO data byte (if available) is
+28 RD# INPUT
+fetched from the receive FIFO buffer each CLKOUT cycle until
+RD# goes high.
+Enables the data byte on the D0...D7 pins to be written into
+the transmit FIFO buffer when WR# is low. The next FIFO
+29 WR# INPUT
+data byte is written to the transmit FIFO buffer each CLKOUT
+cycle until WR# goes high.
+60 MHz Clock driven from the chip. All signals should be
+32 CLKOUT OUTPUT
+synchronized to this clock.
+Output enable when low to drive data onto D0-7. This should
+33 OE# INPUT be driven low at least 1 clock period before driving RD# low to
+allow for data buffer turn-around.
+The Send Immediate / WakeUp signal combines two functions
+on a single pin. If USB is in suspend mode (PWREN# = 1) and
+remote wakeup is enabled in the EEPROM, strobing this pin
+low will cause the device to request a resume on the USB Bus.
+Normally, this can be used to wake up the Host PC.
+30 SIWU INPUT During normal operation (PWREN# = 0), if this pin is strobed
+low any data in the device TX buffer will be sent out over USB
+on the next Bulk-IN request from the drivers regardless of the
+pending packet size. This can be used to optimize USB
+transfer speed for some applications. Tie this pin to VCCIO if
+not used. (Also see note 1, 2, 3 in section 4.12)
+Table 3.6 Channel A FT245 Style Synchronous FIFO Configured Pin Descriptions
+For a functional description of this mode, please refer to Section 4.4.
+3.1.4.3 FT2232H pins used in an FT245 Style Asynchronous FIFO Interface
+The FT2232H channel A or channel B can be configured as a FT245 asynchronous FIFO interface. When
+configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.7. To
+enter this mode the external EEPROM must be set to make port A or B or both 245 mode. In this mode,
+data is written or read on the falling edge of the RD# or WR# signals.
+Channel A Channel B
+Name Type FT245 Configuration Description
+Pin No. Pin No.
+Channel A =
+24,23,22,21, 46,45,44,43, ADBUS[7:0] D7 to D0 bidirectional FIFO data. This bus is
+I/O
+19,18,17,16 41,40,39,38 Channel B = normally input unless RD# is low.
+BDBUS[7:0]
+26 48 RXF# OUTPUT When high, do not read data from the FIFO.
+Copyright © Future Technology Devices International Limited 12
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Channel A Channel B
+Name Type FT245 Configuration Description
+Pin No. Pin No.
+When low, there is data available in the FIFO
+which can be read by driving RD# low. When
+RD# goes high again RXF# will always go high
+and only become low again if there is another
+byte to read. During reset this signal pin is tri-
+state, but pulled up to VCCIO via an internal 200
+KΩ resistor.
+When high, do not write data into the FIFO.
+When low, data can be written into the FIFO by
+27 52 TXE# OUTPUT strobing WR# high, then low. During reset this
+signal pin is tri-state, but pulled up to VCCIO via
+an internal 200 KΩ resistor.
+Enables the current FIFO data byte to be driven
+onto D0...D7 when RD# goes low. Fetches the
+28 53 RD# INPUT
+next FIFO data byte (if available) from the
+receive FIFO buffer when RD# goes high.
+Writes the data byte on the D0...D7 pins into
+29 54 WR# INPUT the transmit FIFO buffer when WR# goes from
+high to low.
+The Send Immediate / WakeUp signal combines
+two functions on a single pin. If USB is in
+suspend mode (PWREN# = 1) and remote
+wakeup is enabled in the EEPROM, strobing this
+pin low will cause the device to request a
+resume on the USB Bus. Normally, this can be
+used to wake up the Host PC.
+30 55 SIWU INPUT During normal operation (PWREN# = 0), if this
+pin is strobed low any data in the device TX
+buffer will be sent out over USB on the next
+Bulk-IN request from the drivers regardless of
+the pending packet size. This can be used to
+optimize USB transfer speed for some
+applications. Tie this pin to VCCIO if not used.
+(Also see note 1, 2, 3 in section 4.12)
+Table 3.7 Channel A and Channel B FT245 Style Asynchronous FIFO Configured Pin
+Descriptions
+3.1.4.4 FT2232H pins used in a Synchronous or Asynchronous Bit-Bang Interface
+The FT2232H channel A or channel B can be configured as a synchronous or asynchronous bit-bang
+interface. Bit-bang mode is a special FTDI FT2232H device mode that changes the 8 IO lines on either (or
+both) channels into an 8 bit bi-directional data bus. There are two types of bit-bang modes: synchronous
+and asynchronous.
+When configured in any bit-bang mode, the pins used and the descriptions of the signals are shown in
+Table 3.8.
+Channel A Channel B
+Name Type Configuration Description
+Pin No. Pin No.
+Channel A =
+24,23,22,21, 46,45,44,43, ADBUS[7:0] D7 to D0 bidirectional Bit-Bang
+I/O
+19,18,17,16 41,40,39,38 Channel B = parallel I/O data pins
+BDBUS[7:0]
+Write strobe, active low output
+indicates when new data has been
+27 52 WRSTB# OUTPUT
+written to the I/O pins from the
+Host PC (via the USB interface).
+Read strobe, this output rising
+edge indicates when data has
+28 53 RDSTB# OUTPUT
+been read from the parallel I/O
+pins and sent to the Host PC (via
+Copyright © Future Technology Devices International Limited 13
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Channel A Channel B
+Name Type Configuration Description
+Pin No. Pin No.
+the USB interface).
+The Send Immediate / WakeUp
+signal combines two functions on a
+single pin. If USB is in suspend
+mode (PWREN# = 1) and remote
+wakeup is enabled in the EEPROM,
+strobing this pin low will cause the
+device to request a resume on the
+USB Bus. Normally, this can be
+used to wake up the Host PC.
+During normal operation (PWREN#
+30 55 SIWU INPUT
+= 0), if this pin is strobed low any
+data in the device TX buffer will be
+sent out over USB on the next
+Bulk-IN request from the drivers
+regardless of the pending packet
+size. This can be used to optimize
+USB transfer speed for some
+applications. Tie this pin to VCCIO
+if not used. (Also see note 1, 2, 3
+in section 4.12)
+Table 3.8 Channel A and Channel B Synchronous or Asynchronous Bit-Bang Configured Pin
+Descriptions
+For a functional description of this mode, please refer to Section 4.10.
+3.1.4.5 FT2232H pins used in an MPSSE
+The FT2232H channel A and channel B, each have a Multi-Protocol Synchronous Serial Engine (MPSSE).
+Each MPSSE can be independently configured to a number of industry standard serial interface protocols
+such as JTAG, I2C or SPI, or it can be used to implement a proprietary bus protocol. For example, it is
+possible to use one of the FT2232H’s channels to connect to an SRAM configurable FPGA such as supplied
+by Altera or Xilinx. The FPGA device would normally be un-configured (i.e. have no defined function) at
+power-up. Application software on the PC could use the MPSSE to download configuration data to the
+FPGA over USB. This data would define the hardware function on power up. The other FT2232H channel
+would be available for another function. Alternatively each MPSSE can be used to control a number of
+GPIO pins. When configured in this mode, the pins used and the descriptions of the signals are shown
+Table 3.9.
+Channel Channel
+A B Name Type MPSSE Configuration Description
+Pin No. Pin No.
+Clock Signal Output. For example:
+16 38 TCK/SK OUTPUT JTAG – TCK, Test interface clock
+SPI – SK, Serial Clock
+Serial Data Output. For example:
+17 39 TDI/DO OUTPUT JTAG – TDI, Test Data Input
+SPI – DO
+Serial Data Input. For example:
+18 40 TDO/DI INPUT JTAG – TDO, Test Data output
+SPI – DI, Serial Data Input
+Output Signal Select. For example:
+19 41 TMS/CS OUTPUT JTAG – TMS, Test Mode Select
+SPI – CS, Serial Chip Select
+21 43 GPIOL0 I/O General Purpose input/output
+22 44 GPIOL1 I/O General Purpose input/output
+23 45 GPIOL2 I/O General Purpose input/output
+24 46 GPIOL3 I/O General Purpose input/output
+Copyright © Future Technology Devices International Limited 14
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Channel Channel
+A B Name Type MPSSE Configuration Description
+Pin No. Pin No.
+26 48 GPIOH0 I/O General Purpose input/output
+27 52 GPIOH1 I/O General Purpose input/output
+28 53 GPIOH2 I/O General Purpose input/output
+29 54 GPIOH3 I/O General Purpose input/output
+30 55 GPIOH4 I/O General Purpose input/output
+32 57 GPIOH5 I/O General Purpose input/output
+33 58 GPIOH6 I/O General Purpose input/output
+34 59 GPIOH7 I/O General Purpose input/output
+Table 3.9 Channel A and Channel B MPSSE Configured Pin Descriptions
+For a functional description of this mode, please refer to Section 4.6.
+3.1.4.6 FT2232H Pins used as a Fast Serial Interface
+The FT2232H channel B can be configured for use with high-speed optical bi-directional isolated serial
+data transfer: Fast Serial Interface. (Not available on channel A). A proprietary FTDI protocol designed to
+allow galvanic isolated devices to communicate synchronously with the FT2232H using just 4 signal wires
+(over two dual opto-isolators), and two power lines. The peripheral circuitry controls the data transfer
+rate in both directions, whilst maintaining full data integrity. Maximum USB full speed data rates can be
+achieved. Both ‘A’ and ‘B’ channels can communicate over the same 4 wire interface if desired.
+When configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.10.
+Channel B Fast Serial Interface Configuration
+Name Type
+Pin No. Description
+38 FSDI INPUT Fast serial data input.
+Fast serial clock input.
+39 FSCLK INPUT Clock input to FT2232H chip to clock data in
+or out.
+40 FSDO OUTPUT Fast serial data output.
+Fast serial Clear To Send signal output.
+41 FSCTS OUTPUT Driven low to indicate that the chip is ready
+to send data
+Table 3.10 Channel B Fast Serial Interface Configured Pin Descriptions
+For a functional description of this mode, please refer to Section 4.8.
+3.1.4.7 FT2232H Pins Configured as a CPU-style FIFO Interface
+The FT2232H channel A or channel B can be configured in a CPU-style FIFO interface mode which allows
+a CPU to interface to USB via the FT2232H. This mode is enabled in the external EEPROM.
+When configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.11.
+Channel A Channel B Fast Serial Interface Configuration
+Name Type
+Pin No. Pin No. Description
+24,23,22, 46,45,44,4 Channel A =
+21, 3, ADBUS[7:0]
+I/O D7 to D0 bidirectional data bus
+19,18,17, 41,40,39,3 Channel B =
+16 8 BDBUS[7:0]
+26 48 CS# INPUT Active low chip select input
+27 52 A0 INPUT Address bit A0
+28 53 RD# INPUT Active Low FIFO Read input
+29 54 WR# INPUT Active Low FIFO Write input
+Copyright © Future Technology Devices International Limited 15
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Table 3.11 Channel A and Channel B CPU-style FIFO Interface Configured Pin Descriptions
+For a functional description of this mode, please refer to Section 4.9.
+3.1.4.8 FT2232H Pins Configured as a Host Bus Emulation Interface
+The FT2232H can be used to combine channel A and channel B to be configured as a host bus emulation
+interface mode which emulates a standard 8048 or 8051 MCU host.
+When configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.12
+Fast Serial Interface Configuration
+Name Type
+Pin No. Description
+24,23,22,21
+ADBUS[7:0] Multiplexed bidirectional Address/Data bus AD7 to
+, I/O
+AD0
+19,18,17,16
+34,33,32,30
+OUTPUT
+, A[15:8] Extended Address A15 to A8
+29,28,27,26
+OUTPUT
+38 CS# Active low chip select device during Read or Write.
+OUTPUT
+39 ALE Positive pulse to latch the address
+OUTPUT Active low read output.
+40 RD#
+Active low write output. (Data is setup before
+OUTPUT
+41 WR# WR# goes low, and is held after WR# goes high)
+Extends the time taken to perform a Read or
+INPUT
+43 IORDY Write operation if driven low. Pull up to VCORE if
+not being used.
+Master clock. Outputs the clock signal being used
+44 CLKOUT OUTPUT
+by the configured interface.
+I/O MPSSE mode instructions to set / clear or read the
+high byte of data can be used with this pin. Please
+refer to application note AN_108 Command
+45 I/O0
+Processor For MPSSE and MCU Host Bus
+Emulation Modes for operation of these
+instructions.
+I/O MPSSE mode instructions to set / clear or read the
+high byte of data can be used with this pin. In
+addition this pin has instructions which will make
+the controller wait until it is high, or wait until it is
+low. This can be used to connect to an IRQ pin of
+a peripheral chip. The FT2232H will wait for the
+46 I/O1
+interrupt, and then read the device, and pass the
+answer back to the host PC. I/O1 must be held in
+input mode if this option is used. Please refer to
+application note AN_108 Command Processor For
+MPSSE and MCU Host Bus Emulation Modes for
+operation of these instructions.
+Table 3.12 Channel A and Channel B Host Bus Emulation Interface Configured Pin Descriptions
+For a functional description of this mode, please refer to Section 4.7.
+3.2 56-Pin VQFN Package
+The 56-pin VQFN with lower pin count and small size package is also available for FT2232H. The
+differences exist on power/ground and pin number for each pin. The part number is as FT2232H-56Q to
+distinguish from the 64-pin package type. All the functions are supported in the 56-pin VQFN package.
+The pin numbering is illustrated in the schematic symbol shown in Figure 3.2.
+Copyright © Future Technology Devices International Limited 16
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+3.2.1 Schematic Symbol for FT2232H-56Q
+Figure 3.2 FT2232H-56Q Schematic Symbol
+3.2.2 Pin Descriptions for FT2232H-56Q
+This section describes the operation of the FT2232H-56Q pins for 56-pin VQFN package. The function of
+many pins is determined by the configuration of the FT2232H-56Q. The following table details the
+function of each pin dependent on the configuration of the interface. Each of the functions is described in
+Copyright © Future Technology Devices International Limited 17
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Table 3.13. (Note: The convention used throughout this document for active low signals is the signal
+name followed by#). Pins marked ** default to tri-stated inputs with an internal 75 KΩ (approx.) pull up
+resistor to VCCIO.
+FT2232H-56Q
+Pin Pin functions (depends on configuration)
+Fast Host
+ASYNC 245 CPU
+Pin Pin 245 ASYNC SYNC Serial Bus
+Serial FIFO MPSSE Style
+# Name FIFO Bit-bang Bit-bang interfac Emulati
+(RS232) SYNC FIFO
+e on
+Channel A
+12 ADBUS0 TXD D0 D0 D0 D0 TCK/SK USES D0 AD0
+13 ADBUS1 RXD D1 D1 D1 D1 TDI/DO CHAN NE D1 AD1
+L B
+14 ADBUS2 RTS# D2 D2 D2 D2 TDO/DI D2 AD2
+15 ADBUS3 CTS# D3 D3 D3 D3 TMS/CS D3 AD3
+17 ADBUS4 DTR# D4 D4 D4 D4 GPIOL0 D4 AD4
+18 ADBUS5 DSR# D5 D5 D5 D5 GPIOL1 D5 AD5
+19 ADBUS6 DCD# D6 D6 D6 D6 GPIOL2 D6 AD6
+20 ADBUS7 RI# D7 D7 D7 D7 GPIOL3 D7 AD7
+22 ACBUS0 TXDEN RXF# RXF# ** ** GPIOH0 CS# A8
+23 ACBUS1 ** TXE# TXE# WRSTB WRSTB GPIOH1 A0 A9
+24 ACBUS2 ** RD# RD# RDS#T B# RDS#T B# GPIOH2 RD# A10
+25 ACBUS3 RXLED# WR# WR# ** ** GPIOH3 WR# A11
+26 ACBUS4 TXLED# SIWUA SIWUA SIWUA SIWUA GPIOH4 Note 1 A12
+27 ACBUS5 ** CLKOUT ** ** ** GPIOH5 ** A13
+28 ACBUS6 ** OE# ** ** ** GPIOH6 ** A14
+29 ACBUS7 ** ** ** ** ** GPIOH7 ** A15
+Channel B
+32 BDBUS0 TXD D0 D0 D0 TCK/SK FSDI D0 CS#
+33 BDBUS1 RXD D1 D1 D1 TDI/DO FSCLK D1 ALE
+34 BDBUS2 RTS# D2 D2 D2 TDO/DI FSDO D2 RD#
+35 BDBUS3 CTS# D3 D3 D3 TMS/CS FSCTS D3 WR#
+37 BDBUS4 DTR# D4 D4 D4 GPIOL0 D4 IORDY
+38 BDBUS5 DSR# D5 D5 D5 GPIOL1 D5 CLKOUT
+39 BDBUS6 DCD# D6 D6 D6 GPIOL2 D6 I/O0
+40 BDBUS7 RI# D7 D7 D7 GPIOL3 D7 I/O1
+42 BCBUS0 TXDEN RXF# ** ** GPIOH0 CS# **
+46 BCBUS1 ** TXE# WRSTB WRSTB GPIOH1 A0 **
+47 BCBUS2 ** RD# RDS#T B# RDS#T B# GPIOH2 RD# **
+48 BCBUS3 RXLED# WR# ** ** GPIOH3 WR# **
+49 BCBUS4 TXLED# SIWUB SIWUB SIWUB GPIOH4 SIWUB Note 1 **
+51 BCBUS5 ** ** ** ** GPIOH5 ** **
+52 BCBUS6 ** ** ** ** GPIOH6 ** **
+53 BCBUS7 PWRSAV PWRSAV PWRSAV PWRSAV PWRSAV GPIOH7 PWRSAV PWRSAV PWRSAV
+54 PWREN PW#R EN PW#R EN PW#R EN PW#R EN PW#R EN PWREN PW#R EN PW#R EN PW#R EN
+SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN SUS#P EN
+30
+D# D# D# D# D# D# D# D# D# D#
+Configuration memory interface
+1 EECS
+56 EECLK
+55 EEDATA
+Table 3.13 FT2232H Pin Configurations for 56-pin VQFN package
+Copyright © Future Technology Devices International Limited 18
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Note1: To wake up the USB device in this mode, put ACBUS0 from “High” to “LOW”, set ACBUS1 “High”,
+and put ACBUS3 from “High” to “LOW”. The same also applies on the equivalent Channel B pins.
+NOTE: Initial Pin States - The device will start up as two UART ports. Therefore pins which are output in
+UART mode will be driving out. If an application uses MPSSE or bit-bang, ensure that any external signals
+do not drive into these pins and cause contention until the application has configured the mode and
+direction of these lines. If a different mode other than UART is set in the EEPROM, the pins will change to
+the selected mode after the device has read the EEPROM.
+3.2.3 Common Pins for FT2232H-56Q
+The operation of the following FT2232H-56Q pins are the same regardless of the configured mode:-
+Pin No. Name Type Description
+POWER
+2,31 VCORE +1.8 V input. Core supply voltage input.
+Input
+POWER +3.3 V input. I/O interface power supply input. Failure to connect
+16,36,50 VCCIO
+Input all VCCIO pins will result in failure of the device.
+POWER +3.3 V input. Internal PHY PLL power supply input. It is
+9 VPLL
+Input recommended that this supply is filtered using an LC filter.
++3.3 V Input. Internal USB PHY power supply input. Note that this
+POWER cannot be connected directly to the USB supply. A +3.3 V
+5 VPHY
+Input regulator must be used. It is recommended that this supply is
+filtered using an LC filter.
+POWER
+44 VREGIN +3.3 V Input. Integrated 1.8 V voltage regulator input.
+Input
+POWER +1.8 V Output. Integrated voltage regulator output. Connect to
+43 VREGOUT
+Output VCORE with 3.3 µF filter capacitor.
+POWER
+21,41,45 GND 0V Ground input.
+Input
+Table 3.14 Power and Ground for 56-pin VQFN package
+Pin No. Name Type Description
+3 OSCI INPUT Oscillator input.
+4 OSCO OUTPUT Oscillator output.
+6 REF INPUT Current reference – connect via a 12 KΩ resistor @ 1% to GND.
+7 DM I/O USB Data Signal Minus.
+8 DP I/O USB Data Signal Plus.
+10 TEST INPUT IC test pin – for normal operation should be connected to GND.
+11 RESET# INPUT Reset input (active low).
+Active low power-enable output.
+PWREN# = 0: Normal operation.
+PWREN# =1: USB SUSPEND mode or device has not been
+54 PWREN# OUTPUT
+configured.
+This can be used by external circuitry to power down logic when
+device is in USB suspend or has not been configured.
+30 SUSPEND# OUTPUT Active low when USB is in suspend mode.
+USB Power Save input. This is an EEPROM configurable option
+used when the FT2232H is used in a self-powered mode and is
+used to prevent forcing current down the USB lines when the host
+or hub is powered off.
+PWRSAV# = 1 : Normal Operation
+53 PWRSAV# INPUT PWRSAV# = 0: FT2232H forced into SUSPEND mode.
+PWRSAV# can be connected to GND (via a 10 KΩ resistor) and
+another resistor (e.g. 4K7) connected to the VBUS of the USB
+connector. When this input goes high, then it indicates to the
+FT2232H that it is connected to a host PC. When the host or hub
+is powered down then the FT2232H is held in SUSPEND mode.
+Table 3.15 Common Function pins for 56-pin VQFN package
+Copyright © Future Technology Devices International Limited 19
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Pin No. Name Type Description
+1 EECS I/O EEPROM – Chip Select. Tri-State during device reset.
+EECLK OUTPUT Clock signal to EEPROM. Tri-State during device reset. When not in
+56
+reset, this outputs the EEPROM clock.
+EEDATA I/O EEPROM – Data I/O Connect directly to Data-In of the EEPROM and to
+Data-Out of the EEPROM via a 2.2 K resistor. Also, pull Data-Out of the
+55
+EEPROM to VCC via a 10 K resistor for correct operation. Tri-State
+during device reset.
+Table 3.16 EEPROM Interface Group for 56-pin VQFN package
+3.2.4 Configured Pins for FT2232H-56Q
+The following sections describe the function of the configurable pins referred to Table 3.13 which is
+determined by how the FT2232H is configured.
+3.2.4.1 FT2232H-56Q pins used in an RS232 interface
+The FT2232H-56Q channel A or channel B can be configured as an RS232 interface. When configured in
+this mode, the pins used and the descriptions of the signals are shown in Table 3.17.
+Channel A Channel B
+Name Type RS232 Configuration Description
+Pin No. Pin No.
+12 32 TXD OUTPUT TXD = transmitter output
+13 33 RXD INPUT RXD = receiver input
+14 34 RTS# OUTPUT RTS# = Ready To send handshake output
+15 35 CTS# INPUT CTS# = Clear To Send handshake input
+17 37 DTR# OUTPUT DTR# = Data Transmit Ready modem signaling line
+18 38 DSR# INPUT DSR# = Data Set Ready modem signaling line
+19 39 DCD# INPUT DCD# = Data Carrier Detect modem signaling line
+RI# = Ring Indicator Control Input. When the Remote
+Wake up option is enabled in the EEPROM, taking RI#
+20 40 RI# INPUT
+low can be used to resume the PC USB Host controller
+from suspend. (Also see Note 1, 2, 3 in section 4.12)
+TXDEN = (TTL level). For use with RS485 level
+22 42 TXDEN OUTPUT
+converters.
+RXLED = Receive signaling output when data is
+transferred from FT2232H to USB Host. Pulses low
+25 48 RXLED# OUTPUT
+when receiving data (RXD) via USB. This should be
+connected to an LED.
+TXLED = Transmit signaling output when data is
+transferred from USB Host to FT2232H. Pulses low
+26 49 TXLED# OUTPUT
+when transmitting data (TXD) via USB. This should be
+connected to an LED.
+Table 3.17 Channel A and Channel B RS232 Configured Pin Descriptions for FT2232H-56Q
+3.2.4.2 FT2232H-56Q pins used in an FT245 Style Synchronous FIFO Interface
+The FT2232H-56Q only channel A can be configured as a FT245 style synchronous FIFO interface. When
+configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.18. To
+enter this mode the external EEPROM must be set to make port A 245 mode. A software command (Set
+Bit Mode option) is then sent by the application to the FTDI driver to tell the chip to enter single channel
+synchronous FIFO mode. In this mode the ‘B’ channel is not available as all resources have been switched
+onto channel A. In this mode, data is written or read on the rising edge of the CLKOUT.
+Channel A
+Name Type FT245 Configuration Description
+Pin No.
+20,19,18,17
+ADBUS[7:0 D7 to D0 bidirectional FIFO data. This bus is normally input
+, I/O
+] unless OE# is low.
+15,14,13,12
+22 RXF# OUTPUT When high, do not read data from the FIFO. When low, there is
+Copyright © Future Technology Devices International Limited 20
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Channel A
+Name Type FT245 Configuration Description
+Pin No.
+data available in the FIFO which can be read by driving RD#
+low. When in synchronous mode, data is transferred on every
+clock that RXF# and RD# are both low. Note that the OE# pin
+must be driven low at least 1 clock period before asserting RD#
+low.
+When high, do not write data into the FIFO. When low, data
+can be written into the FIFO by driving WR# low. When in
+23 TXE# OUTPUT
+synchronous mode, data is transferred on every clock that
+TXE# and WR# are both low.
+Enables the current FIFO data byte to be driven onto D0...D7
+when RD# goes low. The next FIFO data byte (if available) is
+24 RD# INPUT
+fetched from the receive FIFO buffer each CLKOUT cycle until
+RD# goes high.
+Enables the data byte on the D0...D7 pins to be written into the
+transmit FIFO buffer when WR# is low. The next FIFO data
+25 WR# INPUT
+byte is written to the transmit FIFO buffer each CLKOUT cycle
+until WR# goes high.
+60 MHz Clock driven from the chip. All signals should be
+27 CLKOUT OUTPUT
+synchronized to this clock.
+Output enable when low to drive data onto D0-7. This should
+28 OE# INPUT be driven low at least 1 clock period before driving RD# low to
+allow for data buffer turn-around.
+The Send Immediate / WakeUp signal combines two functions
+on a single pin. If USB is in suspend mode (PWREN# = 1) and
+remote wakeup is enabled in the EEPROM, strobing this pin low
+will cause the device to request a resume on the USB Bus.
+Normally, this can be used to wake up the Host PC.
+26 SIWU INPUT During normal operation (PWREN# = 0), if this pin is strobed
+low any data in the device TX buffer will be sent out over USB
+on the next Bulk-IN request from the drivers regardless of the
+pending packet size. This can be used to optimize USB transfer
+speed for some applications. Tie this pin to VCCIO if not used.
+(Also see note 1, 2, 3 in section 4.12)
+Table 3.18 Channel A FT245 Style Synchronous FIFO Configured Pin Descriptions for FT2232H-
+56Q
+For a functional description of this mode, please refer to Section 4.4.
+3.2.4.3 FT2232H-56Q pins used in an FT245 Style Asynchronous FIFO Interface
+The FT223-56Q channel A or channel B can be configured as a FT245 asynchronous FIFO interface. When
+configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.19. To
+enter this mode the external EEPROM must be set to make port A or B or both 245 mode. In this mode,
+data is written or read on the falling edge of the RD# or WR# signals.
+Channel A Channel B
+Name Type FT245 Configuration Description
+Pin No. Pin No.
+Channel A =
+20,19,18,17, 40,39,38,37, ADBUS[7:0] D7 to D0 bidirectional FIFO data. This bus is
+I/O
+15,14,13,12 35,34,33,32 Channel B = normally input unless RD# is low.
+BDBUS[7:0]
+When high, do not read data from the FIFO.
+When low, there is data available in the FIFO
+which can be read by driving RD# low. When
+RD# goes high again RXF# will always go high
+22 42 RXF# OUTPUT
+and only become low again if there is another
+byte to read. During reset this signal pin is tri-
+state, but pulled up to VCCIO via an internal 200
+KΩ resistor.
+23 46 TXE# OUTPUT When high, do not write data into the FIFO.
+Copyright © Future Technology Devices International Limited 21
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Channel A Channel B
+Name Type FT245 Configuration Description
+Pin No. Pin No.
+When low, data can be written into the FIFO by
+strobing WR# high, then low. During reset this
+signal pin is tri-state, but pulled up to VCCIO via
+an internal 200 KΩ resistor.
+Enables the current FIFO data byte to be driven
+onto D0...D7 when RD# goes low. Fetches the
+24 47 RD# INPUT
+next FIFO data byte (if available) from the
+receive FIFO buffer when RD# goes high.
+Writes the data byte on the D0...D7 pins into
+25 48 WR# INPUT the transmit FIFO buffer when WR# goes from
+high to low.
+The Send Immediate / WakeUp signal combines
+two functions on a single pin. If USB is in
+suspend mode (PWREN# = 1) and remote
+wakeup is enabled in the EEPROM, strobing this
+pin low will cause the device to request a
+resume on the USB Bus. Normally, this can be
+used to wake up the Host PC.
+26 49 SIWU INPUT During normal operation (PWREN# = 0), if this
+pin is strobed low any data in the device TX
+buffer will be sent out over USB on the next
+Bulk-IN request from the drivers regardless of
+the pending packet size. This can be used to
+optimize USB transfer speed for some
+applications. Tie this pin to VCCIO if not used.
+(Also see note 1, 2, 3 in section 4.12)
+Table 3.19 Channel A and Channel B FT245 Style Asynchronous FIFO Configured Pin
+Descriptions for FT2232H-56Q
+3.2.4.4 FT2232H-56Q pins used in a Synchronous or Asynchronous Bit-Bang
+Interface
+The FT2232H-56Q channel A or channel B can be configured as a synchronous or asynchronous bit-bang
+interface. Bit-bang mode is a special FTDI FT2232H device mode that changes the 8 IO lines on either (or
+both) channels into an 8 bit bi-directional data bus. There are two types of bit-bang modes: synchronous
+and asynchronous. When configured in any bit-bang mode, the pins used and the descriptions of the
+signals are shown in Table 3.20.
+Channel A Channel B
+Name Type Configuration Description
+Pin No. Pin No.
+20,19,18,17, 40,39,38,37, Channel A = ADBUS[7:0] D7 to D0 bidirectional Bit-Bang parallel
+I/O
+15,14,13,12 35,34,33,32 Channel B = BDBUS[7:0] I/O data pins
+Write strobe, active low output
+indicates when new data has been
+23 46 WRSTB# OUTPUT
+written to the I/O pins from the Host
+PC (via the USB interface).
+Read strobe, this output rising edge
+indicates when data has been read
+24 47 RDSTB# OUTPUT
+from the parallel I/O pins and sent to
+the Host PC (via the USB interface).
+The Send Immediate / WakeUp signal
+combines two functions on a single pin.
+If USB is in suspend mode (PWREN# =
+1) and remote wakeup is enabled in
+26 49 SIWU INPUT the EEPROM, strobing this pin low will
+cause the device to request a resume
+on the USB Bus. Normally, this can be
+used to wake up the Host PC.
+During normal operation (PWREN# =
+Copyright © Future Technology Devices International Limited 22
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Channel A Channel B
+Name Type Configuration Description
+Pin No. Pin No.
+0), if this pin is strobed low any data in
+the device TX buffer will be sent out
+over USB on the next Bulk-IN request
+from the drivers regardless of the
+pending packet size. This can be used
+to optimize USB transfer speed for
+some applications. Tie this pin to
+VCCIO if not used. (Also see note 1, 2,
+3 in section 4.12)
+Table 3.20 Channel A and Channel B Synchronous or Asynchronous Bit-Bang Configured Pin
+Descriptions for FT2232H-56Q
+For a functional description of this mode, please refer to Section 4.10.
+3.2.4.5 FT2232H-56Q pins used in an MPSSE
+The FT2232H-56Q channel A and channel B, each have a Multi-Protocol Synchronous Serial Engine
+(MPSSE). Each MPSSE can be independently configured to a number of industry standard serial interface
+protocols such as JTAG, I2C or SPI, or it can be used to implement a proprietary bus protocol. For
+example, it is possible to use one of the FT2232H’s channels to connect to an SRAM configurable FPGA
+such as supplied by Altera or Xilinx. The FPGA device would normally be un-configured (i.e. have no
+defined function) at power-up. Application software on the PC could use the MPSSE to download
+configuration data to the FPGA over USB. This data would define the hardware function on power up. The
+other FT2232H channel would be available for another function. Alternatively each MPSSE can be used to
+control a number of GPIO pins. When configured in this mode, the pins used and the descriptions of the
+signals are shown Table 3.21.
+Channel A Channel B
+Name Type MPSSE Configuration Description
+Pin No. Pin No.
+Clock Signal Output. For example:
+12 32 TCK/SK OUTPUT JTAG – TCK, Test interface clock
+SPI – SK, Serial Clock
+Serial Data Output. For example:
+13 33 TDI/DO OUTPUT JTAG – TDI, Test Data Input
+SPI – DO
+Serial Data Input. For example:
+14 34 TDO/DI INPUT JTAG – TDO, Test Data output
+SPI – DI, Serial Data Input
+Output Signal Select. For example:
+15 35 TMS/CS OUTPUT JTAG – TMS, Test Mode Select
+SPI – CS, Serial Chip Select
+17 37 GPIOL0 I/O General Purpose input/output
+18 38 GPIOL1 I/O General Purpose input/output
+19 39 GPIOL2 I/O General Purpose input/output
+20 40 GPIOL3 I/O General Purpose input/output
+22 42 GPIOH0 I/O General Purpose input/output
+23 46 GPIOH1 I/O General Purpose input/output
+24 47 GPIOH2 I/O General Purpose input/output
+25 48 GPIOH3 I/O General Purpose input/output
+26 49 GPIOH4 I/O General Purpose input/output
+27 51 GPIOH5 I/O General Purpose input/output
+28 52 GPIOH6 I/O General Purpose input/output
+29 53 GPIOH7 I/O General Purpose input/output
+Table 3.21 Channel A and Channel B MPSSE Configured Pin Descriptions for FT2232H-56Q
+For a functional description of this mode, please refer to Section 4.6.
+Copyright © Future Technology Devices International Limited 23
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+3.2.4.6 FT2232H-56Q Pins used as a Fast Serial Interface
+The FT2232H-56Q channel B can be configured for use with high-speed optical bi-directional isolated
+serial data transfer: Fast Serial Interface. (Not available on channel A). A proprietary FTDI protocol
+designed to allow galvanic isolated devices to communicate synchronously with the FT2232H-56Q using
+just 4 signal wires (over two dual opto-isolators), and two power lines. The peripheral circuitry controls
+the data transfer rate in both directions, whilst maintaining full data integrity. Maximum USB full speed
+data rates can be achieved. Both ‘A’ and ‘B’ channels can communicate over the same 4 wire interface if
+desired.
+When configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.22.
+Channel B Fast Serial Interface Configuration
+Name Type
+Pin No. Description
+32 FSDI INPUT Fast serial data input.
+Fast serial clock input.
+33 FSCLK INPUT Clock input to FT2232H chip to clock data in or
+out.
+34 FSDO OUTPUT Fast serial data output.
+Fast serial Clear To Send signal output.
+35 FSCTS OUTPUT Driven low to indicate that the chip is ready to
+send data
+Table 3.22 Channel B Fast Serial Interface Configured Pin Descriptions for FT2232H-56Q
+For a functional description of this mode, please refer to Section 4.8.
+3.2.4.7 FT2232H-56Q Pins Configured as a CPU-style FIFO Interface
+The FT2232H-56Q channel A or channel B can be configured in a CPU-style FIFO interface mode which
+allows a CPU to interface to USB via the FT2232H-56Q. This mode is enabled in the external EEPROM.
+When configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.23.
+Channel A Channel B Fast Serial Interface Configuration
+Name Type
+Pin No. Pin No. Description
+40,39,38,3 Channel A =
+20,19,18,17
+7, ADBUS[7:0]
+, I/O D7 to D0 bidirectional data bus
+35,34,33,3 Channel B =
+15,14,13,12
+2 BDBUS[7:0]
+22 42 CS# INPUT Active low chip select input
+23 46 A0 INPUT Address bit A0
+24 47 RD# INPUT Active Low FIFO Read input
+25 48 WR# INPUT Active Low FIFO Write input
+Table 3.23 Channel A and Channel B CPU-style FIFO Interface Configured Pin Descriptions for
+FT2232H-56Q
+For a functional description of this mode, please refer to Section 4.9.
+3.2.4.8 FT2232H-56Q Pins Configured as a Host Bus Emulation Interface
+The FT2232H-56Q can be used to combine channel A and channel B to be configured as a host bus
+emulation interface mode which emulates a standard 8048 or 8051 MCU host.
+When configured in this mode, the pins used and the descriptions of the signals are shown in Table 3.24.
+Copyright © Future Technology Devices International Limited 24
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Pin No. Fast Serial Interface Configuration
+Name Type
+Description
+20,19,18,17
+ADBUS[7:0] Multiplexed bidirectional Address/Data bus AD7 to
+, I/O
+AD0
+15,14,13,12
+29,28,27,26
+, A[15:8] OUTPUT Extended Address A15 to A8
+25,24,23,22
+32 CS# OUTPUT Active low chip select device during Read or Write.
+33 ALE OUTPUT Positive pulse to latch the address
+Active low read output.
+34 RD# OUTPUT
+Active low write output. (Data is setup before
+35 WR# OUTPUT WR# goes low, and is held after WR# goes high)
+Extends the time taken to perform a Read or
+37 IORDY INPUT Write operation if driven low. Pull up to VCORE if
+not being used.
+Master clock. Outputs the clock signal being used
+38 CLKOUT OUTPUT
+by the configured interface.
+MPSSE mode instructions to set / clear or read the
+high byte of data can be used with this pin. Please
+refer to application note AN_108 Command
+39 I/O0 I/O
+Processor For MPSSE and MCU Host Bus
+Emulation Modes for operation of these
+instructions.
+MPSSE mode instructions to set / clear or read the
+high byte of data can be used with this pin. In
+addition this pin has instructions which will make
+the controller wait until it is high, or wait until it is
+low. This can be used to connect to an IRQ pin of
+a peripheral chip. The FT2232H will wait for the
+40 I/O1 I/O
+interrupt, and then read the device, and pass the
+answer back to the host PC. I/O1 must be held in
+input mode if this option is used. Please refer to
+application note AN_108 Command Processor For
+MPSSE and MCU Host Bus Emulation Modes for
+operation of these instructions.
+Table 3.24 Channel A and Channel B Host Bus Emulation Interface Configured Pin Descriptions
+for FT2232H-56Q
+For a functional description of this mode, please refer to Section 4.7.
+Copyright © Future Technology Devices International Limited 25
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+4 Function Description
+The FT2232H USB 2.0 High Speed (480 Mb/s) to UART/FIFO is one of FTDI’s 5th generation of ICs. It has
+the capability of being configured in a variety of industry standard serial or parallel interfaces.
+The FT2232H has two independent configurable interfaces. Each interface can be configured as UART,
+FIFO, JTAG, SPI, I2C or bit-bang mode with independent baud rate generators. In addition to these, the
+FT2232H supports a host bus emulation mode, a CPU-Style FIFO mode and a fast opto-isolated serial
+interface mode.
+4.1 Key Features
+USB High Speed to Dual Interface. The FT2232H is a USB 2.0 High Speed (480 Mbits/s) to dual
+independent flexible and configurable parallel/serial interfaces.
+Functional Integration. The FT2232H integrates a USB protocol engine which controls the physical
+Universal Transceiver Macrocell Interface (UTMI) and handles all aspects of the USB 2.0 High Speed
+interface. The FT222H includes an integrated +1.8 V Low Drop-Out (LDO) regulator and 12 MHz to 480
+MHz PLL. It also includes 4 kbytes Tx and Rx data buffers per interface. The FT2232H effectively
+integrates the entire USB protocol on a chip with no firmware required.
+MPSSE. Multi-Purpose Synchronous Serial Engines (MPSSE), capable of speeds up to 30 Mbits/s,
+provides flexible synchronous interface configurations.
+Data Transfer rate. The FT2232H supports a data transfer rate up to 12 Mbaud when configured as an
+RS232/RS422/RS485 UART interface or greater than 25 Mbytes/second over a synchronous parallel FIFO
+interface. Please note the FT2232H does not support the baud rates of 7 Mbaud 9 Mbaud, 10 Mbaud and
+11 Mbaud.
+Latency Timer. This is really a feature of the driver and is used to as a timeout to flush short packets of
+data back to the PC. The default is 16 ms, but it can be altered between 0ms and 255 ms. At 0 ms
+latency you get a packet transfer on every high speed microframe.
+4.2 Functional Block Descriptions
+Dual Multi-Purpose UART/FIFO Controllers. The FT2232H has two independent UART/FIFO
+Controllers. These control the UART data, 245 FIFO data, opto isolation (Fast Serial) or control the Bit-
+Bang mode if selected by SETUP command. Each Multi-Purpose UART/FIFO Controller also contains an
+MPSSE (Multi-Protocol Synchronous Serial Engine) which can be used independently of each other. Using
+this MPSSE, the Multi-Purpose UART/FIFO Controller can be configured, under software command, to
+have 1 MPSSE + 1 UART / 245 FIFO (each UART / 245 can be set to Bit Bang mode to gain extra I/O if
+required) or 2 MPSSE.
+USB Protocol Engine and FIFO control. The USB Protocol Engine controls and manages the interface
+between the UTMI PHY and the FIFOs of the chip. It also handles power management and the USB
+protocol specification.
+Dual Port FIFO TX Buffer (4 Kbytes per interface). Data from the Host PC is stored in these buffers
+to be used by the Multi-purpose UART/FIFO controllers. This is controlled by the USB Protocol Engine and
+FIFO control block.
+Dual Port FIFO RX Buffer (4 Kbytes per interface). Data from the Multi-purpose UART/FIFO
+controllers is stored in these blocks to be sent back to the Host PC when requested. This is controlled by
+the USB Protocol Engine and FIFO control block.
+RESET Generator. The integrated Reset Generator Cell provides a reliable power-on reset to the device
+internal circuitry at power up. The RESET# input pin allows an external device to reset the FT2232H.
+RESET# should be tied to VCCIO (+3.3 V) if not being used.
+Independent Baud Rate Generators. The Baud Rate Generators provides an x16 or an x10 clock input
+to the UART’s from a 120 MHz reference clock and consists of a 14 bit pre-scaler and 4 register bits which
+provide fine tuning of the baud rate (used to divide by a number plus a fraction). This determines the
+Baud Rate of the UART which is programmable from 183 baud to 12 million baud. The FT2232H does not
+Copyright © Future Technology Devices International Limited 26
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+support the baud rates of 7 Mbaud 9 Mbaud, 10 Mbaud, and 11 Mbaud.
+See application note AN232B-05 Configuring FT232R, FT2232 and FT232BM Baud Rates for more details.
++1.8 V LDO Regulator. The +1.8 V LDO regulator generates the +1.8 V for the core and the USB
+transceiver cell. Its input (VREGIN) must be connected to a +3.3 V external power source. It is also
+recommended to add an external filtering capacitor to the VREGIN. There is no direct connection from the
++1.8 V output (VREGOUT) and the internal functions of the FT2232H. The PCB must be routed to connect
+VREGOUT to the pins that require the +1.8 V including VCORE.
+UTMI PHY. The Universal Transceiver Macrocell Interface (UTMI) physical interface cell. This block
+handles the Full speed / High Speed SERDES (serialise – deserialise) function for the USB TX/RX data. It
+also provides the clocks for the rest of the chip. A 12 MHz crystal should be connected to the OSCI and
+OSCO pins. A 12 KΩ resistor should be connected between REF and GND on the PCB.
+The UTMI PHY functions include:
+• Supports 480 Mbit/s “High Speed” (HS)/ 12 Mbit/s “Full Speed” (FS), FS Only and “Low Speed”
+(LS)
+• SYNC/EOP generation and checking
+• Data and clock recovery from serial stream on the USB.
+• Bit-stuffing/unstuffing; bit stuff error detection.
+• Manages USB Resume, Wake Up and Suspend functions.
+• Single parallel data clock output with on-chip PLL to generate higher speed serial data clocks.
+EEPROM Interface. When used without an external EEPROM the FT2232H defaults to a USB to dual
+asynchronous serial port device. Adding an external 93C46 (93C56 or 93C66) EEPROM allows each of the
+chip’s channels to be independently configured as a serial UART (RS232 mode), parallel FIFO (245) mode
+or fast serial (opto isolation). The external EEPROM can also be used to customise the USB VID, PID,
+Serial Number, Product Description Strings and Power Descriptor value of the FT2232H for OEM
+applications. Other parameters controlled by the EEPROM include Remote Wake Up, Soft Pull Down on
+Power-Off and I/O pin drive strength.
+The EEPROM should be a 16 bit wide configuration such as a Microchip 93LC46B or equivalent capable of
+a 1 Mbit/s clock rate at VCC = +3.00 V to 3.6 V. The EEPROM is programmable in-circuit over USB using
+a utility program called FT_PROG. This allows a blank part to be soldered onto the PCB and programmed
+as part of the manufacturing and test process.
+If no EEPROM is connected (or the EEPROM is blank), the FT2232H will default to dual serial ports. The
+device uses its built-in default VID (0403), PID (6010) Product Description and Power Descriptor Value.
+In this case, the device will not have a serial number as part of the USB descriptor.
+Copyright © Future Technology Devices International Limited 27
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+4.3 Dual Port FT232 UART Interface Mode Description
+The FT2232H can be configured in similar UART modes as the FTDI FT232 devices. The following
+examples illustrate how to configure the FT2232H with an RS232, RS422 or RS485 interface. The FT2232
+can be configured as a mixture of these interfaces.
+4.3.1 Dual Port RS232 Configuration
+Figure 4.1 illustrates how the FT2232H can be configured with an RS232 UART interface. This can be
+repeated for channel B to provide a dual RS232, but has been omitted for clarity.
+Copyright © Future Technology Devices International Limited 28
+G
+100nF
+ND
+VBUS 1 D- 2 D+ 3 G ND 4
+0Ω
+CS 1 O RG 6
+D 3 SCL 2 G ND 5
+100nF
+G ND
+G ND
+10K
+VCC
+6 Q 4C39 DU
++3.3V
++3.3V
+LDO +3.3V
+Vin Vout G ND
+G ND
++3.3V
+10K 10K
++3.3V
+8 2.2K
+4 7
+G ND
++1.8V +1.8V +1.8V +3.3V +3.3V +3.3V +3.3V
+100nF 100nF 100nF 100nF 100nF 100nF 100nF
+4.7uF 4.7uF 100nF 100nF
+G ND G ND G ND G ND G ND G ND G ND
++3.3V +1.8V G ND G ND G ND G ND
+2 7 4 0 1 2 6 1 3 6 2 3 4 5 4 9 +3.3V
+TTL_TxD1 E E E O O O O Y L VREG IN ADBUS0 R R R H 50 16 L I I I I TTL_RxD1 C C C C O O O P P ADBUS1 C C C C V V C C C 17 V V V V V TTL_RTS1 V V V 8 VREG O UT ADBUS2 .1 49 18 TTL_CTS1 + 100nF ADBUS3 19 TTL_DTR1 ADBUS4 3.3u F 21 TTL_DSR1 ADBUS522
+TTL_DCD1 ADBUS6 23 TTL_RI1 G ND G ND ADBUS724
+ACBUS0 26 DM ACBUS127 7 DP ACBUS2 28 8 RxD_LED ACBUS3 29 TxD_LED REF ACBUS4 30 6 1K ACBUS5 32 +3.3V RESET# ACBUS6 33 14
+ACBUS7 34 12K
+BDBUS0 38 BDBUS1 39 BDBUS2 40 G ND BDBUS3 41 BDBUS4 43
+BDBUS5 44 BDBUS6 45 BDBUS7 46 EECS
+EECS 63 EECLK BCBUS0 EECLK 62 48 EEDATA BCBUS1 EEDATA 61 52 BCBUS2 53 BCBUS3 54 O SCI BCBUS4 55 2
+BCBUS5 57
+BCBUS6 12M H z 58 BCBUS7 59
+O SCO 3 PW REN PW REN# D SUSPEND 60 1 3 D D D D D D D D N SUSPEND# TEST N N N N N N N N G 13 36 G G G G G G G G A
+1 5 0 1 5 5 5 7 1 1 1 1 2 3 4 5 27pF 27pF
+G ND G ND G ND
+LED1
+220 TxD_LED +3.3V
+LED2
+220 RxD_LED +3.3V
++3.3V 100nF G ND 100nF 100nF 100nF 28 26 C1+ VCC
+24 C1- V+ 27 1 C2+ M AX3241EUI 2 C2-
+TTL_TxD1 14 TxD1
+9 13 TTL_RTS1 RTS1 10 12 TTL_DTR1 DTR1 11 21
+20
+TTL_RxD1 RxD1 19 4 18 TTL_CTS1 CTS1 5 TTL_DCD1 17 DCD1
+6 TTL_DSR1 16 DSR1 7
+15 TTL_RI1 RI1 8 23 PW REN# Suspend SH DN 22 25 G ND V-3 G ND
+DCD1 DSR1 RxD1
+RTS1 TxD1
+CTS1 DTR1 RI1 G ND
+100nF G ND
+CO N1 RS232-A 162738495
+11
+10
+Figure 4.1 RS232 Configuration
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+4.3.2 Dual Port RS422 Configuration
+Figure 4.2 illustrates how the FT2232H can be configured as a dual RS422 interface.
+Figure 4.2 Dual RS422 Configuration
+In this case both channel A and channel B are configured as UART operating at TTL levels and a level
+converter device (full duplex RS485 transceiver) is used to convert the TTL level signals from the
+FT2232H to RS422 levels. The PWREN# signal is used to power down the level shifters such that they
+operate in a low quiescent current when the USB interface is in suspend mode.
+Copyright © Future Technology Devices International Limited 29
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+4.3.3 Dual Port RS485 Configuration
+Figure 4.3 illustrates how the FT2232H can be configured as a dual RS485 interface.
+Figure 4.3 Dual RS485 Configuration
+In this case both channel A and channel B are configured as RS485 operating at TTL levels and a level
+converter device (half duplex RS485 transceiver) is used to convert the TTL level signals from the
+FT232H to RS485 levels. It has separate enables on both the transmitter and receiver. With RS485, the
+transmitter is only enabled when a character is being transmitted from the UART. The TXDEN pins on the
+FT2232H are provided for exactly that purpose, and so the transmitter enables are wired to the TXDEN’s.
+The receiver enable is active low, so it is wired to the PWREN# pin to disable the receiver when in USB
+suspend mode.
+RS485 is a multi-drop network – i.e. many devices can communicate with each other over a single two
+wire cable connection. The RS485 cable requires to be terminated at each end of the cable. Links are
+provided to allow the cable to be terminated if the device is physically positioned at either end of the
+cable.
+Copyright © Future Technology Devices International Limited 30
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+In this example the data transmitted by the FT2232H is also received by the device that is transmitting.
+This is a common feature of RS485 and requires the application software to remove the transmitted data
+from the received data stream. With the FT2232H it is possible to do this entirely in hardware – simply
+modify the schematic so that RXD of the FT2232H is the logical OR of the level converter device receiver
+output with TXDEN using an HC32 or similar logic gate.
+4.4 FT245 Synchronous FIFO Interface Mode Description
+When channel A is configured in an FT245 Synchronous FIFO interface mode the IO timing of the signals
+used are shown in
+Figure 4.4, which shows details for read and write accesses. The timings are shown in Table 4.1.
+Note that only a read or a write cycle can be performed at any one time. Data is read or written on the
+rising edge of the CLKOUT clock.
+Figure 4.4 FT245 Synchronous FIFO Interface Signal Waveforms
+Name Minimum Typical Maximum Units Description
+t1 16.67 16.67 ns CLKOUT period
+Copyright © Future Technology Devices International Limited 31
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Name Minimum Typical Maximum Units Description
+t2 7.5 8.33 9.17 ns CLKOUT high period
+t3 7.5 8.33 9.17 ns CLKOUT low period
+t4 1 7.15 ns CLKOUT to RXF#
+t5 1 7.15 ns CLKOUT to read DATA valid
+t6 1 7.15 ns OE# to read DATA valid
+t7 8 16.67 ns OE# setup time
+t8 0 ns OE# hold time
+RD# setup time to CLKOUT (RD# low
+t9 8 16.67 ns afterOE# low)
+t10 0 ns RD# hold time
+t11 1 7.15 ns CLKOUT TO TXE#
+t12 8 16.67 ns Write DATA setup time
+t13 0 ns Write DATA hold time
+WR# setup time to CLKOUT (WR# low after
+t14 8 16.67 ns TXE# low)
+t15 0 ns WR# hold time
+Table 4.1 FT245 Synchronous FIFO Interface Signal Timings
+This single channel mode uses a synchronous interface to get high data transfer speeds. The chip drives a
+60 MHz CLKOUT clock for the external system to use.
+Note that Asynchronous FIFO mode must be selected on both channels before selecting the Synchronous
+FIFO mode in software.
+4.4.1 FT245 Synchronous FIFO Read Operation
+A read operation is started when the chip drives RXF# low. The external system can then drive OE# low
+to turn around the data bus drivers before acknowledging the data with the RD# signal going low. The
+first data byte is on the bus after OE# is low. The external system can burst the data out of the chip by
+keeping RD# low or it can insert wait states in the RD# signal. If there is more data to be read it will
+change on the clock following RD# sampled low. Once all the data has been consumed, the chip will drive
+RXF# high. Any data that appears on the data bus, after RXF# is high, is invalid and should be ignored.
+4.4.2 FT245 Synchronous FIFO Write Operation
+A write operation can be started when TXE# is low. WR# is brought low when the data is valid. A burst
+operation can be done on every clock providing TXE# is still low. The external system must monitor TXE#
+and its own WR# to check that data has been accepted. Both TXE# and WR# must be low for data to be
+accepted.
+4.5 FT245 Asynchronous FIFO Interface Mode Description
+The FT2232H can be configured as a dual channel asynchronous FIFO interface. This mode is similar to
+the synchronous FIFO interface with the exception that the data is written to or read from the FIFO on
+the falling edge of the WR# or RD# signals.
+This mode does not provide a CLKOUT signal and it does not expect an OE# input signal. The following
+diagrams illustrate the asynchronous FIFO mode timing.
+Copyright © Future Technology Devices International Limited 32
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Figure 4.5 FT245 asynchronous FIFO Interface READ Signal Waveforms
+Figure 4.6 FT245 asynchronous FIFO Interface WRITE Signal Waveforms
+Name Minimum Typical Maximum Units Description
+t1 1 14 ns RD# inactive to RX#
+t2 49 ns RXF# inactive after RD# cycle
+t3 1 14 ns RD# to DATA
+t4 30 ns RD# active pulse width
+t5 0 ns RD# active after RXF#
+t6 1 14 ns WR# active to TXE# inactive
+t7 49 ns TXE# inactive after WR# cycle
+t8 5 ns DATA to WR# active setup time
+t9 5 ns DATA hold time after WR# goes active
+t10 30 ns WR# active pulse width
+t11 0 ns WR# active after TXE#
+Table 4.2 Asynchronous FIFO Timings (based on standard drive level outputs)
+Copyright © Future Technology Devices International Limited 33
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+4.6 MPSSE Interface Mode Description
+MPSSE Mode is designed to allow the FT2232H to interface efficiently with synchronous serial protocols
+such as JTAG, I2C and SPI Bus. It can also be used to program SRAM based FPGA’s over USB. The
+MPSSE interface is designed to be flexible so that it can be configured to allow any synchronous serial
+protocol (industry standard or proprietary) to be implemented using the FT2232H. MPSSE is available on
+channel A and channel B.
+MPSSE is fully configurable, and is programmed by sending commands down the data stream. These can
+be sent individually or more efficiently in packets. MPSSE is capable of a maximum sustained data rate of
+30 Mbits/s.
+When a channel is configured in MPSSE mode, the IO timing and signals used are shown in Figure 4.7
+and Table 4.3 These show timings for CLKOUT=30MHz. CLKOUT can be divided internally to be provide a
+slower clock.
+Figure 4.7 MPSSE Signal Waveforms
+Name Minimum Typical Maximum Units Description
+t1 33.33 ns CLKOUT period
+t2 15 16.67 ns CLKOUT high period
+t3 15 16.67 ns CLKOUT low period
+t4 1 7.15 ns CLKOUT to TDI/DO delay
+t5 0 ns TDO/DI hold time
+t6 11 ns TDO/DI setup time
+Table 4.3 MPSSE Signal Timings
+MPSSE mode is enabled using Set Bit Bang Mode driver command. A hex value of 2 will enable it, and a
+hex value of 0 will reset the device. See application note AN2232-02 Bit Mode Functions for the FT2232
+for more details and examples.
+The MPSSE command set is fully described in application note AN_108 Command Processor for MPSSE
+and MCU Host Bus Emulation Modes.
+The following additional application notes are available for configuring the MPSSE:
+• AN_110 Programmers Guide for High-Speed FTCJTAG DLL.pdf
+• AN_177 User Guide for LibMPSSE-I2C
+• AN_178 User Guide for LibMPSSE-SPI
+Copyright © Future Technology Devices International Limited 34
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+4.6.1 MPSSE Adaptive Clocking
+Adaptive clocking is a new MPSSE feature added to the FT2232H MPSSE engine.
+The mode is effectively handshaking the CLK signal with a return clock RTCK. This is a technique used by
+ARM processors.
+The FT2232H will assert the CLK line and wait for the RTCK to be returned from the target device to
+GPIOL3 line before changing the TDO (data out line).
+TDO
+TCK
+GPIOL3
+RTCK
+ARM CPU
+FT2232H
+Figure 4.8 Adaptive Clocking Interconnect
+Copyright © Future Technology Devices International Limited 35
+R
+T
+T
+D
+C
+T C
+O
+K
+K
+T D O ce hd ag ne g e
+o
+s o
+f T C
+n fa
+K
+llin g
+Figure 4.9: Adaptive Clocking waveform
+Adaptive clocking is not enabled by default.
+See: AN_108 Command Processor for MPSSE and MCU Host Bus Emulation Modes
+4.7 MCU Host Bus Emulation Mode
+MCU host bus emulation mode uses both of the FT2232H’s A and B channel interfaces to make the chip
+emulate a standard 8048/8051 MCU host bus. This allows peripheral devices for these MCU families to be
+directly connected to USB via the FT2232H.
+The lower 8 bits (AD7 to AD0) is a multiplexed Address / Data bus. A15 to A8 provide upper (extended)
+addresses. There are 4 basic operations:-
+1) Read (does not change A15 to A8)
+2) Read Extended (changes A15 to A8)
+3) Write (does not change A15 to A8)
+4) Write Extended (changes A15 to A8)
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+MCU Host Bus Emulation mode is enabled using Set Bit Bang Mode driver command. A hex value of 8 will
+enable it, and a hex value of 0 will reset the device. The FT2232H operates in the same way as the
+FT2232D. See application note AN2232-02 Bit Mode Functions for the FT2232 for more details and
+examples.
+The MCU Host Bus Emulation Mode command set is fully described in application note AN_108 Command
+Processor for MPSSE and MCU Host Bus Emulation Modes.
+When MCU Host Bus Emulation mode is enabled the IO signal lines on both channels work together and
+the pins are configured as described in Table 3.12. The following sections give some details of the read
+and write cycle waveforms and timings. The CLKOUT output clock can operate up to 60 MHz.
+In Host Bus Emulation mode the clock divisor has no effect. The clock divisor is used for serial data and is
+a different part of the MPSSE block. In host bus emulation the 60MHz clock is always output and does not
+change with any commands.
+4.7.1 MCU Host Bust Emulation Mode Signal Timing – Write Cycle
+Figure 4.10 MCU Host Bus Emulation Mode Signal Waveforms – write cycle
+Div by Number of clock cycles for Write
+5 On Off Description
+IORDY Low High Low High
+t1 6 6 2 2 A15-8 to AD7-0
+t2 3 3 1 1 AD7-0 to ALE
+t3 10 5 2 1 ALE width
+t4 2 2 2 2 ALE to Address not Valid
+t5 13 3 1 1 AD7-0 Data Valid to WRn
+t6 10 5 6 1 WRn width
+t7 1 1 1 1 WRn inactive to CSn inactive
+t8 1 1 1 1 CSn inactive to AD7-0 not valid
+Table 4.4 MCU Host Bus Emulation Mode Signal Timings – write cycle
+When Div By 5 is on the device will return 2 bytes when doing a read. When it is off the device will return 1
+byte when doing a read. The clock period is 16.67 ns so most devices would need the Div By 5 to be set on.
+IORDY can be held low permanently to extend all cycles.
+Copyright © Future Technology Devices International Limited 36
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+4.7.2 MCU Host Bust Emulation Mode Signal Timing – Read Cycle
+Figure 4.11 MCU Host Bus Emulation Mode Signal Waveforms – read cycle
+Div by Number of clock cycles for Read
+5 On Off Description
+IORDY Low High Low High
+t1 6 6 2 2 A15-8 to AD7-0
+t2 3 3 1 1 AD7-0 to ALE
+t3 10 5 2 1 ALE width
+t4 2 5 2 1 ALE to Address not Valid
+t5 13 0 1 0 Address not Valid to RDn active
+t6 10 10 6 2 RDn active
+t7 1 1 1 1 RDn inactive to CSn inactive
+Table 4.5 MCU Host Bus Emulation Mode Signal Timings– read cycle
+When Div By 5 is on the device will return 2 bytes when doing a read. When it is off the device will return
+1 byte when doing a read. The clock period is 16.67 ns so most devices would need the Div By 5 to be
+set on. IORDY can be held low permanently to extend all cycles.
+An example of the MCU Host Emulation Interface enabling a USB interface to CAN Bus using a CANBus
+Controller is shown in Figure 4.12.
+Copyright © Future Technology Devices International Limited 37
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Figure 4.12 MCU Host Emulation Example using a CANBus Controller
+4.8 Fast Opto-Isolated Serial Interface Mode Description
+Fast Opto-Isolated Serial Interface Mode provides a method of communicating with an external device
+over USB using 4 wires that can have opto-isolators in their path, thus providing galvanic isolation
+between systems. If either channel A or channel B is enabled in Fast Opto-Isolated Serial mode then the
+pins on channel B are switched to the fast serial interface configuration. The I/O interface for fast serial
+mode is always on channel B, even if both channels are being used in this mode. An address bit is used
+to determine the source or destination channel of the data. It therefore makes sense to always use at
+least channel B or both for fast serial mode, but not A own its own.
+Fast serial mode is enabled by setting the appropriate bits in the external EEPROM. The fast serial mode
+can be held in reset by setting a bit value of 10 using the Set Bit Bang Mode command. While this bit is
+set the device is held reset – data can be sent to the device, but it will not be sent out by the device until
+the device is enabled again. This is done by sending a bit value of 0 using the set bit mode command.
+See application note AN2232-02 Bit Mode Functions for the FT2232 for more details and examples.
+When either Channel B or both Channel A and B are configured in Fast Opto-Isolated Serial Interface
+mode the IO timing of the signals used are shown in Figure 4.13 and the timings are shown in Table 4.6.
+Figure 4.13 Fast Opto-Isolated Serial Interface Signal Waveforms
+Copyright © Future Technology Devices International Limited 38
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Name Minimum Typical Maximum Units Description
+t1 5 ns FSD O/FSC TS hold time
+ns
+t2 5 FSD O/FSC TS setup time
+ns
+t3 5 FSDI hold time
+ns
+t4 10 FSDI Setup Time
+ns
+t5 10 FSCLK low
+ns
+t6 10 FSCLK high
+ns
+t7 20 FSCLK Period
+Table 4.6 Fast Opto-Isolated Serial Interface Signal Timings
+4.8.1 Outgoing Fast Serial Data
+To send fast serial data out of the FT2232H, the external device must drive the FSCLK clock. If the
+FT2232H has data ready to send, it will drive FSDO output low to indicate the start bit. It will not do this
+if it is currently receiving data from the external device. This is illustrated in Figure 4.14.
+Copyright © Future Technology Devices International Limited 39
+F
+F
+S
+S
+C
+D
+L
+O
+K
+S
+0ta
+rt
+B it
+D 0 D 1 D 2
+D a
+D
+ta
+3
+B its
+D
+- L
+4
+S B firs
+D
+t
+5 D 6 D 7 SS R C E
+o u rc
+B it
+e
+Figure 4.14 Fast Opto-Isolated Serial Interface Output Data
+Notes:
+1. The first bit output (Start bit) is always 0.
+2. FSDO is always sent LSB first.
+3. The last serial bit output is the source bit (SRCE). It indicates which channel the data has come
+from. A ‘0’ means that it has come from Channel A, a ‘1’ means that it has come from Channel B.
+4. If the target device is unable to accept the data when it detects the START bit, it should stop the
+FSCLK until it can accept the data.
+4.8.2 Incoming Fast Serial Data
+An external device is allowed to send data into the FT2232H if FSCTS is high. On receipt of a zero START
+bit on FSDI, the FT2232H will drop FSCTS on the next positive clock edge. The data from bits 0 to 7 are
+then clocked in (LSB first). The last bit (DEST) determines where the data will be written to. The data can
+be sent to either channel A or to channel B. If DEST= ‘0’, the data is sent to channel A, (assuming
+channel A is enabled for fast serial mode, otherwise the data is sent to channel B). If DEST= ‘1’ the data
+is sent to channel B, (assuming channel B is enabled for fast serial mode, otherwise the data will go to
+channel A. (Either channel A, channel B or both channels must be enabled as fast serial mode or the
+function is disabled). This is illustrated in Figure 4.15.
+FSCTS
+FSCLK
+FSDI 0 D0 D1 D2 D3 D4 D5 D6 D7 DEST
+Start Destination
+Bit Data Bits - LSB first Bit
+Figure 4.15 Fast Opto-Isolated Serial Interface Input Data
+Notes:
+1. The first bit input (Start bit) is always 0.
+2. FSDI is always received LSB first.
+3. The last received serial bit is the destination bit (DEST).It indicates which channel the data should
+go to. A ‘0’ means that it should go to channel A, a ‘1’ means that it should go to channel B.
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+4. The target device should ensure that CTS is high before it sends data. CTS goes low after data bit
+0 (D0) and stays low until the chip can accept more data.
+4.8.3 Fast Opto-Isolated Serial Data Interface Example
+The following example, Figure 4.16 , shows two Agilent HCPL-2430 (see the semiconductor section at
+www.agilent.com) high speed opto-couplers used to optically isolate an external device which
+interfaced to USB using the FT2232H. In this example VCC5V is the USB VBUS supply and VCCE is the
+supply to the external device.
+Care must be taken with the voltage used to power the photo-LED’s. It must be the same voltage as that
+the FT2232H I/Os are driving to, or the LED’s may be permanently on. Limiting resistors should be fitted
+in the lines that drive the diodes. The outputs of the opto-couplers are open-collector and require a pull-
+up resistor.
+VCC5V Cable
+VCCE
+FT2232H 8 HCPL-2430 1
+1K 1K
+FSDI 7 2 470R DI
+3
+6 CLK
+FSCLK
+470R
+5
+4
+VCCE
+VCC5V
+1 HCPL-2430 8
+1K 1K
+470R
+2 7
+FSDO DO
+3
+FSCTS
+6
+470R CTS
+4
+5
+Figure 4.16 Fast Opto-Isolated Serial Interface Example
+4.9 CPU-Style FIFO Interface Mode Description
+CPU-style FIFO interface mode is designed to allow a CPU to interface to USB via the FT2232H. This mode
+is enabled in the external EEPROM. The interface is achieved using a chip select bit (CS#) and address bit
+(A0). When either Channel A or Channel B are in CPU-style Interface mode the IO signal lines are
+configured as given in Table 3.11.
+This mode uses a combination of CS# and A0 to determine the operation to be carried out. The following
+truth-table, Table 4.7, gives the decode values for particular operations.
+CS# A0 RD# WR#
+1 X X X
+0 0 Read Data Pipe Write Data Pipe
+0 1 Read Status Send Immediate
+Table 4.7 CPU-Style FIFO Interface Operation Select
+Copyright © Future Technology Devices International Limited 40
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+The Status read is shown in Table 4.8.
+Data Bit Data Status
+bit 0 1 Data available (=RXF)
+bit 1 1 Space available (=TXE)
+bit 2 1 Suspend
+bit 3 1 Configured
+bit 4 X X
+bit 5 X X
+bit 6 X X
+bit 7 X X
+Table 4.8 CPU-Style FIFO Interface Operation Read Status Description
+Note that bits 7 to 4 can be arbitrary values and that X= not used.
+The timing of reading and writing in this mode is shown in Figure 4.17 and Table 4.9.
+Copyright © Future Technology Devices International Limited 41
+W
+R
+D
+C
+A
+S
+R
+D
+7 .
+0
+#
+#
+#
+. 0
+t 1
+t 2
+V
+t
+a
+3
+l
+V
+i d
+a l i d
+t 4
+t 5
+t 6
+t 7
+V a l i d
+V a l i d
+Figure 4.17 CPU-Style FIFO Interface Operation Signal Waveforms.
+Name Minimum Typical Maximum Units Description
+t1 15 ns A0/CS Setup to WR#
+ns
+t2 15 Data setup to WR#
+ns
+t3 20 WR# Pulse width
+ns
+t4 5 A0/CS Hold from WR#
+ns
+t5 5 Data hold from WR#
+ns
+t6 15 A0/CS Setup to RD#
+ns
+t7 15 50 Data delay from RD#
+ns
+t8 5 A0/CS hold from RD#
+ns
+t9 0 30 Data hold time from RD#
+Table 4.9 CPU-Style FIFO Interface Operation Signal Timing.
+An example of the CPU-style FIFO interface connection is shown in Figure 4.18.
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+FT2232H Microcontroller
+Channel A
+D0 IO1 0
+or B
+D1 IO1 1
+D2 IO1 2
+D3 IO1 3 t
+r
+o
+D4 IO1 4 P
+D5 IO1 5 O
+I
+D6 IO1 6
+D7 IO1 7
+RD# IO 20 2
+t
+WR# IO 21 r o
+P
+A0 IO 22
+O
+CS# IO 23 I 1
+PWREN# IO 25
+( O ptional )
+Figure 4.18 CPU-Style FIFO Interface Example
+4.10 Synchronous and Asynchronous Bit-Bang Interface Mode
+Description
+The FT2232H channel A or channel B can be configured as a bit-bang interface. There are two types of
+bit-bang modes: synchronous and asynchronous.
+Asynchronous Bit-Bang Mode
+Asynchronous Bit-Bang mode is the same as BM-style Bit-Bang mode, except that the internal RD# and
+WR# strobes (RDSTB# and WRSTB#) are now brought out of the device to allow external logic to be
+clocked by accesses to the bit-bang IO bus.
+On either or both channels any data written to the device in the normal manner will be self clocked onto
+the data pins (those which have been configured as outputs). Each pin can be independently set as an
+input or an output. The rate that the data is clocked out at is controlled by the baud rate generator.
+For the data to change there has to be new data written, and the baud rate clock has to tick. If no new
+data is written to the channel, the pins will hold the last value written.
+Synchronous Bit-Bang Mode
+The synchronous Bit-Bang mode will only update the output parallel port pins whenever data is sent from
+the USB interface to the parallel interface. When this is done, the WRSTB# will activate to indicate that
+the data has been read from the USB Rx FIFO buffer and written out on the pins. Data can only be
+received from the parallel pins (to the USB Tx FIFO interface) when the parallel interface has been
+written to.
+With Synchronous Bit-Bang mode data will only be sent out by the FT2232H if there is space in the
+FT2232H USB TXFIFO for data to be read from the parallel interface pins. This Synchronous Bit-Bang
+mode will read the data bus parallel I/O pins first, before it transmits data from the USB RxFIFO. It is
+Copyright © Future Technology Devices International Limited 42
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+therefore 1 byte behind the output, and so to read the inputs for the byte that you have just sent,
+another byte must be sent.
+For example :-
+(1) Pins start at 0xFF
+Send 0x55,0xAA
+Pins go to 0x55 and then to 0xAA
+Data read = 0xFF,0x55
+(2) Pins start at 0xFF
+Send 0x55,0xAA,0xAA
+(repeat the last byte sent)
+Pins go to 0x55 and then to 0xAA
+Data read = 0xFF,0x55,0xAA
+Synchronous Bit-Bang Mode differs from Asynchronous Bit-Bang mode in that the device parallel output
+is only read when the parallel output is written to by the USB interface. This makes it easier for the
+controlling program to measure the response to a USB output stimulus as the data returned to the USB
+interface is synchronous to the output data.
+Asynchronous Bit-Bang mode is enabled using Set Bit Bang Mode driver command. A hex value of 1 will
+enable Asynchronous Bit-Bang mode.
+Synchronous Bit-Bang mode is enabled using Set Bit Bang Mode driver command. A hex value of 4 will
+enable Synchronous Bit-Bang mode.
+See application note AN2232-02 Bit Mode Functions for the FT2232 for more details and examples of
+using the bit-bang modes.
+An example of the synchronous bi-bang mode timing is shown in Figure 4.19.
+Copyright © Future Technology Devices International Limited 43
+W
+R
+R
+D
+S
+S
+T
+T
+B
+B
+#
+#
+Figure 4.19 Synchronous Bit-Bang Mode Timing Interface Example
+Name Description
+t1 Current pin state is read.
+t2 RDSTB# is set inactive and data on the parallel I/O pins is read and sent to the USB host.
+t3 RDSTB# is set acive again, and any pins that are output will change to their new data.
+t4 1 clock cycle to allow for data setup.
+WRSTB# goes active. This indicates that the host PC has written new data to the I/O
+t5 parallel data pins.
+t6 WRSTB# goes inactive.
+Table 4.10 Synchronous Bit-Bang Mode Timing Interface Example Timings
+WRSTB# = this output indicates when new data has been written to the I/O pins from the Host PC (via
+the USB interface).
+RDSTB# = this output rising edge indicates when data has been read from the I/O pins and sent to the
+Host PC (via the USB interface).
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+The WRSTB# goes active in t4. The WRSTB# goes active when data is read from the USB RXFIFO (i.e.
+sent from the PC). The RDSTB# goes inactive when data is sampled from the pins and written to the USB
+TXFIFO (i.e. sent to the PC). The SETUP command to the FT2232H is used to setup the bit-mode. This
+command also contains a byte wide data mask to set the direction of each bit. The direction on each pin
+doesn’t change unless a new SETUP command is used to modify the direction.
+The WRSTB# and RDSTB# strobes is only a guide to what may be happening depending on the direction
+of the bus. For example if all pins are configured as inputs, it is still necessary to write to these pins in
+order to get the FT2232H to read those pins even though the data written will never appear on the pins.
+Signals and data-flow are illustrated in Figure 4.20.
+Copyright © Future Technology Devices International Limited 44
+U S B
+U S B R x
+F IF O /
+B u ffe r
+U S B T x
+F IF O /
+B u ffe r
+P
+W R S T B #
+a ra lle l I/O
+d a ta
+R D S T B #
+PI
+/
+aO r ap lle
+in
+l
+s
+Figure 4.20 Bit-bang Mode Dataflow Illustration Diagram
+4.11 RS232 UART Mode LED Interface Description
+When configured in UART mode the FT2232H has two IO pins on each channel dedicated to controlling
+LED status indicators, one for transmitted data the other for received data. When data is being
+transmitted / received the respective pins drive from tri-state to low in order to provide indication on the
+LED’s of data transfer. A digital one-shot timer is used so that even a small percentage of data transfer is
+visible to the end user.
+F T 2
+T
+R
+2
+X
+X
+3
+L
+L
+E
+E
+2
+D
+D
+H
+#
+#
+T
+2 2
+X
+0 R 2
+R
+2 0
+X
+R
+V C C IO
+Figure 4.21 Dual LED UART Configuration
+Figure 4.21 shows a configuration using two individual LED’s – one for transmitted data the other for
+received data.
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Copyright © Future Technology Devices International Limited 45
+F T 2 2
+T
+R
+3
+X
+X
+2
+L
+L
+H
+E
+E
+D
+D
+#
+#
+L
+2
+E
+2
+D
+0 R
+V C C IO
+Figure 4.22 Single LED UART Configuration
+In Figure 4.22, the transmit and receive LED indicators are wire-OR’ed together to give a single LED
+indicator which indicates any transmit or receive data activity.
+Note that the LED’s are connected to the same supply as VCCIO.
+4.12 Send Immediate / Wake Up (SIWU#)
+The SIWU# function is available in the FIFO modes and in bit bang mode.
+The Send Immediate portion is used to flush data from the chip back to the PC. This can be used to get
+short packets of data back to the PC without waiting for the latency timer to expire.
+This mechanism should only be used when you have stopped sending data to the chip to avoid overrun.
+The data transfer is flagged to the USB host by the falling edge of the signal.
+CLKOUT
+WR#
+D7-D0
+SIWU#
+Figure 4.23 Using SIWU#
+When the pin is being used for a Wake Up function to wake up a sleeping PC a 20 ms negative pulse on
+this pin is required. When the pin is being used to flush the buffer (Send Immediate), a 250 ns negative
+pulse on this pin is required.
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Notes:
+1. When using remote wake-up, ensure the resistors are pulled-up in suspend. Also ensure
+peripheral designs do not allow any current sink paths that may partially power the peripheral.
+2. If remote wake-up is enabled, a peripheral is allowed to draw up to 2.5 mA in suspend. If remote
+wake-up is disabled, the peripheral must draw no more than 500 µA in suspend.
+3. If a Pull-down is enabled, the FT2232H will not wake up from suspend.
+4.13 FT2232H Mode Selection
+The 2 channels of the FT2232H reset to 2 asynchronous serial interfaces.
+Following a reset the required mode of each channel is determined by the contents of the EEPROM
+(programmed using FT_PROG).
+The EEPROM contents determine if the 2 channels have been configured as FT232 asynchronous serial
+interface, FT245 FIFO interface, CPU-style FIFO interface or Fast Serial Interface.
+Following a reset, the EEPROM is read to determine which mode is configured. After device enumeration,
+an FT_SetBitMode command (refer to D2XX Programmers Guide) can be sent to the USB driver to
+switch the selected interface into the required mode – asynchronous bit-bang, synchronous bit-bang or
+MPSSE.
+When in FT245 FIFO mode, the FT_SetBitMode command can be used to select either Synchronous
+FIFO (FT_SetBitMode = 0x40) or Asynchronous FIFO mode. (Note that Asynchronous FIFO mode must
+be selected on both channels before selecting the Synchronous FIFO mode. This means that an EEPROM
+is needed to initially configure Asynchronous FIFO mode before software configures the Synchronous
+FIFO mode).
+When Synchronous FIFO mode selected, channel A uses all the memory resources of channel B. As such
+channel B is then not available. In this case the state of the channel B pins is determined when the
+configuration is switched to Asynchronous FIFO mode. If channel B had not been used for any data
+transfer before configuration of Asynchronous FIFO mode, then the channel B pins will remain in their
+default mode (D7:0=tri-stated but pulled high trough 75 K resistor, TXE# =low, RXF# =high. RD# and
+WR# are inputs and should be pulled high). An MPSSE command, set_data_bits can be used to
+configure the channel B pins as inputs before configuring channel A as Synchronous FIFO. This avoids the
+channel B pins driving against any interfaces (such as SPI) which may have been configured previous to
+any switching of channel A to Synchronous FIFO mode. Refer to Section 3.6 Set / Read Data Bits High /
+Low Bytes of AN_108 Command Processor for MPSSE and MCU Host Bus Emulation Modes for the
+set_data_bits command and further information on the MPSSE used in MCU Host BUS Emulation mode.
+The MPSSE can be configured directly using the D2XX commands. Refer to the D2XX Programmers Guide.
+The application note gives further explanation and examples for the MPSSE.
+4.13.1 Do I need an EEPROM?
+The following Table 4.11 summarises what modes are configurable using the EEPROM or the application
+software.
+ASYNC ASYNC SYNC ASYNC SYNC MPSSE Fast CPU- Host Bus
+Serial 245 245 Bit- Bit- Serial Style Emulation
+UART FIFO FIFO bang bang interface FIFO
+EEPROM
+YES YES YES YES YES
+configured
+Application
+Software YES YES YES YES YES
+configured
+Table 4.11 Configuration Using EEPROM and Application Software
+Copyright © Future Technology Devices International Limited 46
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+5 Devices Characteristics and Ratings
+5.1 Absolute Maximum Ratings
+The absolute maximum ratings for the FT2232H devices are as follows. These are in accordance with the
+Absolute Maximum Rating System (IEC 60134). Exceeding these values may cause permanent damage to
+the device.
+Parameter Value Unit
+Storage Temperature -65°C to 150°C Degrees C
+168 Hours
+Floor Life (Out of Bag) At Factory Ambient
+(IPC/JEDEC J-STD-033A MSL Level 3 Hours
+(30°C / 60% Relative Humidity)
+Compliant)*
+Ambient Operating Temperature (Power
+-40°C to 85°C Degrees C
+Applied)
+MTTF FT2232HL / FT2232HQ / FT2232H-56Q 9,110,463 hours
+VCORE Supply Voltage -0.3 to +2.0 V
+VCCIO IO Voltage -0.3 to +4.0 V
+DC Input Voltage – USBDP and USBDM -0.5 to +3.63 V
+DC Input Voltage – High Impedance
+Bi-directional (CBUS & DBUS powered from -0.3 to +5.8 V
+VCCIO)
+DC Input Voltage – All Other Inputs -0.5 to + (VCCIO +0.5) V
+DC Output Current – Outputs 16 mA
+Table 5.1 Absolute Maximum Ratings
+* If devices are stored out of the packaging beyond this time limit the devices should be baked before
+use. The devices should be ramped up to a temperature of +125°C and baked for up to 17 hours.
+5.2 DC Characteristics
+The I/O pins are +3.3 V cells, which are +5 V tolerant (except the USB PHY pins).
+DC Characteristics (Ambient Temperature = -40°C to +85°C).
+Parameter Description Minimum Typical Maximum Units Conditions
+VCC Core Operating Supply
+VCORE 1.62 1.80 1.98 V
+Voltage
+VCCIO Operating Supply Cells are 5 V
+VCCIO* 2.97 3.30 3.63 V
+Voltage tolerant
+VREGIN Voltage regulator
+VREGIN 3.00 3.30 3.60 V
+Input
+VREGOUT Voltage regulator Output 1.71 1.80 1.89 V
+Ireg Regulator Current 150 mA VREGIN +3.3 V
+Core Operating Supply VCORE = +1.8 V
+Icc1 --- 70 --- mA
+Current Normal Operation
+VCORE = +1.8 V
+Icc1r Core Reset Supply Current --- 5 --- mA Device in reset
+state
+Core Suspend Supply VCORE = +1.8 V
+Icc1s 500 µA
+Current USB Suspend
+Table 5.2 Operating Voltage and Current (except PHY)
+NOTE: Failure to connect all VCCIO pins will result in failure of the device.
+The I/O pins are +3.3 V cells, which are +5 V tolerant (except the USB PHY pins).
+Copyright © Future Technology Devices International Limited 47
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Parameter Description Minimum Typical Maximum Units Conditions
+V Ioh = +/-2 mA
+2.40 3.14 I/O Drive
+strength* = 4 mA
+V I/O Drive
+3.20
+strength* = 8 mA
+Voh Output Voltage High V I/O Drive
+3.22 strength* = 12
+mA
+V I/O Drive
+3.22 strength* = 16
+mA
+V Iol = +/-2 mA
+0.18 0.40 I/O Drive
+strength* = 4 mA
+V I/O Drive
+0.12
+strength* = 8 mA
+Vol Output Voltage Low V I/O Drive
+0.08 strength* = 12
+mA
+V I/O Drive
+0.07 strength* = 16
+mA
+Input low Switching
+Vil - 0.80 V LVTTL
+Threshold
+Input High Switching
+Vih 2.00 - V LVTTL
+Threshold
+Vt Switching Threshold 1.50 V LVTTL
+Schmitt trigger
+Vt- negative going 0.80 1.10 - V
+threshold voltage
+Schmitt trigger
+Vt+ positive going 1.60 2.00 V
+threshold voltage
+Input pull-up
+Rpu 40 75 190 KΩ Vin = 0
+resistance
+Input pull-down
+Rpd 40 75 190 KΩ Vin =VCCIO
+resistance
+Input Leakage
+Iin 15 45 85 μA Vin = 0
+Current
+Tri-state output
+Ioz +/-10 μA Vin = 5.5 V or 0
+leakage current
+Table 5.3 I/O Pin Characteristics VCCIO = +3.3 V (except USB PHY pins)
+* The I/O drive strength and slow slew-rate are configurable in the EEPROM.
+Copyright © Future Technology Devices International Limited 48
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+DC Characteristics (Ambient Temperature = -40°C to +85°C).
+Parameter Description Minimum Typical Maximum Units Conditions
+VPHY, PHY Operating
+3.0 3.3 3.6 V 3.3V I/O
+VPLL Supply Voltage
+High-speed
+PHY Operating
+Iccphy --- 30 60 mA operation at 480
+Supply Current
+MHz
+Iccphy PHY Operating
+--- 10 50 μA USB Suspend
+(susp) Supply Current
+Table 5.4 PHY Operating Voltage and Current
+Parameter Description Minimum Typical Maximum Units Conditions
+Output Voltage
+Voh VCORE-0.2 V
+High
+Vol Output Voltage Low 0.2 V
+Input low Switching
+Vil - 0.8 V
+Threshold
+Input High
+Vih 2.0 - V
+Switching Threshold
+Table 5.5 PHY I/O Pin Characteristics
+5.3 ESD Tolerance
+ESD protection for FT2232H IO’s.
+Parameter Reference Minimum Typical Maximum Units
+Human Body Model JEDEC EIA/JESD22-
+±2 kV kV
+(HBM) A114-B, Class 2
+JEDEC EIA/JESD22-
+Machine Mode (MM) ±200 V V
+A115-A, Class B
+Charge Device Model JEDEC EIA/ JESD22-
+±500 V V
+(CDM) C101-D, Class-III
+JESD78, Trigger
+Latch-up ±200 mA mA
+Class-II
+Table 5.6 ESD Tolerance
+5.4 Thermal Characteristics
+Parameter Minimum Typical Maximum Units
+ѲJA (FT2232HL) 37.66 °C/W
+ѲJC (FT2232HL) 8.39 °C/W
+ѲJA (FT2232HQ) 29.67 °C/W
+ѲJC (FT2232HQ) 14.12 °C/W
+T (FT2232HL/FT2232HQ) -40 25 125 °C
+J
+Table 5.7 Thermal Characteristics
+Copyright © Future Technology Devices International Limited 49
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+6 FT2232H Configurations
+The following sections illustrate possible USB power configurations for the FT2232H.
+All USB power configurations illustrated apply to both package options for the FT2232H device.
+6.1 USB Bus Powered Configuration
+Bus Powered Application example 1: Bus powered configuration
+Copyright © Future Technology Devices International Limited 50
+V
+G
+B U S
+D -
+D +
+N D
+1632
+5
+1234
+0 Ω
+CODS
+G
+SR
+C
+N
+G
+L
+D
+1
+G N
+G N
+9 3 C
+0 0 n F
+D
+D
+1 0 K
+V C C
+Q
+4 6 D U
+8
+4
+7
++ 3 .3 V
++ 3 .3 V
+L D O + 3 .3 V
+V in V o u t G N D
+G N D
++ 3 .3 V
+1 0 K 1 0 K
++ 3 .3 V
+2 .2 K
+G N D
++
+G
+G
+3 .3 V
+1 0 0 n
+N D
++
+1 2 K
+N D
+G
+4 .7 u F 4 .7 u F
+G N D G N D G
+5 0 4 9 + 1 .8 V
+3 .3 u F
+F
+G N D
+78
+6
+3 .3 V
+1 4
+1 K
+6 3
+E E C L K 6 2
+E E D A T A 6 1
+2
+1 3 3
+1 2 M H z 1 3
+2 7 p F 2 7 p F
+N D G N D
+1
+N
+V V
+0 0 n F 1 0 0 n F
+D G N D
+4
+V R E G IN PHY R E G O U T
+D M
+D P
+R E F
+R E S E T #
+E E C S
+E E C L K
+E E D A T A
+O S C I
+O S C O
+AGN T E S T
+D
+10
+9
+VPLL
+GND
+1
+GND
+5
++
+G
+12VCORE
+GND
+11
+1 .8 V + 1 .8 V + 1 .8 V + 3 .3 V
+1 0 1 0 0 n F 1 0 0 n F 1 0 0 n F
+N D G N D G N D G N D
++ 1 .8 V + 3 .3 V
+4 5 3 6 2 3 2 6 7 4 0 1
+V V V V V V A D B U S 0 C C C C C C O O C C C C A D B U S 1 I I I I R R O O O O A D B U S 2 E E
+A D B U S 3
+A D B U S 4
+A D B U S 5
+A D B U S 6
+A D B U S 7
+A C B U S 0
+A C B U S 1
+A C B U S 2
+A C B U S 3
+A C B U S 4
+A C B U S 5
+A C B U S 6
+A C B U S 7
+B D B U S 0
+B D B U S 1
+B D B U S 2
+B D B U S 3
+B D B U S 4
+B D B U S 5
+B D B U S 6
+B D B U S 7
+B C B U S 0
+B C B U S 1
+B C B U S 2
+B C B U S 3
+B C B U S 4
+B C B U S 5
+B C B U S 6
+B C B U S 7
+G G G G G P W R E N # N N N N N D D D D D S U S P E N D #
+1 2 3 4 5 5 5 5 7 1
+G N D
++ 3 .3 V
+0 n F 1
+G N D
+1 6 1 7 1 8
+1 9
+2 1
+2 2
+2 3
+2 4
+2 6
+2 7
+2 8
+2 9
+3 0
+3 2
+3 3
+3 4
+3 8
+3 9
+4 0
+4 1
+4 3
+4 4
+4 5
+4 6
+4 8
+5 2
+5 3
+5 4
+5 5
+5 7
+5 8
+5 9
+6 0 3 6
+0
++ 3 .3 V
+0 n F 1
+G N D
+0
++ 3 .3 V
+0 n F 1
+G N D
+0 0 n F
+Figure 6.1 Bus Powered Configuration Example 1
+Figure 6.1 illustrates the FT2232H in a typical USB bus powered design configuration. A USB bus powered
+device gets its power from the USB bus. In this application, the FT2232H requires that the VBUS (USB +5
+V) is regulated down to +3.3 V (using an LDO) to supply the VCCIO, VPLL, VPHY and VREGIN.
+VREGIN is the +3.3 V input to the on chip +1.8 V regulator. The output of the on chip LDO regulator
+(+1.8 V) drives the FT2232H core supply (VCORE). This requires a minimum of a 3.3 µF filter capacitor.
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Bus Powered Application example 2: Bus powered configuration (with additional 1.8 V LDO voltage
+regulator for VCORE).
+Copyright © Future Technology Devices International Limited 51
+V B U SD
+-
+D +
+G N D
+1632
+5
+1234
+0 ?
+CODS
+G
+SR
+C
+N
+G
+L
+D
+1 0 0 n F
+G N D
+1 0 0 n F
+G N D
+G N D
+1 0 K
+V C C
+Q 9 3 C 4 6 D U
+8
+4
+7
++ 3 .3 V
++ 3 .3 V
+L D O + 1 .8 V
+V in V o u t
+G N D
+G N D
+L D O + 3 .3 V
+V in V o u
+G N D
+G N D
++ 3 .3 V
+1 0 K 1 0 K
++ 3 .3 V
+2 .2 K
+G N D
+t
++
+G
+G
+1 .8 V
+1 0 0 n F
+N D
++ 3 .3 V
+1 0 0 n F
+G N D
++ 3 .3 V
+1 2 K
+N D
+E E C L
+E E D A
+1
+1
+2 7 p F
+G N D
+4 .7 u F
+G N D G
+1 K
+KT
+A
+3
+2 M H z
+2 7 p F
+G N D
+4
+N
+.7
+D
+u F
+G
+5 0
+4 9
+78
+6
+1 4
+6 3
+6 2
+6 1
+2
+3
+1 3
+1 0 0 n F 1 0 0 n F
+N D G N D
+4
+V V R E G IN PHY
+V R E G O U T
+D M
+D P
+R E F
+R E S E T #
+E E C S
+E E C L K
+E E D A T A
+O S C I
+O S C O AGN T E S T
+D
+10
+9
+VPLL
+GND
+1
+GND
+5
++ 1 .8 V + 1 .8 V
+1 0 0 n F 1 0 0 n
+G N D G N D
++ 1 .8 V
+1 3 6 2 3 2 7 4 0 1
+V V V V V C C C C C O O O C C
+R R R I I O O E E E
+G G G G G G N N N N N N D D D D D D
+1 1 2 3 4 5 1 5 5 5 7 1
+G
++ 1 .8 V + 3 .3 V
+1 0 F 1 0 0 n F
+G N D G N D
++ 3 .3 V
+4 5 2 6
+V V A D B U S 0 C C C C A D B U S 1
+I I O O A D B U S 2
+A D B U S 3
+A D B U S 4
+A D B U S 5
+A D B U S 6
+A D B U S 7
+A C B U S 0
+A C B U S 1
+A C B U S 2
+A C B U S 3
+A C B U S 4
+A C B U S 5
+A C B U S 6
+A C B U S 7
+B D B U S 0
+B D B U S 1
+B D B U S 2
+B D B U S 3
+B D B U S 4
+B D B U S 5
+B D B U S 6
+B D B U S 7
+B C B U S 0
+B C B U S 1
+B C B U S 2
+B C B U S 3
+B C B U S 4
+B C B U S 5
+B C B U S 6
+B C B U S 7
+P W R E N # S U S P E N D #
+N D
++ 3 .3 V
+0 n F 1
+G N D
+1 6 1 7
+1 8
+1 9
+2 1
+2 2
+2 3
+2 4
+2 6
+2 7
+2 8
+2 9
+3 0
+3 2
+3 3
+3 4
+3 8
+3 9
+4 0
+4 1
+4 3
+4 4
+4 5
+4 6
+4 8
+5 2
+5 3
+5 4
+5 5
+5 7
+5 8
+5 9
+6 0 3 6
+0
++ 3 .3 V
+0 n F 1
+G N D
+0
++ 3 .3 V
+0 n F 1
+G N D
+0 0 n F
+Figure 6.2 Bus Powered Configuration Example 2
+Figure 6.2 illustrates the FT2232H in a typical USB bus powered configuration similar to Figure 6.1. The
+difference here is that the +1.8 V for the FT2232H core (VCORE) has been regulated from the VBUS as
+well as the +3.3 V supply to the VPLL, VPHY, VCCIO and VREGIN.
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+6.2 USB Self Powered Configuration
+Self-Powered application example 1: Self powered configuration
++3.3V
++1.8V +1.8V +1.8V +3.3V +3.3V +3.3V +3.3V
++3.3V
+100nF 100nF 100nF 100nF 100nF 100nF 100nF
+4.7uF 4.7uF 100nF 100nF GND GND GND GND GND GND GND
+GND GND GND GND +1.8V +3.3V
+Ext. Power Supply
+LDO +3.3V +3.3V 49 1 2 3 7 6 4 2 0 3 1 4 25 6
+1 2 GND Vin GND Vout +1.8V 4 5 9 0 V V R R E E G G O IN UT V P H Y V P L L V C O R E V C O R E V C O R E V C C IO V C C IO V C C IO V C C IO A A A A D D D D B B B B U U U U S S S S 0 1 2 3 1 1 1 1 6 7 8 9
+ADBUS4 21
+100nF 100nF 3.3uF ADBUS5 22
+GND ADBUS6 23
+GND GND GND ADBUS7 24
+VBUS
+VBUS 1 ACBUS0 26
+D- 2 7 DM ACBUS1 27
+D+ 3 8 DP ACBUS2 28
+GND 4 ACBUS3 29
+6 REF ACBUS4 30
++3.3V ACBUS5 32
+14 RESET# ACBUS6 33
+0? 1K ACBUS7 34
+GND
+12K BDBUS0 38
+BDBUS1 39
++3.3V BDBUS2 40
+GND BDBUS3 41
+BDBUS4 43
+BDBUS5 44
+10K 10K 10K BDBUS6 45
+BDBUS7 46
+63
+EECS
+EECLK 62 48
+EECLK BCBUS0
+EEDATA 61 EEDATA BCBUS1 52
+BCBUS2 53 VBUS
++3.3V BCBUS3 54
+2 OSCI B B C C B B U U S S 4 5 5 5 5 7 4.7K
+1 CS VCC 8 BCBUS6 58
+6 ORG BCBUS7 59
+3 4 1 3 3
+D Q OSCO
+2 SCL 93C46 DU 7 2.2K 12MHz 13 TEST A G N G N D G N D G N D G N D G N D G N D G N D G N D SU P S W PE R N E D N # # 3 6 6 0 10K
+5 D
+GND
+1
+0
+151
+1
+1
+5
+2
+5
+3
+5
+4
+7
+5
+1
+27pF 27pF GND
+GND GND GND GND
+Figure 6.3 Self Powered Configuration Example 1
+Figure 6.3 illustrates the FT2232H in a typical USB self-powered configuration. A USB self-powered device
+gets its power from its own power supply and does not draw current from the USB bus. In this example
+an external power supply is used. This external supply is regulated to +3.3 V.
+Note that in this set-up, the EEPROM should be configured for self-powered operation and the option
+“suspend on DBUS7 low” selected in FT_PROG. Also this configuration uses the pin BCBUS7, so this
+assumes that MPSSE mode is not selected.
+Copyright © Future Technology Devices International Limited 52
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Self-Powered application example 2: Self powered configuration (with additional 1.8 V LDO voltage
+regulator for VCORE).
+Copyright © Future Technology Devices International Limited 53
+E x t. P o w er S
+V B
+G
+u p p
+12
+U S
+D -
+D +
+N D
+ly
+1632
+5
+123
+0
+G N D
+V
+?
+C S
+O R
+DS
+C
+G N
+B
+G
+L
+D
+1 0 0 n F
+G N D
+G
+U S
+G N D
+1 0 K
+V C C
+Q
+9 3 C 4 6 D U
++ 3 .3 V
++ 3 .3 V
+L D O + 1 .8 V + 1 .8 V
+V in V o u t 4 .7 u F
+G N D
+G N D 1 0 0 n F
+G N D
+G N D
+L D O + 3 .3 V + 3 .3 V V in V o u t
+G N D
+1 0 0 n F 1 0 0 n F
+G N D
+N D G N D
++ 3 .3 V
+1 K
+1 2 K
++ 3 .3 V
+G N D
+1 0 K 1 0 K
+E E C L K
+E E D A T A
++ 3 .3 V
+8
+4 1 3
+2 .2 K 1 2 M H z 7
+2 7 p F 2 7
+G N D G N D G N D
+G
+p
+4
+N
+F
+.7
+D
+u F
+G
+5 0
+4 9
+78
+6
+1 4
+6 3
+6 2
+6 1
+2
+3
+1 3
+1 0 0 n F 1 0 0 n F
+N D G N D
+4 V V R E G IN PHY
+V R E G O U T
+D M
+D P
+R E F
+R E S E T #
+E E C S
+E E C L K
+E E D A T A
+O S C I
+O S C O
+AGN T E S T
+D
+10
+9 VPLL
+GND
+1
+GND
+5
++ 1 .8 V + 1 .8 V
+1 0 0 n F 1 0 0 n
+G N D G N D
++ 1 .8 V
+1 3 6 2 3 2 7 4 0 1 V V V V V C C C C C O O O C C
+R R R I I O O E E E
+G G G G G G N N N N N N D D D D D D
+1 1 2 3 4 5 1 5 5 5 7 1
+G
++ 1 .8 V + 3 .3 V
+1 0 F 1 0 0 n F
+G N D G N D
++ 3 .3 V
+4 5 2 6 V V A D B U S 0 C C C C A D B U S 1
+I I O O A D B U S 2 A D B U S 3
+A D B U S 4
+A D B U S 5
+A D B U S 6
+A D B U S 7
+A C B U S 0
+A C B U S 1
+A C B U S 2
+A C B U S 3
+A C B U S 4
+A C B U S 5
+A C B U S 6
+A C B U S 7
+B D B U S 0
+B D B U S 1
+B D B U S 2
+B D B U S 3
+B D B U S 4
+B D B U S 5
+B D B U S 6
+B D B U S 7
+B C B U S 0
+B C B U S 1 B C B U S 2
+B C B U S 3
+B C B U S 4 B C B U S 5
+B C B U S 6
+B C B U S 7
+P W R E N # S U S P E N D #
+N D
++ 3 .3 V
+0 n F 1
+G N D
+1 6 1 7
+1 8 1 9
+2 1
+2 2
+2 3
+2 4
+2 6
+2 7
+2 8
+2 9
+3 0
+3 2
+3 3
+3 4
+3 8
+3 9
+4 0
+4 1
+4 3
+4 4
+4 5
+4 6
+4 8
+5 2 5 3
+5 4
+5 5 5 7
+5 8
+5 9
+6 0 3 6
+0
++ 3 .3 V
+0 n F 1
+G N D
+0
++ 3 .3 V
+0 n F 1 0 0 n F
+G N D
+V B U S
+4 .7 K
+1 0 K
+G N D
+Figure 6.4 Self Powered Configuration Example 2
+Figure 6.4 illustrates the FT2232H in a typical USB self-powered configuration similar to Figure 6.3. The
+difference here is that the +1.8 V for the FT2232H core has been regulated from the external power
+supply.
+Note that in this set-up, the EEPROM should be configured for self-powered operation and the option
+“suspend on DBUS7 low” selected in FT_PROG. Also this configuration uses the pin BCBUS7, so this
+assumes that MPSSE mode is not selected.
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+6.3 Oscillator Configuration
+Copyright © Future Technology Devices International Limited 54
+C
+1r 2y Ms
+2
+Ht
+a
+2
+7
+zl
+7
+p
+p
+F
+F
+2
+3
+O
+F
+S
+O
+T
+C
+S
+2
+I
+C O
+2 3 2 H
+Figure 6.5 Recommended FT2232H Crystal Oscillator Configuration
+Figure 6.5 illustrates how to connect the FT2232H with a 12 MHz ± 0.003% crystal. In this case loading
+capacitors should to be added between OSCI, OSCO and GND as shown. A value of 27 pF is shown as the
+capacitor in the example – this will be good for many crystals but it is recommended to select the loading
+capacitor value based on the manufacturer’s recommendations wherever possible. It is recommended to
+use a parallel cut type crystal.
+It is also possible to use a 12 MHz Oscillator with the FT2232H. In this case the output of the oscillator
+would drive OSCI, and OSCO should be left unconnected. The oscillator must have a CMOS output drive
+capability.
+Parameter Description Minimum Typical Maximum Units Conditions
+OSCI Vin Input Voltage 2.97 3.30 3.63 V
+FIn Input Frequency 12 MHz +/- 30ppm
+Cycle to cycle
+Ji < 150 pS
+jitter
+Table 6.1 OSCI Input characteristics
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+7 EEPROM Configuration
+If an external EEPROM is fitted (93LC46/56/66) it can be programmed over USB using FT_PROG. The
+EEPROM must be 16 bits wide and capable or working at a VCC supply of +3.0 to +3.6 volts.
+Adding an external EEPROM allows the chip to be configured as FT232 asynchronous serial interface,
+FT245 FIFO interface, CPU-style FIFO interface or Fast Serial Interface.
+Figure 7.1 EEPROM Interface
+The external EEPROM can also be used to customise the USB VID, PID, Serial Number, Product
+Description Strings and Power Descriptor value of the FT2232H for OEM applications. Other parameters
+controlled by the EEPROM include Remote Wake Up, Soft Pull Down on Power-Off and I/O pin drive
+strength.
+If the FT2232H is used without an external EEPROM the chip defaults to a USB to FT232 asynchronous
+serial interface port device. If no EEPROM is connected (or the EEPROM is blank), the FT2232H uses its
+built-in default VID (0403), PID (6010) Product Description and Power Descriptor Value. In this case, the
+device will not have a serial number as part of the USB descriptor.
+Copyright © Future Technology Devices International Limited 55
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+7.1 Default EEPROM Configuration
+The external EEPROM (if it is fitted) can be programmed over USB using FT_PROG. This allows a blank
+part to be soldered onto the PCB and programmed as part of the manufacturing and test process. Users
+who do not have their own USB Vendor ID but who would like to use a unique Product ID in their design
+can apply to FTDI for a free block of unique PIDs.
+See technical note TN_100 USB Vendor ID/Product ID Guidelines for more information.
+Parameter Value Notes
+USB Vendor ID (VID) 0403h FTDI default VID (hex)
+USB Product UD (PID) 6010h FTDI default PID (hex)
+bcd Device 0700h
+Serial Number Enabled? Yes
+Serial Number None
+Pull down I/O Pins in USB Disabled Enabling this option will make the device pull
+Suspend down on the UART interface lines when in USB
+suspend mode (PWREN# is high).
+Manufacturer Name FTDI
+Product Description Dual RS232-HS
+Max Bus Power Current 500mA
+Power Source Bus Powered
+Device Type FT2232H
+USB Version 0200h Returns USB 2.0 device description to the host.
+Remote Wake Up Disabled Taking RI# low will wake up the USB host
+controller from suspend in approximately 20
+ms. If enabled.
+Hardware Interface UART Allows the user to select the hardware mode of
+the device. Options include: UART, 245 FIFO,
+CPU 245, OPTO Isolate.
+Suspend ACBus7 Low Disabled Enters low power state on ACBus7.
+High Current I/Os Disabled Enables the high drive level on the UART and
+ACBUS I/O pins.
+Load VCP Driver Enabled Makes the device load the VCP driver interface
+for the device.
+Table 7.1 Default Configuration with a blank/no EEPROM
+Copyright © Future Technology Devices International Limited 56
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+8 Package Parameters
+The FT2232H is available in two different packages. The FT2232HL is the LQFP-64 option and the
+FT2232HQ is the QFN-64 package option. The solder reflow profile for both packages is described in
+Section 8.4. See technical note TN_166 FTDI Example IC Footprints for PCB footprint guidelines.
+8.1 FT2232HQ, QFN-64 Package Dimensions
+Figure 8.1 64 pin QFN Package Details
+Notes:
+1. All dimensions are in mm.
+2. The bottom side central solder pad must be connected to the ground of the system.
+Copyright © Future Technology Devices International Limited 57
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+8.2 FT2232HL, LQFP-64 Package Dimensions
+Figure 8.2 64 pin LQFP Package Details
+Copyright © Future Technology Devices International Limited 58
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+8.3 FT2232H-56Q, VQFN-56 Package Dimensions
+Figure 8.3 56-pin VQFN Package Details for FT2232H-56Q
+Note:
+The internal ground of the device is connected to the bottom side central solder pad whose dimension is
+5.90 x 5.90 mm. This central solder pad must be connected to the ground of the system.
+Copyright © Future Technology Devices International Limited 59
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+8.4 Solder Reflow Profile
+tp
+C)Tp
+Critical Zone: when
+e s Ramp Up T is in the range
+g e r T L to T p
+e
+D
+T
+(
+TL
+t L
+u
+e
+r
+, TS Max
+Ramp
+at
+er Down
+p
+m
+T
+e TS Min
+tS
+Preheat
+25
+T = 25º C to TP
+Time, t (seconds)
+Figure 8.4 FT2232H Solder Reflow Profile
+Pb Free Solder SnPb Eutectic and Pb free
+Profile Feature Process (non green material) Solder
+(green material) Process
+Average Ramp Up Rate (T to T ) 3°C / second Max. 3°C / Second Max.
+s p
+Preheat
+- Temperature Min (T Min.) 150°C
+s 100°C
+- Temperature Max (T Max.) 200°C 150°C
+s
+60 to 120 seconds
+- Time (t Min to t Max) 60 to 120 seconds
+s s
+Time Maintained Above Critical
+Temperature T :
+L
+217°C 183°C
+- Temperature (T )
+L
+60 to 150 seconds 60 to 150 seconds
+- Time (t )
+L
+Peak Temperature (T ) 260°C see Table 8.2
+p
+Time within 5°C of actual Peak
+30 to 40 seconds 20 to 40 seconds
+Temperature (t )
+p
+Ramp Down Rate 6°C / second Max. 6°C / second Max.
+Time for T= 25°C to Peak Temperature,
+8 minutes Max. 6 minutes Max.
+T
+p
+Table 8.1 Reflow Profile Parameter Values
+Copyright © Future Technology Devices International Limited 60
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+SnPb Eutectic and Pb free (non green material)
+Package Thickness Volume mm3 < 350 Volume mm3 >=350
+< 2.5 mm 235 +5/-0 deg C 220 +5/-0 deg C
+≥ 2.5 mm 220 +5/-0 deg C 220 +5/-0 deg C
+Pb Free (green material) = 260 +5/-0 deg C
+Table 8.2 Package Reflow Peak Temperature
+Copyright © Future Technology Devices International Limited 61
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+9 Contact Information
+Head Office – Glasgow, UK Branch Office – Tigard, Oregon, USA
+Future Technology Devices International Limited Future Technology Devices International Limited (USA)
+Unit 1, 2 Seaward Place, Centurion Business Park 7130 SW Fir Loop
+Glasgow G41 1HH Tigard, OR 97223-8160
+United Kingdom USA
+Tel: +44 (0) 141 429 2777 Tel: +1 (503) 547 0988
+Fax: +44 (0) 141 429 2758 Fax: +1 (503) 547 0987
+E-mail (Sales) sales1@ftdichip.com E-mail (Sales) us.sales@ftdichip.com
+E-mail (Support) support1@ftdichip.com E-mail (Support) us.support@ftdichip.com
+E-mail (General Enquiries) admin1@ftdichip.com E-mail (General Enquiries) us.admin@ftdichip.com
+Branch Office – Taipei, Taiwan Branch Office – Shanghai, China
+Future Technology Devices International Limited (Taiwan) Future Technology Devices International Limited (China)
+2F, No. 516, Sec. 1, NeiHu Road Room 1103, No. 666 West Huaihai Road,
+Taipei 114 Shanghai, 200052
+Taiwan, R.O.C. China
+Tel: +886 (0) 2 8797 1330 Tel: +86 21 62351596
+Fax: +886 (0) 2 8751 9737 Fax: +86 21 62351595
+E-mail (Sales) tw.sales1@ftdichip.com E-mail (Sales) cn.sales@ftdichip.com
+E-mail (Support) tw.support1@ftdichip.com E-mail (Support) cn.support@ftdichip.com
+E-mail (General Enquiries) tw.admin1@ftdichip.com E-mail (General Enquiries) cn.admin@ftdichip.com
+Web Site
+http://ftdichip.com
+Distributor and Sales Representatives
+Please visit the Sales Network page of the FTDI Web site for the contact details of our distributor(s) and sales
+representative(s) in your country.
+System and equipment manufacturers and designers are responsible to ensure that their systems, and any Future Technology Devices
+International Ltd (FTDI) devices incorporated in their systems, meet all applicable safety, regulatory and system-level performance
+requirements. All application-related information in this document (including application descriptions, suggested FTDI devices and other
+materials) is provided for reference only. While FTDI has taken care to assure it is accurate, this information is subject to customer
+confirmation, and FTDI disclaims all liability for system designs and for any applications assistance provided by FTDI. Use of FTDI
+devices in life support and/or safety applications is entirely at the user’s risk, and the user agrees to defend, indemnify and hold
+harmless FTDI from any and all damages, claims, suits or expense resulting from such use. This document is subject to change without
+notice. No freedom to use patents or other intellectual property rights is implied by the publication of this document. Neither the whole
+nor any part of the information contained in, or the product described in this document, may be adapted or reproduced in any material
+or electronic form without the prior written consent of the copyright holder. Future Technology Devices International Ltd, Unit 1, 2
+Seaward Place, Centurion Business Park, Glasgow G41 1HH, United Kingdom. Scotland Registered Company Number: SC136640
+Copyright © Future Technology Devices International Limited 62
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Appendix A – References
+Document References
+AN2232-02 Bit Mode Functions for the FT2232
+AN_108 Command Processor for MPSSE and MCU Host Bus Emulation Modes
+AN_110 Programmers Guide for High Speed FTCJTAG DLL
+AN_111 Programmers Guide for High-Speed FTCSPI DLL
+AN_113 Interfacing FT2232H Hi-Speed Devices to I2C Bus
+AN_114 Interfacing FT2232H Hi-Speed Devices To SPI Bus
+AN_177 User Guide for LibMPSSE-I2C
+AN_135 MPSSE Basics
+TN_100 USB Vendor ID/Product ID Guidelines
+TN_104 Guide to Debugging Customers Failed Driver Installation
+TN_166 FTDI Example IC Footprints
+FT_PROG EEPROM Programming Utility
+Acronyms and Abbreviations
+Terms Description
+CDM Charge Device Model
+CMOS Complementary Metal Oxide Semiconductor
+ESD Electrostatic Discharge
+EHCI Extensible Host Controller Interface
+EEPROM Electrically Erasable Programmable Read-Only Memory
+FIFO First In First Out
+FPGA Field-Programmable Gate Array
+HBM Human Body Model
+IC Integrated Circuit
+I²C Inter Integrated Circuit
+JTAG Joint Test Action Group
+LDO Low Drop Out
+LED Light Emitting Diode
+LQFP Low profile Quad Flat Package
+MM Machine Mode
+Copyright © Future Technology Devices International Limited 63
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Terms Description
+MCU Microcontroller Unit
+MPSSE Multi-Protocol Synchronous Serial Engine
+OHCI Open Host Controller Interface
+PLD Programmable Logic Device
+QFN Quad Flat No-Lead
+SPI Serial Peripheral Interface
+USB Universal Serial Bus
+UART Universal Asynchronous Receiver/Transmitter
+UHCI Universal Host Controller Interface
+UTMI Universal Transceiver Macrocell Interface
+VCP Virtual COM Ports
+VQFN Very Thin Quad Flat Non-Leaded Package
+Copyright © Future Technology Devices International Limited 64
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Appendix B – List of Figures and Tables
+List of Tables
+Table 3.1 FT2232H Pin Configurations for 64-pin QFN and LQFP package ............................................. 9
+Table 3.2 Power and Ground for 64-pin QFN and LQFP package ........................................................ 10
+Table 3.3 Common Function pins for 64-pin QFN and LQFP package .................................................. 10
+Table 3.4 EEPROM Interface Group for 64-pin QFN and LQFP package ............................................... 11
+Table 3.5 Channel A and Channel B RS232 Configured Pin Descriptions ............................................. 11
+Table 3.6 Channel A FT245 Style Synchronous FIFO Configured Pin Descriptions ................................ 12
+Table 3.7 Channel A and Channel B FT245 Style Asynchronous FIFO Configured Pin Descriptions.......... 13
+Table 3.8 Channel A and Channel B Synchronous or Asynchronous Bit-Bang Configured Pin Descriptions
+................................................................................................................................................ 14
+Table 3.9 Channel A and Channel B MPSSE Configured Pin Descriptions ............................................. 15
+Table 3.10 Channel B Fast Serial Interface Configured Pin Descriptions ............................................. 15
+Table 3.11 Channel A and Channel B CPU-style FIFO Interface Configured Pin Descriptions .................. 16
+Table 3.12 Channel A and Channel B Host Bus Emulation Interface Configured Pin Descriptions ........... 16
+Table 3.13 FT2232H Pin Configurations for 56-pin VQFN package ..................................................... 18
+Table 3.14 Power and Ground for 56-pin VQFN package .................................................................. 19
+Table 3.15 Common Function pins for 56-pin VQFN package ............................................................ 19
+Table 3.16 EEPROM Interface Group for 56-pin VQFN package ......................................................... 20
+Table 3.17 Channel A and Channel B RS232 Configured Pin Descriptions for FT2232H-56Q .................. 20
+Table 3.18 Channel A FT245 Style Synchronous FIFO Configured Pin Descriptions for FT2232H-56Q ..... 21
+Table 3.19 Channel A and Channel B FT245 Style Asynchronous FIFO Configured Pin Descriptions for
+FT2232H-56Q ............................................................................................................................. 22
+Table 3.20 Channel A and Channel B Synchronous or Asynchronous Bit-Bang Configured Pin Descriptions
+for FT2232H-56Q ........................................................................................................................ 23
+Table 3.21 Channel A and Channel B MPSSE Configured Pin Descriptions for FT2232H-56Q .................. 23
+Table 3.22 Channel B Fast Serial Interface Configured Pin Descriptions for FT2232H-56Q .................... 24
+Table 3.23 Channel A and Channel B CPU-style FIFO Interface Configured Pin Descriptions for FT2232H-
+56Q .......................................................................................................................................... 24
+Table 3.24 Channel A and Channel B Host Bus Emulation Interface Configured Pin Descriptions for
+FT2232H-56Q ............................................................................................................................. 25
+Table 4.1 FT245 Synchronous FIFO Interface Signal Timings ............................................................ 32
+Table 4.2 Asynchronous FIFO Timings (based on standard drive level outputs) ................................... 33
+Table 4.3 MPSSE Signal Timings ................................................................................................... 34
+Table 4.4 MCU Host Bus Emulation Mode Signal Timings – write cycle ............................................... 36
+Table 4.5 MCU Host Bus Emulation Mode Signal Timings– read cycle ................................................. 37
+Table 4.6 Fast Opto-Isolated Serial Interface Signal Timings ............................................................ 39
+Table 4.7 CPU-Style FIFO Interface Operation Select ....................................................................... 40
+Table 4.8 CPU-Style FIFO Interface Operation Read Status Description .............................................. 41
+Table 4.9 CPU-Style FIFO Interface Operation Signal Timing. ........................................................... 41
+Table 4.10 Synchronous Bit-Bang Mode Timing Interface Example Timings ........................................ 43
+Table 4.11 Configuration Using EEPROM and Application Software .................................................... 46
+Copyright © Future Technology Devices International Limited 65
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Table 5.1 Absolute Maximum Ratings ............................................................................................ 47
+Table 5.2 Operating Voltage and Current (except PHY) .................................................................... 47
+Table 5.3 I/O Pin Characteristics VCCIO = +3.3 V (except USB PHY pins) .......................................... 48
+Table 5.4 PHY Operating Voltage and Current ................................................................................. 49
+Table 5.5 PHY I/O Pin Characteristics ............................................................................................ 49
+Table 5.6 ESD Tolerance .............................................................................................................. 49
+Table 5.7 Thermal Characteristics ................................................................................................. 49
+Table 6.1 OSCI Input characteristics ............................................................................................. 54
+Table 7.1 Default Configuration with a blank/no EEPROM ................................................................. 56
+Table 8.1 Reflow Profile Parameter Values ..................................................................................... 60
+Table 8.2 Package Reflow Peak Temperature .................................................................................. 61
+List of Figures
+Figure 2.1 FT2232H Block Diagram ................................................................................................. 4
+Figure 3.1 FT2232H Schematic Symbol ............................................................................................ 8
+Figure 3.2 FT2232H-56Q Schematic Symbol ................................................................................... 17
+Figure 4.1 RS232 Configuration .................................................................................................... 28
+Figure 4.2 Dual RS422 Configuration ............................................................................................. 29
+Figure 4.3 Dual RS485 Configuration ............................................................................................. 30
+Figure 4.4 FT245 Synchronous FIFO Interface Signal Waveforms ...................................................... 31
+Figure 4.5 FT245 asynchronous FIFO Interface READ Signal Waveforms ............................................ 33
+Figure 4.6 FT245 asynchronous FIFO Interface WRITE Signal Waveforms .......................................... 33
+Figure 4.7 MPSSE Signal Waveforms ............................................................................................. 34
+Figure 4.8 Adaptive Clocking Interconnect ..................................................................................... 35
+Figure 4.9: Adaptive Clocking waveform ........................................................................................ 35
+Figure 4.10 MCU Host Bus Emulation Mode Signal Waveforms – write cycle ....................................... 36
+Figure 4.11 MCU Host Bus Emulation Mode Signal Waveforms – read cycle ........................................ 37
+Figure 4.12 MCU Host Emulation Example using a CANBus Controller ................................................ 38
+Figure 4.13 Fast Opto-Isolated Serial Interface Signal Waveforms .................................................... 38
+Figure 4.14 Fast Opto-Isolated Serial Interface Output Data ............................................................ 39
+Figure 4.15 Fast Opto-Isolated Serial Interface Input Data ............................................................... 39
+Figure 4.16 Fast Opto-Isolated Serial Interface Example .................................................................. 40
+Figure 4.17 CPU-Style FIFO Interface Operation Signal Waveforms. .................................................. 41
+Figure 4.18 CPU-Style FIFO Interface Example ............................................................................... 42
+Figure 4.19 Synchronous Bit-Bang Mode Timing Interface Example ................................................... 43
+Figure 4.20 Bit-bang Mode Dataflow Illustration Diagram ................................................................. 44
+Figure 4.21 Dual LED UART Configuration ...................................................................................... 44
+Figure 4.22 Single LED UART Configuration .................................................................................... 45
+Figure 4.23 Using SIWU# ............................................................................................................ 45
+Figure 6.1 Bus Powered Configuration Example 1............................................................................ 50
+Figure 6.2 Bus Powered Configuration Example 2............................................................................ 51
+Copyright © Future Technology Devices International Limited 66
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Figure 6.3 Self Powered Configuration Example 1 ........................................................................... 52
+Figure 6.4 Self Powered Configuration Example 2 ........................................................................... 53
+Figure 6.5 Recommended FT2232H Crystal Oscillator Configuration .................................................. 54
+Figure 7.1 EEPROM Interface ........................................................................................................ 55
+Figure 8.1 64 pin QFN Package Details .......................................................................................... 57
+Figure 8.2 64 pin LQFP Package Details ......................................................................................... 58
+Figure 8.3 56-pin VQFN Package Details for FT2232H-56Q ............................................................... 59
+Figure 8.4 FT2232H Solder Reflow Profile ....................................................................................... 60
+Copyright © Future Technology Devices International Limited 67
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Appendix C – Revision History
+Document Title: FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Document Reference No.: FT_000061
+Clearance No.: FTDI# 77
+Product Page: https://ftdichip.com/product-category/products/
+Document Feedback: Send Feedback
+Revision Changes Date
+1.0 Initial Release. 2008-11-04
+1.10 QFN Package updated. 2008-11-20
+Corrections made to table 3.6, 3.7, table on page 8.
+2.01 2009-02-01
+Changed description of WRSTRB# and RDSTRB#.
+Added note that HBE mode only operates at 60MHz.
+2.02 Corrections made to tray QFN 160 changed to 260. 2009-03-01
+Correction made to 3.4.2, falling changed to rising.
+Corrections made to TxLED and RxLED pin
+connections.
+Corrected signals in Figure 4.16.
+2.03 2009-05-19
+Corrected signal names in Fig 2.1.
+Added reference to AN_108, AN_109, AN_110,
+AN_111 and AN_113.
+2.04 Added paragraph on latency timer to section 4.1. 2009-06-03
+Corrected Figures 6.2, 6.3 an 6.4 – missing
+regulators and better way of holding self-powered
+designs in reset if not connected to USB.
+2.05 2009-06-17
+Corrected Max DC inputs on “DC Input Voltage.
+“All Other Inputs” pins from VCORE+0.5V to
+VCCIO+0.5V.
+Added explanation of SIWU (4.12).
+Added explanation of MPSSE Adaptive clocking
+(4.6.1).
+2.06 Corrected 12MHz crystal specification. 2009-09-21
+Added # to TXLED, RXLED on table 3.4.
+Corrected TX_LED and RX_LED connections on Fig
+4.1.
+Edited Table 3.11, references AN2232L-1 to AN_108
+2.07 2010-03-12
+Updated and formatted contact information.
+Added TID number (Section 1.3).
+2.08 2010-05-24
+Added ESD specifications.
+Copyright © Future Technology Devices International Limited 68
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Revision Changes Date
+Corrected ‘WR’ to ‘WR#’ throughout the datasheet.
+Edited table 4.1 (T8 and T13 Comments).
+Edited section 4.7.1 and 4.7.2.
+2.09 2010-09-02
+Section 4.12, added clarifications about Wake up.
+Clarified unsupported baud rates of 7,9,10 and 11
+Mbaud.
+Updated section 4.5, FT245 Asynchronous FIFO.
+2.10 Interface timing diagram. 2010-11-22
+Edited section 4.3.2, 4.3.3, figure 4.2 and 4.3.
+Edited section 4.7. From Bit A18 to A8.
+2.11 Edited table 3.4 Pin 29 and 30 Description. 2012-03-07
+Added feedback links.
+Updated 245 FIFO Asynchronous Timing Table 4.2,
+2.20 2012-04-09
+Figure 4.5 and 4.6.
+Update performance of FT245 Sync FIFO mode.
+2.21 2012-06-21
+Updated Table 4.1, SIWU# timing updated.
+Added thermal characteristics – new section 5.4.
+Updated FTDI USA address.
+2.22 2013-01-04
+Added notes details for QFN package.
+Added clarification for which signals are 5V tolerant.
+2.3 Add information for new package 56-pin VQFN. 2016-03-18
+2.4 Added section Default EEPROM Configuration. 2016-06-03
+Clarified default config is without an EEPROM/balnk
+2.5 2016-07-07
+EEPROM.
+Updated the following pictures – Figure 8.1, 8.2 and
+8.3; Removed table 8.1 (as is now part of the figure);
+2.6 2019-05-27
+Updated the notes under fig.8.1; Updated the notes
+under fig.8.3.
+Updated CPU-Style FIFO wake-up details in section
+3.1.2, 3.2.2 and 4.9. In this mode, wake-up is
+requested by the states of ACBUS1/ACBUS1/ACBUS3
+2.7 instead of by SI/WU#. 2021-06-10
+In section 5.2 Table 5.2 changed minimum value
+from 3.3V to 3.0V.
+Release version to add and incorporate changes from
+previous version 2.7 (as per above).
+2.8 15-05-2024
+Update Driver Support.
+Update reference link and some document format.
+Copyright © Future Technology Devices International Limited 69
+Datasheet
+FT2232H Dual High Speed USB to Multipurpose UART/FIFO IC
+Version 2.9
+Document No.: FT_000061 Clearance No.: FTDI# 77
+Revision Changes Date
+Deleted repeated paragraph on page 31.
+The last sentence in the first paragraph on page 27
+implies that VREGOUT is to be connected to VREGIN.
+This was changed to VCORE.
+2.9 Added MTTF information to Table 5.1. 06-09-2024
+Changed heading name on section 3.2.1 to FT2232H-
+56Q.
+Updated field t9 in table 4.2 to read "DATA hold time
+after WR# goes active”
+Copyright © Future Technology Devices International Limited 70

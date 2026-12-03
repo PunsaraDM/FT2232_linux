@@ -1,0 +1,311 @@
+<html>
+<head><meta charset="utf-8"><meta name="baidu-site-verification" content="IfUuh8mCnz" />
+	<title>FTDI 编程指南</title>
+	<meta name="ProgId" content="FrontPage.Editor.Document"><meta name="reply-to" content="webmaster@ftdichip.com"><meta name="Rating" content="General"><meta name="Language" content="en"><meta name="distribution" content="Global"><meta name="Copyright" content="&copy; Future Technology Devices International Ltd. 2011"><meta name="Classification" content="Hardware"><meta name="keywords" content="USB RS232, USB Serial, USB Legacy, USB drivers, USB devices, USB dock, USB hub, FT8U232AM, FTDI, FT8U245AM, FT8U100AX, USB chips, USB UART, USB FIFO, USB Semiconductors, ASIC design, USB product design"><meta name="description" content="USB RS232 - FTDI designs and supplies USB semiconductor devices with Legacy support including royalty-free drivers. Application areas include USB RS232, ( USB Serial ), USB Parallel, USB Docking Stations, and upgrades of Legacy designs to USB.">
+	<style fprolloverstyle="" type="text/css">A:hover {color: #FF0000}
+	</style>
+	<style type="text/css">.style1 {
+	color: #0000FF;
+	text-decoration: underline;
+}
+	</style>
+	<script type="text/javascript" src="../../google_script.js"></script>
+</head>
+<body bgcolor="#ffffff" leftmargin="0" link="#FFFFFF" marginheight="0" marginwidth="0" text="#000080" topmargin="0" vlink="#FFFFFF">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+	<tbody>
+		<tr>
+			<td background="../../Images/ftdi_4.gif" colspan="2"><a href="https://www.ftdichip.com"><img border="0" height="78" src="../../Images/ftdi_1.gif" width="175" /></a><img height="78" src="../../Images/ftdi_2.gif" width="376" /><img height="78" src="../../Images/ftdi_3.gif" width="94" /></td>
+		</tr>
+		<tr valign="top">
+			<td background="../../Images/ftdi_5.gif" valign="top"><img height="42" src="../../Images/ftdi_6.gif" width="551" /></td>
+			<td align="right" background="../../Images/ftdi_5.gif" valign="top"></td>
+		</tr>
+	</tbody>d
+</table>
+
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+	<tbody>
+		<tr valign="top">
+			<td width="1%">
+			<table bgcolor="#6E8BB1" border="0" cellpadding="0" cellspacing="0" style="text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0" width="175">
+				<tbody>
+					<tr>
+						<td height="25" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial"><span style="text-decoration: none"><a href="../../index.html"><span style="text-decoration: none">首页</span></a></span></font></span></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial"><span style="text-decoration: none"><a href="../../FTProducts.htm"><span style="text-decoration: none">产品</span></a></span></font></span></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial"><span style="text-decoration: none"><a href="../../FTDrivers.htm"><span style="text-decoration: none">驱动程序</span></a></span></font></span></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><font face="Arial"><a href="../../FTFirmware.htm"><span style="text-decoration: none; font-weight: 700">固件</span></a></font></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><font face="Arial"><a href="../../FTSupport.htm"><span style="text-decoration: none; font-weight: 700">技术支持</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 30; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial" size="2"><a href="../../Support/FTDocuments.htm"><span style="text-decoration: none">参考文档</span></a></font></span></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/DataSheets.htm"><span style="text-decoration: none">数据表</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/AppNotes.htm"><span style="text-decoration: none">应用指南</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/InstallGuides.htm"><span style="text-decoration: none">安装指南</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/TechnicalNotes.htm"><span style="text-decoration: none">技术说明</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="TechnicalPublications.htm"><span style="text-decoration: none">技术刊物</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/Schematics.htm"><span style="text-decoration: none">原理图</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/PCBData.htm"><span style="text-decoration: none">印刷电路板资料</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/Solder.htm"><span style="text-decoration: none">焊接概况</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/QualityDocuments.htm"><span style="text-decoration: none">品质文档</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/EOLNotifications.htm"><span style="text-decoration: none">产品停产(EOL)通知</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/Materials.htm"><span style="text-decoration: none">材料内容</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/ProgramGuides.htm"><span style="text-decoration: none">编程指南</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 40; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><font face="Arial" size="2"><a href="../../Support/Documents/PCN.htm"><span style="text-decoration: none">更改通知(PCNs)</span></a></font></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 30; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial" size="2"><a href="../../Support/FTSwExamples.htm"><span style="text-decoration: none">软件示例</span></a></font></span></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 30; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial" size="2"><a href="../../Support/Utilities.htm"><span style="text-decoration: none">实用工具</span></a></font></span></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 30; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0; width: 22%;" valign="top"><span style="font-weight: 700"><font face="Arial" size="2"><a href="https://www.ftdicommunity.com" target="_blank"><span style="text-decoration: none">论坛</span></a></font></span></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 30; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial" size="2"><a href="../../Support/Links.htm"><span style="text-decoration: none">相关链接</span></a></font></span></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 30; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial" size="2"><a href="../../Support/FAQs.htm"><span style="text-decoration: none">常见问题解答</span></a></font></span></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial"><span style="text-decoration: none"><a href="../../Android.htm"><span style="text-decoration: none">安卓(Android)</span></a></span></font></span></td>
+					</tr>
+					<!--	<tr>
+    <td valign="top" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" height="25">
+    <span style="font-weight: 700">
+    <font face="Arial"><span style="text-decoration: none">
+    <a href="../../EVE.htm"><span style="text-decoration: none">EVE</span></a></span></font></span></td>
+        </tr> -->
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><font face="Arial"><span style="text-decoration: none; font-weight: 700"><a href="../../FTSalesNetwork.htm"><span style="text-decoration: none">销售网络</span></a></span></font></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><a href="https://www.ftdichip.com/PrivacyNotice.htm" target="_blank"><span style="text-decoration: none; font-weight: 700"><font face="Arial">网上商店</font></span></a></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><b><font face="Arial"><a href="../../FTNewsLetter.htm"><span style="text-decoration: none">新闻稿</span></a></font></b></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><font face="Arial"><a href="../../FTCorporate.htm"><span style="text-decoration: none; font-weight: 700">企业介绍</span></a></font></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><font face="Arial"><a href="../../FTContact.htm"><span style="text-decoration: none; font-weight: 700">联系方式</span></a></font></td>
+					</tr>
+					<tr valign="top">
+						<td height="2" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" width="1%"></td>
+					</tr>
+					<tr>
+						<td><img height="29" src="../../Images/ftdi_21.gif" width="175" /></td>
+					</tr>
+				</tbody>
+			</table>
+
+			<p style="font-family: Arial; font-size: 10pt; text-align: center; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; font-weight: 700;"></p>
+			<!-- 			  
+<form action="http://www.ftdichip.com/searchresults.html" id="cse-search-box">
+  <div style="text-align: center; vertical-align:middle">
+    <input type="hidden" name="cx" value="014628871466428152281:vv2ecvdr1ky" />
+    <input type="hidden" name="cof" value="FORID:10" />
+    <input type="hidden" name="ie" value="UTF-8" />
+    <input type="text" name="q" size="16" />&nbsp;
+	<input type="image" name="sa" src="../../Images/searchicon.gif" height="25" width="25" alt="Search"/>
+  </div>
+</form>
+<script type="text/javascript" src="http://www.google.com/cse/brand?form=cse-search-box&lang=en&sitesearch=true"></script>
+-->
+
+			<p style="font-family: Arial; font-size: 10pt; text-align: center; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; font-weight: 700;"></p>
+			</td>
+			<td valign="top" width="99%"><!-- Start -->
+			<div align="left">
+			<table cellpadding="0" cellspacing="6" height="602" style="text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; text-align:left" width="100%">
+				<tbody>
+					<tr>
+						<td colspan="3" height="23">
+						<table border="0" cellpadding="0" cellspacing="0" width="100%">
+							<tbody>
+								<tr>
+									<td width="1%"><img border="0" height="22" src="../../Images/pointer_b.gif" width="22" /></td>
+									<td bgcolor="#6E8BB1" id="title"><b><font color="#FFFFFF" face="Arial">&nbsp; 编程指南</font></b></td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+					<tr>
+						<td align="left" colspan="3" height="100" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0" valign="top">下表列出了所有当前可用的编程指南和说明。要查看编程指南，请点击文档标题。&nbsp;要保存编程指南的副本， 在该文档标题单击鼠标右键，选择&quot;另存连结为...&quot;。
+						<p style="margin-top: 0; margin-bottom: 0"></p>
+
+						<p style="margin-top: 0; margin-bottom: 0">所有的编程指南为PDF格式，需要 <a href="https://www.adobe.com/products/acrobat/readermain.html" target="_blank"> <font color="#0000FF">Adobe Acrobat Reader</font></a> 要安装软件在查看文件前。</p>
+
+						<p style="margin-top: 0; margin-bottom: 0"></p>
+
+						<p style="margin-top: 0; margin-bottom: 0">编程指南也可以在 <a href="https://www.ftdichip.com/Support/Knowledgebase/programmingguides.htm"> <font color="#0000FF">FTDI 知识库</font></a>内找到。</p>
+
+						<p style="line-height: 100%; margin-top: 0; margin-bottom: 0"></p>
+
+						<p style="line-height: 100%; margin-top: 0; margin-bottom: 0"></p>
+						</td>
+					</tr>
+					<tr>
+						<td align="left" height="22" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:3px" width="41%"><b><font size="3">文档标题</font></b></td>
+						<td align="left" height="22" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:3px" width="13%"><font size="3"><b>版本</b></font></td>
+						<td align="left" height="22" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-width:3px; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid" width="43%"><b><font size="3">注释</font></b></td>
+					</tr>
+					<tr>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="41%"><a class="style1" href="AppNotes/AN_394_User_Guide_for_FT260.pdf" target="_blank">FT260 User Guide</a></td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="13%">1.1</td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="43%">FT260用户指南</td>
+					</tr>
+					<tr>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="41%"><a class="style1" href="AppNotes/AN_395_User_Guide_for_LibFT260.pdf" target="_blank">LibFT260 User Guide</a></td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="13%">1.2</td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="43%">LibFT260用户指南</td>
+					</tr>
+					<tr>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="41%"><a class="style1" href="ProgramGuides/AN_379 D3xx Programmers Guide.pdf" target="_blank">D3XX Programmer&#39;s Guide</a></td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="13%">1.7</td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="43%">列出FTD3XX.DLL中可用的功能</td>
+					</tr>
+					<tr>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="41%"><a class="style1" href="ProgramGuides/D2XX_Programmers_Guide.pdf" target="_blank">D2XX Programmer&#39;s Guide</a></td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="13%">1.6</td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="43%">FTD2XX.DLL编程指南</td>
+					</tr>
+					<tr>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="41%"><a class="style1" href="AppNotes/AN_233_Java_D2XX_for_Android_API_User_Manual.pdf" target="_blank">Java D2XX for Android User Manual</a></td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="13%">1.0</td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px" width="43%">Java D2XX编程指南</td>
+					</tr>
+					<tr>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="41%"><a class="style1" href="AppNotes/AN_177_User_Guide_For_LibMPSSE-I2C.pdf" target="_blank">LibMPSSE-I2C User Guide</a></td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="13%">1.4</td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="43%">LibMPSSE-I2C.DLL用户指南</td>
+					</tr>
+					<tr>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="41%"><a class="style1" href="AppNotes/AN_110_Programmers_Guide_for_High_Speed_FTCJTAG_DLL.pdf" target="_blank">FTCJTAG Programmer&#39;s Guide</a></td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="13%">1.2</td>
+						<td align="left" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="43%">FTCJTAG.DLL编程指南</td>
+					</tr>
+					<tr>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="41%"><a class="style1" href="AppNotes/AN_178_User Guide for LibMPSSE-SPI.pdf" target="_blank">LibMPSSE-SPI User Guide</a></td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="13%">1.1</td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="43%">FTCSPI.DLL用户指南</td>
+					</tr>
+					<tr>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="41%"><a class="style1" href="ProgramGuides/FTChipIDPG11.pdf" target="_blank">FTChipID Programmer&#39;s Guide</a></td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="13%">1.1</td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="43%">FTChipID.DLL编程指南</td>
+					</tr>
+					<tr>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="41%"><a class="style1" href="ProgramGuides/SafeGuard%20IT%20V1.0%2009_08_07.pdf" target="_blank">SafeGuard-IT Programmer&#39;s Guide</a></td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="13%">1.0</td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="43%">FTChipID.DLL编程指南</td>
+					</tr>
+					<tr>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="41%"><a class="style1" href="../../Firmware/Precompiled/UM_VinculumFirmware_V205.pdf" target="_blank">Vinculum Firmware User Manual</a></td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="13%">2.05</td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="43%">Vinculum (VNC1L) 固件手冊</td>
+					</tr>
+					<tr>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="41%"><a class="style1" href="../../Firmware/Precompiled/Vinculum%20Firmware%20Tools%20User%20Manual%20V1.0%20Rev%203.pdf" target="_blank">Vinculum Firmware Tools User Manual</a></td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="13%">1.0</td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="43%">Vinculum (VNC1L)固件工具指南</td>
+					</tr>
+					<tr>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="41%"><a class="style1" href="ProgramGuides/FT31XD_Android_programmer_guide(FT_000532).pdf" target="_blank">FT31XD Programmers Guide</a></td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="13%">1.1</td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="43%">FT311D / FT312D编程指南</td>
+					</tr>
+					<tr>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="41%"><a class="style1" href="AppNotes/AN_281_FT800_Emulator_Library_User_Guide.pdf" target="_blank">FT4</a><a href="AppNotes/AN_329_User_Guide_for_LibFT4222.pdf"><span class="style1">222 Library User Guide</span></a></td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="13%">1.1</td>
+						<td align="left" bordercolor="#C0C0C0" height="20" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px" width="43%">LibFT4222用户指南</td>
+					</tr>
+					<!--<tr>
+	<td align="left" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px; height: 16px;" width="41%">
+		<a class="style1" href="AppNotes/AN_379%20D3xx%20Programmers%20Guide.pdf" target="_blank">D3XX 
+        Programmer's Guide</a></td>
+	<td align="left" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px; height: 20px;" width="13%" bordercolor="#C0C0C0">
+		1.5</td>
+	</tr>
+   <tr>
+	<td align="left" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-bottom-style:solid; border-bottom-width:1px; border-left-width:1px; border-right-width:1px; border-top-width:1px; height: 16px;" width="41%">
+		<a class="style1" href="AppNotes/AN_407%20D3xx%20.NET%20Programmers%20Guide.pdf" target="_blank">D3XX 
+        NET Programmer's Guide</a></td>
+	<td align="left" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; border-left-width:1px; border-right-width:1px; border-top-width:1px; border-bottom-style:solid; border-bottom-width:1px; height: 20px;" width="13%" bordercolor="#C0C0C0">
+		1.5</td>
+	</tr>-->
+					<tr>
+						<td align="left" colspan="3" height="207" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0" valign="top">
+						<div style="text-align:left;">请注意，由于Microsoft提供了大量关于串行通信的文档，因此FTDI尚未生成VCP驱动程序的程序员指南。 有关更多信息，请参阅我们的 <a href="../Links.htm"><font color="#0000FF">相关链接</font></a>页面。</div>
+
+						<div style="text-align:left;"></div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			<!-- Finish --></td>
+		</tr>
+	</tbody>
+</table>
+
+<div align="left">
+<table border="0" bordercolor="#111111" cellpadding="0" cellspacing="0" style="border-collapse: collapse" width="100%">
+	<tbody>
+		<tr>
+			<td width="175">
+			<p align="center"><br />
+			&nbsp;</p>
+			</td>
+			<td>
+			<p align="center"><span style="font-size: 10.0pt; font-family: Arial; color: navy">&copy; Future Technology Devices International Ltd.(飞特蒂亚)</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p></p>
+
+<div align="center"></div>
+
+<p></p>
+</body>
+</html>

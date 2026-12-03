@@ -1,0 +1,3580 @@
+--- upstream/ftcjtag/FTCJTAG.cpp
++++ src/FTCJTAG.cpp
+@@ -28,329 +28,676 @@
+ 
+ #include "stdafx.h"
+ 
+-#include <windows.h>
+-
+-#include "ftcjtag.h"
+-
+-#include "ft2232hmpssejtag.h"
+-
+-static FT2232hMpsseJtag *pFT2232hMpsseJtag = NULL;
+-
+-#include "stdafx.h"
+-
+-BOOL APIENTRY DllMain( HANDLE hModule, 
+-                       DWORD  ul_reason_for_call, 
+-                       LPVOID lpReserved
+-					 )
+-{
+-    switch (ul_reason_for_call)
+-  	{
+-		case DLL_PROCESS_ATTACH:
+-      if (pFT2232hMpsseJtag == NULL)
+-        pFT2232hMpsseJtag = new FT2232hMpsseJtag();
+-      break;
+-		case DLL_THREAD_ATTACH:
+-      break;
+-		case DLL_THREAD_DETACH:
+-      break;
+-		case DLL_PROCESS_DETACH:
+-      pFT2232hMpsseJtag->~FT2232hMpsseJtag();
+-		  break;
+-    }
+-
+-    return TRUE;
+-}
+-
+-//---------------------------------------------------------------------------
+-
+-extern "C" __declspec(dllexport)
++#include "linux_platform.h"
++
++#include "FTCJTAG.h"
++
++#include "FT2232hMpsseJtag.h"
++
++namespace {
++pthread_mutex_t apiMutex = PTHREAD_MUTEX_INITIALIZER;
++struct Library {
++  FT2232hMpsseJtag engine;
++  ~Library() { ftc_close_all(); }
++};
++Library& library() { static Library instance; return instance; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetNumDevices(LPDWORD lpdwNumDevices)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetNumDevices(lpdwNumDevices);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwNumDevices) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    FTC_STATUS status = library().engine.JTAG_GetNumDevices(lpdwNumDevices);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetNumHiSpeedDevices(LPDWORD lpdwNumHiSpeedDevices)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetNumHiSpeedDevices(lpdwNumHiSpeedDevices);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwNumHiSpeedDevices) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    FTC_STATUS status = library().engine.JTAG_GetNumHiSpeedDevices(lpdwNumHiSpeedDevices);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetDeviceNameLocID(DWORD dwDeviceNameIndex, LPSTR lpDeviceNameBuffer, DWORD dwBufferSize, LPDWORD lpdwLocationID)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetDeviceNameLocationID(dwDeviceNameIndex, lpDeviceNameBuffer, dwBufferSize, lpdwLocationID);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwLocationID) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    FTC_STATUS status = library().engine.JTAG_GetDeviceNameLocationID(dwDeviceNameIndex, lpDeviceNameBuffer, dwBufferSize, lpdwLocationID);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetHiSpeedDeviceNameLocIDChannel(DWORD dwDeviceNameIndex, LPSTR lpDeviceNameBuffer, DWORD dwBufferSize, LPDWORD lpdwLocationID, LPSTR lpChannel, DWORD dwChannelBufferSize, LPDWORD lpdwHiSpeedDeviceType)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetHiSpeedDeviceNameLocationIDChannel(dwDeviceNameIndex, lpDeviceNameBuffer, dwBufferSize, lpdwLocationID, lpChannel, dwChannelBufferSize, lpdwHiSpeedDeviceType);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwLocationID) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    if (!lpdwHiSpeedDeviceType) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    FTC_STATUS status = library().engine.JTAG_GetHiSpeedDeviceNameLocationIDChannel(dwDeviceNameIndex, lpDeviceNameBuffer, dwBufferSize, lpdwLocationID, lpChannel, dwChannelBufferSize, lpdwHiSpeedDeviceType);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_Open(FTC_HANDLE *pftHandle)
+ {
+-  return pFT2232hMpsseJtag->JTAG_OpenDevice(pftHandle);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!pftHandle) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    FTC_STATUS status = library().engine.JTAG_OpenDevice(pftHandle);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_OpenEx(LPSTR lpDeviceName, DWORD dwLocationID, FTC_HANDLE *pftHandle)
+ {
+-  return pFT2232hMpsseJtag->JTAG_OpenSpecifiedDevice(lpDeviceName, dwLocationID, pftHandle);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!pftHandle) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    FTC_STATUS status = library().engine.JTAG_OpenSpecifiedDevice(lpDeviceName, dwLocationID, pftHandle);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_OpenHiSpeedDevice(LPSTR lpDeviceName, DWORD dwLocationID, LPSTR lpChannel, FTC_HANDLE *pftHandle)
+ {
+-  return pFT2232hMpsseJtag->JTAG_OpenSpecifiedHiSpeedDevice(lpDeviceName, dwLocationID, lpChannel, pftHandle);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!pftHandle) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    FTC_STATUS status = library().engine.JTAG_OpenSpecifiedHiSpeedDevice(lpDeviceName, dwLocationID, lpChannel, pftHandle);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetHiSpeedDeviceType(FTC_HANDLE ftHandle, LPDWORD lpdwHiSpeedDeviceType)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetHiSpeedDeviceType(ftHandle, lpdwHiSpeedDeviceType);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwHiSpeedDeviceType) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_GetHiSpeedDeviceType(ftHandle, lpdwHiSpeedDeviceType);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_Close(FTC_HANDLE ftHandle)
+ {
+-  return pFT2232hMpsseJtag->JTAG_CloseDevice(ftHandle);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_CloseDevice(ftHandle);
++    library().engine.LinuxFinishContext(ftHandle, status, true);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_CloseDevice(FTC_HANDLE ftHandle, PFTC_CLOSE_FINAL_STATE_PINS pCloseFinalStatePinsData)
+ {
+-  return pFT2232hMpsseJtag->JTAG_CloseDevice(ftHandle, pCloseFinalStatePinsData);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_CloseDevice(ftHandle, pCloseFinalStatePinsData);
++    library().engine.LinuxFinishContext(ftHandle, status, true);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_InitDevice(FTC_HANDLE ftHandle, DWORD dwClockDivisor)
+ {
+-  return pFT2232hMpsseJtag->JTAG_InitDevice(ftHandle, dwClockDivisor);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_InitDevice(ftHandle, dwClockDivisor);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_TurnOnDivideByFiveClockingHiSpeedDevice(FTC_HANDLE ftHandle)
+ {
+-  return pFT2232hMpsseJtag->JTAG_TurnOnDivideByFiveClockingHiSpeedDevice(ftHandle);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_TurnOnDivideByFiveClockingHiSpeedDevice(ftHandle);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_TurnOffDivideByFiveClockingHiSpeedDevice(FTC_HANDLE ftHandle)
+ {
+-  return pFT2232hMpsseJtag->JTAG_TurnOffDivideByFiveClockingHiSpeedDevice(ftHandle);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_TurnOffDivideByFiveClockingHiSpeedDevice(ftHandle);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_TurnOnAdaptiveClockingHiSpeedDevice(FTC_HANDLE ftHandle)
+ {
+-  return pFT2232hMpsseJtag->JTAG_TurnOnAdaptiveClockingHiSpeedDevice(ftHandle);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_TurnOnAdaptiveClockingHiSpeedDevice(ftHandle);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_TurnOffAdaptiveClockingHiSpeedDevice(FTC_HANDLE ftHandle)
+ {
+-  return pFT2232hMpsseJtag->JTAG_TurnOffAdaptiveClockingHiSpeedDevice(ftHandle);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_TurnOffAdaptiveClockingHiSpeedDevice(ftHandle);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_SetDeviceLatencyTimer(FTC_HANDLE ftHandle, BYTE timerValue)
+ {
+-  return pFT2232hMpsseJtag->JTAG_SetDeviceLatencyTimer(ftHandle, timerValue);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_SetDeviceLatencyTimer(ftHandle, timerValue);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetDeviceLatencyTimer(FTC_HANDLE ftHandle, LPBYTE lpTimerValue)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetDeviceLatencyTimer(ftHandle, lpTimerValue);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpTimerValue) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_GetDeviceLatencyTimer(ftHandle, lpTimerValue);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetClock(DWORD dwClockDivisor, LPDWORD lpdwClockFrequencyHz)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetClock(dwClockDivisor, lpdwClockFrequencyHz);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwClockFrequencyHz) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    FTC_STATUS status = library().engine.JTAG_GetClock(dwClockDivisor, lpdwClockFrequencyHz);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetHiSpeedDeviceClock(DWORD dwClockDivisor, LPDWORD lpdwClockFrequencyHz)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetHiSpeedDeviceClock(dwClockDivisor, lpdwClockFrequencyHz);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwClockFrequencyHz) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    FTC_STATUS status = library().engine.JTAG_GetHiSpeedDeviceClock(dwClockDivisor, lpdwClockFrequencyHz);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_SetClock(FTC_HANDLE ftHandle, DWORD dwClockDivisor, LPDWORD lpdwClockFrequencyHz)
+ {
+-  return pFT2232hMpsseJtag->JTAG_SetClock(ftHandle, dwClockDivisor, lpdwClockFrequencyHz);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwClockFrequencyHz) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_SetClock(ftHandle, dwClockDivisor, lpdwClockFrequencyHz);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_SetLoopback(FTC_HANDLE ftHandle, BOOL bLoopbackState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_SetDeviceLoopbackState(ftHandle, bLoopbackState);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_SetDeviceLoopbackState(ftHandle, bLoopbackState);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_SetGPIOs(FTC_HANDLE ftHandle, BOOL bControlLowInputOutputPins,
+                                 PFTC_INPUT_OUTPUT_PINS pLowInputOutputPinsData,
+                                 BOOL bControlHighInputOutputPins,
+                                 PFTC_INPUT_OUTPUT_PINS pHighInputOutputPinsData)
+ {
+-  return pFT2232hMpsseJtag->JTAG_SetGeneralPurposeInputOutputPins(ftHandle, bControlLowInputOutputPins,
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_SetGeneralPurposeInputOutputPins(ftHandle, bControlLowInputOutputPins,
+                                                                   pLowInputOutputPinsData, bControlHighInputOutputPins,
+                                                                   pHighInputOutputPinsData);
+-}
+-
+-extern "C" __declspec(dllexport)
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_SetHiSpeedDeviceGPIOs(FTC_HANDLE ftHandle, BOOL bControlLowInputOutputPins,
+                                              PFTC_INPUT_OUTPUT_PINS pLowInputOutputPinsData,
+                                              BOOL bControlHighInputOutputPins,
+                                              PFTH_INPUT_OUTPUT_PINS pHighInputOutputPinsData)
+ {
+-  return pFT2232hMpsseJtag->JTAG_SetHiSpeedDeviceGeneralPurposeInputOutputPins(ftHandle, bControlLowInputOutputPins,
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_SetHiSpeedDeviceGeneralPurposeInputOutputPins(ftHandle, bControlLowInputOutputPins,
+                                                                                pLowInputOutputPinsData, bControlHighInputOutputPins,
+                                                                                pHighInputOutputPinsData);
+-}
+-
+-extern "C" __declspec(dllexport)
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetGPIOs(FTC_HANDLE ftHandle, BOOL bControlLowInputOutputPins,
+                                 PFTC_LOW_HIGH_PINS pLowPinsInputData,
+                                 BOOL bControlHighInputOutputPins,
+                                 PFTC_LOW_HIGH_PINS pHighPinsInputData)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetGeneralPurposeInputOutputPins(ftHandle, bControlLowInputOutputPins,
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_GetGeneralPurposeInputOutputPins(ftHandle, bControlLowInputOutputPins,
+                                                                   pLowPinsInputData, bControlHighInputOutputPins,
+                                                                   pHighPinsInputData);
+-}
+-
+-extern "C" __declspec(dllexport)
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetHiSpeedDeviceGPIOs(FTC_HANDLE ftHandle, BOOL bControlLowInputOutputPins,
+                                              PFTC_LOW_HIGH_PINS pLowPinsInputData,
+                                              BOOL bControlHighInputOutputPins,
+                                              PFTH_LOW_HIGH_PINS pHighPinsInputData)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetHiSpeedDeviceGeneralPurposeInputOutputPins(ftHandle, bControlLowInputOutputPins,
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_GetHiSpeedDeviceGeneralPurposeInputOutputPins(ftHandle, bControlLowInputOutputPins,
+                                                                                pLowPinsInputData, bControlHighInputOutputPins,
+                                                                                pHighPinsInputData);
+-}
+-
+-extern "C" __declspec(dllexport)
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_Write(FTC_HANDLE ftHandle, BOOL bInstructionTestData, DWORD dwNumBitsToWrite,
+                              PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                              DWORD dwTapControllerState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_WriteDataToExternalDevice(ftHandle, bInstructionTestData, dwNumBitsToWrite,
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_WriteDataToExternalDevice(ftHandle, bInstructionTestData, dwNumBitsToWrite,
+                                                            pWriteDataBuffer, dwNumBytesToWrite, dwTapControllerState);
+-}
+-
+-extern "C" __declspec(dllexport)
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_Read(FTC_HANDLE ftHandle, BOOL bInstructionTestData, DWORD dwNumBitsToRead,
+                             PReadDataByteBuffer pReadDataBuffer, LPDWORD lpdwNumBytesReturned,
+                             DWORD dwTapControllerState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_ReadDataFromExternalDevice(ftHandle, bInstructionTestData, dwNumBitsToRead,
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwNumBytesReturned) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    *lpdwNumBytesReturned = 0;
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_ReadDataFromExternalDevice(ftHandle, bInstructionTestData, dwNumBitsToRead,
+                                                             pReadDataBuffer, lpdwNumBytesReturned, dwTapControllerState);
+-}
+-
+-extern "C" __declspec(dllexport)
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_WriteRead(FTC_HANDLE ftHandle, BOOL bInstructionData, DWORD dwNumBitsToWriteRead,
+                                  PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                  PReadDataByteBuffer pReadDataBuffer, LPDWORD lpdwNumBytesReturned,
+                                  DWORD dwTapControllerState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_WriteReadDataToFromExternalDevice(ftHandle, bInstructionData, dwNumBitsToWriteRead,
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwNumBytesReturned) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    *lpdwNumBytesReturned = 0;
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_WriteReadDataToFromExternalDevice(ftHandle, bInstructionData, dwNumBitsToWriteRead,
+                                                                    pWriteDataBuffer,  dwNumBytesToWrite,
+                                                                    pReadDataBuffer, lpdwNumBytesReturned, dwTapControllerState);
+-}
+-
+-extern "C" __declspec(dllexport)
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GenerateClockPulses(FTC_HANDLE ftHandle, DWORD dwNumClockPulses)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GenerateTCKClockPulses(ftHandle, dwNumClockPulses);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_GenerateTCKClockPulses(ftHandle, dwNumClockPulses);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GenerateClockPulsesHiSpeedDevice(FTC_HANDLE ftHandle, BOOL bPulseClockTimesEightFactor, DWORD dwNumClockPulses, BOOL bControlLowInputOutputPin, BOOL bStopClockPulsesState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GenerateClockPulsesHiSpeedDevice(ftHandle, bPulseClockTimesEightFactor, dwNumClockPulses, bControlLowInputOutputPin, bStopClockPulsesState);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_GenerateClockPulsesHiSpeedDevice(ftHandle, bPulseClockTimesEightFactor, dwNumClockPulses, bControlLowInputOutputPin, bStopClockPulsesState);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_ClearCmdSequence(void)
+ {
+-  return pFT2232hMpsseJtag->JTAG_ClearCommandSequence();
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    FTC_STATUS status = library().engine.JTAG_ClearCommandSequence();
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_AddWriteCmd(BOOL bInstructionTestData, DWORD dwNumBitsToWrite,
+                                    PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                    DWORD dwTapControllerState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_AddWriteCommand(bInstructionTestData, dwNumBitsToWrite, pWriteDataBuffer,
++  try {
++    FtcLock lock(&apiMutex);
++
++    FTC_STATUS status = library().engine.JTAG_AddWriteCommand(bInstructionTestData, dwNumBitsToWrite, pWriteDataBuffer,
+                                                  dwNumBytesToWrite, dwTapControllerState);
+-}
+-
+-extern "C" __declspec(dllexport)
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_AddReadCmd(BOOL bInstructionTestData, DWORD dwNumBitsToRead, DWORD dwTapControllerState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_AddReadCommand(bInstructionTestData, dwNumBitsToRead, dwTapControllerState);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    FTC_STATUS status = library().engine.JTAG_AddReadCommand(bInstructionTestData, dwNumBitsToRead, dwTapControllerState);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_AddWriteReadCmd(BOOL bInstructionTestData, DWORD dwNumBitsToWriteRead,
+                                        PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                        DWORD dwTapControllerState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_AddWriteReadCommand(bInstructionTestData, dwNumBitsToWriteRead, pWriteDataBuffer,
++  try {
++    FtcLock lock(&apiMutex);
++
++    FTC_STATUS status = library().engine.JTAG_AddWriteReadCommand(bInstructionTestData, dwNumBitsToWriteRead, pWriteDataBuffer,
+                                                      dwNumBytesToWrite, dwTapControllerState);
+-}
+-
+-extern "C" __declspec(dllexport)
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_ClearDeviceCmdSequence(FTC_HANDLE ftHandle)
+ {
+-  return pFT2232hMpsseJtag->JTAG_ClearDeviceCommandSequence(ftHandle);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_ClearDeviceCommandSequence(ftHandle);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_AddDeviceWriteCmd(FTC_HANDLE ftHandle, BOOL bInstructionTestData, DWORD dwNumBitsToWrite,
+                                          PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                          DWORD dwTapControllerState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_AddDeviceWriteCommand(ftHandle, bInstructionTestData, dwNumBitsToWrite,
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_AddDeviceWriteCommand(ftHandle, bInstructionTestData, dwNumBitsToWrite,
+                                                        pWriteDataBuffer, dwNumBytesToWrite, dwTapControllerState);
+-}
+-
+-extern "C" __declspec(dllexport)
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_AddDeviceReadCmd(FTC_HANDLE ftHandle, BOOL bInstructionTestData, DWORD dwNumBitsToRead, DWORD dwTapControllerState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_AddDeviceReadCommand(ftHandle, bInstructionTestData, dwNumBitsToRead, dwTapControllerState);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_AddDeviceReadCommand(ftHandle, bInstructionTestData, dwNumBitsToRead, dwTapControllerState);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_AddDeviceWriteReadCmd(FTC_HANDLE ftHandle, BOOL bInstructionTestData, DWORD dwNumBitsToWriteRead,
+                                              PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                              DWORD dwTapControllerState)
+ {
+-  return pFT2232hMpsseJtag->JTAG_AddDeviceWriteReadCommand(ftHandle, bInstructionTestData, dwNumBitsToWriteRead, pWriteDataBuffer,
++  try {
++    FtcLock lock(&apiMutex);
++
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_AddDeviceWriteReadCommand(ftHandle, bInstructionTestData, dwNumBitsToWriteRead, pWriteDataBuffer,
+                                                            dwNumBytesToWrite, dwTapControllerState);
+-}
+-
+-extern "C" __declspec(dllexport)
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_ExecuteCmdSequence(FTC_HANDLE ftHandle, PReadCmdSequenceDataByteBuffer pReadCmdSequenceDataBuffer,
+                                           LPDWORD lpdwNumBytesReturned)
+ {
+-  return pFT2232hMpsseJtag->JTAG_ExecuteCommandSequence(ftHandle, pReadCmdSequenceDataBuffer, lpdwNumBytesReturned);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++    if (!lpdwNumBytesReturned) return FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
++    *lpdwNumBytesReturned = 0;
++    if (!ftc_native_handle(ftHandle)) return FTC_INVALID_HANDLE;
++    library().engine.LinuxSelectContext(ftHandle);
++    FTC_STATUS status = library().engine.JTAG_ExecuteCommandSequence(ftHandle, pReadCmdSequenceDataBuffer, lpdwNumBytesReturned);
++    library().engine.LinuxFinishContext(ftHandle, status, false);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetDllVersion(LPSTR lpDllVersionBuffer, DWORD dwBufferSize)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetDllVersion(lpDllVersionBuffer, dwBufferSize);
+-}
+-
+-extern "C" __declspec(dllexport)
++  try {
++    FtcLock lock(&apiMutex);
++
++    FTC_STATUS status = library().engine.JTAG_GetDllVersion(lpDllVersionBuffer, dwBufferSize);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
++
++extern "C" FTCJTAG_API
+ FTC_STATUS WINAPI JTAG_GetErrorCodeString(LPSTR lpLanguage, FTC_STATUS StatusCode, LPSTR lpErrorMessageBuffer, DWORD dwBufferSize)
+ {
+-  return pFT2232hMpsseJtag->JTAG_GetErrorCodeString(lpLanguage, StatusCode, lpErrorMessageBuffer, dwBufferSize);
+-}
+-//---------------------------------------------------------------------------
+-
++  try {
++    FtcLock lock(&apiMutex);
++
++    FTC_STATUS status = library().engine.JTAG_GetErrorCodeString(lpLanguage, StatusCode, lpErrorMessageBuffer, dwBufferSize);
++    return status;
++  } catch (const std::bad_alloc&) { return FTC_INSUFFICIENT_RESOURCES; }
++    catch (const std::length_error&) { return FTC_COMMAND_SEQUENCE_BUFFER_FULL; }
++    catch (...) { return FTC_IO_ERROR; }
++}
+--- upstream/ftcjtag/FTCJTAG.h
++++ include/FTCJTAG.h
+@@ -30,19 +30,11 @@
+ #define FTCJTAG_H
+ 
+ 
+-// The following ifdef block is the standard way of creating macros
+-// which make exporting from a DLL simpler.  All files within this DLL
+-// are compiled with the FTCJTAG_EXPORTS symbol defined on the command line.
+-// This symbol should not be defined on any project that uses this DLL.
+-// This way any other project whose source files include this file see
+-// FTCJTAG_API functions as being imported from a DLL, whereas this DLL
+-// sees symbols defined with this macro as being exported.
+-
+-#ifdef FTCJTAG_EXPORTS
+-#define FTCJTAG_API __declspec(dllexport)
+-#else
+-#define FTCJTAG_API __declspec(dllimport)
+-#endif
++/* Linux uses the matching D2XX package's 32-bit Windows-compatible types. */
++#include <stdint.h>
++#include <sys/time.h>
++#include "WinTypes.h"
++#define FTCJTAG_API __attribute__((visibility("default")))
+ 
+ typedef DWORD FTC_HANDLE;
+ typedef ULONG FTC_STATUS;
+@@ -105,7 +97,9 @@
+ #define FTC_INVALID_LANGUAGE_CODE 53
+ #define FTC_INVALID_STATUS_CODE 54
+ 
+-#ifdef __cplusplus
++#if defined(__cplusplus)
++static_assert(sizeof(DWORD) == 4 && sizeof(ULONG) == 4 && sizeof(BOOL) == 4, "D2XX ABI widths");
++static_assert(sizeof(BYTE) == 1 && sizeof(WORD) == 2, "D2XX ABI widths");
+ extern "C" {
+ #endif
+ 
+--- upstream/ftcjtag/FT2232c.cpp
++++ src/FT2232c.cpp
+@@ -132,7 +132,7 @@
+         bDeviceNameFound = false;
+ 
+         // If the FT_GetDeviceInfoDetail function returns a location id of 0 then this device is already open
+-        Status = FT_GetDeviceInfoDetail(FT2232CIndexes[dwDeviceIndex], &dwFlags, &dwDeviceType, &dwProductVendorID,
++        Status = ftc_device_detail(FT2232CIndexes[dwDeviceIndex], &dwFlags, &dwDeviceType, &dwProductVendorID,
+                                         &dwLocID, szSerialNumber, szDeviceNameBuffer, &ftHandle);
+ 
+         if (Status == FTC_SUCCESS)
+@@ -205,198 +205,35 @@
+ 
+ FTC_STATUS FT2232c::FTC_GetNumDevices(LPDWORD lpdwNumDevices, FT2232CDeviceIndexes *FT2232CIndexes)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumOfDevices = 0;
+-  FT_DEVICE_LIST_INFO_NODE *pDevInfoList;
+-  FT_DEVICE_LIST_INFO_NODE devInfo;
+-  DWORD dwDeviceIndex = 0;
+-  BOOL bFT2232CTypeDevice = false;
+-
+-  *lpdwNumDevices = 0;
+-
+-  // Get the number of devices connected to the system
+-  Status = FT_CreateDeviceInfoList(&dwNumOfDevices);
+-
+-  if (Status == FTC_SUCCESS)
+-  {
+-    if (dwNumOfDevices > 0)
+-    {
+-      // allocate storage for the device list based on dwNumOfDevices
+-      if ((pDevInfoList = new FT_DEVICE_LIST_INFO_NODE[dwNumOfDevices]) != NULL )
+-      {
+-        Status = FT_GetDeviceInfoList(pDevInfoList, &dwNumOfDevices);
+-
+-        if (Status == FTC_SUCCESS)
+-        {
+-          do
+-          {
+-            devInfo = pDevInfoList[dwDeviceIndex];
+-
+-            Status = FTC_IsDeviceFT2232CType(devInfo, &bFT2232CTypeDevice);
+-
+-            if (Status == FTC_SUCCESS)
+-            {
+-              if (bFT2232CTypeDevice == TRUE)
+-              {
+-                // The number of devices returned is, not opened devices ie channel A plus devices opened by the
+-                // calling application. Devices previously opened by another application are not included in this
+-                // number.
+-                (*FT2232CIndexes)[*lpdwNumDevices] = dwDeviceIndex;
+-
+-                *lpdwNumDevices = *lpdwNumDevices + 1;
+-              }
+-            }
+-
+-            dwDeviceIndex++;
+-          }
+-          while ((dwDeviceIndex < dwNumOfDevices) && (Status == FTC_SUCCESS));
+-        }
+-
+-        delete pDevInfoList;
+-      }
+-      else
+-        Status = FTC_INSUFFICIENT_RESOURCES;
+-    }
+-  }
+-
+-  return Status;
++return ftc_enumerate(false, lpdwNumDevices, *FT2232CIndexes);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_GetNumNotOpenedDevices(LPDWORD lpdwNumNotOpenedDevices, FT2232CDeviceIndexes *FT2232CIndexes)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumOfDevices = 0;
+-  FT_DEVICE_LIST_INFO_NODE *pDevInfoList;
+-  FT_DEVICE_LIST_INFO_NODE devInfo;
+-  DWORD dwDeviceIndex = 0;
+-  BOOL bFT2232CTypeDevice = false;
+-
+-  *lpdwNumNotOpenedDevices = 0;
+-
+-  // Get the number of devices connected to the system
+-  Status = FT_CreateDeviceInfoList(&dwNumOfDevices);
+-
+-  if (Status == FTC_SUCCESS)
+-  {
+-    if (dwNumOfDevices > 0)
+-    {
+-      // allocate storage for the device list based on dwNumOfDevices
+-      if ((pDevInfoList = new FT_DEVICE_LIST_INFO_NODE[dwNumOfDevices]) != NULL )
+-      {
+-        Status = FT_GetDeviceInfoList(pDevInfoList, &dwNumOfDevices);
+-
+-        if (Status == FTC_SUCCESS)
+-        {
+-          do
+-          {
+-            devInfo = pDevInfoList[dwDeviceIndex];
+-
+-            Status = FTC_IsDeviceFT2232CType(devInfo, &bFT2232CTypeDevice);
+-
+-            if (Status == FTC_SUCCESS)
+-            {
+-              if ((bFT2232CTypeDevice == TRUE) && ((devInfo.Flags & DEVICE_OPENED_FLAG) == 0))
+-              {
+-                (*FT2232CIndexes)[*lpdwNumNotOpenedDevices] = dwDeviceIndex;
+-
+-                *lpdwNumNotOpenedDevices = *lpdwNumNotOpenedDevices + 1;
+-              }
+-            }
+-
+-            dwDeviceIndex++;
+-          }
+-          while ((dwDeviceIndex < dwNumOfDevices) && (Status == FTC_SUCCESS));
+-        }
+-
+-        delete pDevInfoList;
+-      }
+-      else
+-        Status = FTC_INSUFFICIENT_RESOURCES;
+-    }
+-  }
+-
+-  return Status;
++return ftc_enumerate(false, lpdwNumNotOpenedDevices, *FT2232CIndexes, true);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_GetDeviceNameLocationID(DWORD dwDeviceIndex, LPSTR lpDeviceName, DWORD dwBufferSize, LPDWORD lpdwLocationID)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumDevices = 0;
+-  FT2232CDeviceIndexes FT2232CIndexes;
+-  DWORD dwFlags = 0;
+-  DWORD dwDeviceType = 0;
+-  DWORD dwProductVendorID = 0;
+-  SerialNumber szSerialNumber;
+-  char szDeviceNameBuffer[DEVICE_STRING_BUFF_SIZE + 1];
+-  FT_HANDLE ftHandle;
+-
+-  if (lpDeviceName != NULL)
+-  {
+-    Status = FTC_GetNumDevices(&dwNumDevices, &FT2232CIndexes);
+-
+-    if (Status == FTC_SUCCESS)
+-    {
+-      if (dwNumDevices > 0)
+-      {
+-        if (dwDeviceIndex < dwNumDevices)
+-        {
+-          Status = FT_GetDeviceInfoDetail(FT2232CIndexes[dwDeviceIndex], &dwFlags, &dwDeviceType, &dwProductVendorID,
+-                                         lpdwLocationID, szSerialNumber, szDeviceNameBuffer, &ftHandle);
+-
+-          if (Status == FTC_SUCCESS)
+-          {
+-            if (strlen(szDeviceNameBuffer) <= dwBufferSize)
+-              strcpy(lpDeviceName, szDeviceNameBuffer);
+-            else
+-              Status = FTC_DEVICE_NAME_BUFFER_TOO_SMALL;
+-          }
+-        }
+-        else
+-          Status = FTC_INVALID_DEVICE_NAME_INDEX;
+-      }
+-      else
+-        Status = FTC_DEVICE_NOT_FOUND;
+-    }
+-  }
+-  else
+-    Status = FTC_NULL_DEVICE_NAME_BUFFER_POINTER;
+-
+-  return Status;
++return ftc_name(false, dwDeviceIndex, lpDeviceName, dwBufferSize, lpdwLocationID, nullptr, 0, nullptr);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_OpenSpecifiedDevice(LPSTR lpDeviceName, DWORD dwLocationID, FTC_HANDLE *pftHandle)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  FT_HANDLE ftHandle;
+-
+-  if (lpDeviceName != NULL)
+-  {
+-    Status = FTC_IsDeviceNameLocationIDValid(lpDeviceName, dwLocationID);
+-
+-    if (Status == FTC_SUCCESS)
+-    {
+-      if (!FTC_DeviceInUse(lpDeviceName, dwLocationID))
+-      {
+-        if (!FTC_DeviceOpened(lpDeviceName, dwLocationID, pftHandle))
+-        {
+-          Status = FT_OpenEx((PVOID)dwLocationID, FT_OPEN_BY_LOCATION, &ftHandle);
+-
+-          if (Status == FTC_SUCCESS)
+-          {
+-            *pftHandle = (DWORD)ftHandle;
+-
+-            FTC_InsertDeviceHandle(lpDeviceName, dwLocationID, *pftHandle);
+-          }
+-        }
+-      }
+-      else
+-        Status = FTC_DEVICE_IN_USE;
+-    }
+-  }
+-  else
+-    Status = FTC_NULL_DEVICE_NAME_BUFFER_POINTER;
+-
+-  return Status;
++*pftHandle = 0;
++  if (!lpDeviceName) return FTC_NULL_DEVICE_NAME_BUFFER_POINTER;
++  if (strlen(lpDeviceName) >= MAX_NUM_DEVICE_NAME_CHARS) return FTC_INVALID_DEVICE_NAME;
++
++  if (FTC_DeviceOpened(lpDeviceName, dwLocationID, pftHandle)) return FTC_SUCCESS;
++  if (uiNumOpenedDevices >= MAX_NUM_DEVICES) return FTC_INSUFFICIENT_RESOURCES;
++  FT_HANDLE native = nullptr;
++  DWORD type = 0;
++  FTC_STATUS status = ftc_open_selected(lpDeviceName, dwLocationID, nullptr, false, &native, &type);
++  if (status) return status;
++  *pftHandle = ftc_register_handle(native);
++  if (!*pftHandle) { FT_Close(native); return FTC_INSUFFICIENT_RESOURCES; }
++  FTC_InsertDeviceHandle(lpDeviceName, dwLocationID, *pftHandle);
++  return FTC_SUCCESS;
+ }
+ 
+ FTC_STATUS FT2232c::FTC_OpenDevice(FTC_HANDLE *pftHandle)
+@@ -438,9 +275,9 @@
+ 
+   if (Status == FTC_SUCCESS)
+   {
+-    Status = FT_Close((FT_HANDLE)ftHandle);
+-
+-    FTC_RemoveDeviceHandle(ftHandle);
++    Status = ftc_close_handle(ftHandle);
++
++    if (Status == FTC_SUCCESS) FTC_RemoveDeviceHandle(ftHandle);
+   }
+ 
+   return Status;
+@@ -453,18 +290,8 @@
+ 
+ FTC_STATUS FT2232c::FTC_SetDeviceLoopbackState(FTC_HANDLE ftHandle, BOOL bLoopbackState)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-
+-  if (bLoopbackState == false)
+-    // turn off loopback
+-    FTC_AddByteToOutputBuffer(TURN_OFF_LOOPBACK_CMD, true);
+-  else
+-    // turn on loopback
+-    FTC_AddByteToOutputBuffer(TURN_ON_LOOPBACK_CMD, true);
+-
+-  FTC_SendBytesToDevice(ftHandle);
+-
+-  return Status;
++FTC_AddByteToOutputBuffer(bLoopbackState ? TURN_ON_LOOPBACK_CMD : TURN_OFF_LOOPBACK_CMD, true);
++  return FTC_SendBytesToDevice(ftHandle);
+ }
+ 
+ void FT2232c::FTC_InsertDeviceHandle(LPSTR lpDeviceName, DWORD dwLocationID, FTC_HANDLE ftHandle)
+@@ -560,17 +387,17 @@
+   DWORD dwNumBytesRead = 0;
+   DWORD dwNumBytesDeviceInputBuffer;
+ 
+-  Status = FT_ResetDevice((FT_HANDLE)ftHandle);
++  Status = FT_ResetDevice(ftc_native_handle(ftHandle));
+ 
+   if (Status == FTC_SUCCESS)
+   {
+     // Get the number of bytes in the device input buffer
+-    Status = FT_GetQueueStatus((FT_HANDLE)ftHandle, &dwNumBytesDeviceInputBuffer);
++    Status = FT_GetQueueStatus(ftc_native_handle(ftHandle), &dwNumBytesDeviceInputBuffer);
+ 
+     if (Status == FTC_SUCCESS)
+     {
+       if (dwNumBytesDeviceInputBuffer > 0)
+-        FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead);
++        Status = FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, std::min<DWORD>(dwNumBytesDeviceInputBuffer, INPUT_BUFFER_SIZE), &dwNumBytesRead);
+     }
+   }
+ 
+@@ -579,7 +406,7 @@
+ 
+ FTC_STATUS FT2232c::FTC_SetDeviceUSBBufferSizes(FTC_HANDLE ftHandle, DWORD InputBufferSize, DWORD OutputBufferSize)
+ {
+-  return FT_SetUSBParameters((FT_HANDLE)ftHandle, InputBufferSize, OutputBufferSize);
++  return FT_SetUSBParameters(ftc_native_handle(ftHandle), InputBufferSize, OutputBufferSize);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_SetDeviceSpecialCharacters(FTC_HANDLE ftHandle, BOOLEAN bEventEnabled, UCHAR EventCharacter,
+@@ -589,34 +416,34 @@
+ 	UCHAR ErrorCharEnabled = UCHAR(bErrorEnabled);
+ 
+   // Set the special characters for the device. disable event and error characters
+-  return FT_SetChars((FT_HANDLE)ftHandle, EventCharacter, EventCharEnabled, ErrorCharacter, ErrorCharEnabled);
++  return FT_SetChars(ftc_native_handle(ftHandle), EventCharacter, EventCharEnabled, ErrorCharacter, ErrorCharEnabled);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_SetReadWriteDeviceTimeouts(FTC_HANDLE ftHandle, DWORD dwReadTimeoutmSec, DWORD dwWriteTimeoutmSec)
+ {
+   // Sets the read and write timeouts in milli-seconds for the device
+-  return FT_SetTimeouts((FT_HANDLE)ftHandle, dwReadTimeoutmSec, dwWriteTimeoutmSec);
++  return FT_SetTimeouts(ftc_native_handle(ftHandle), dwReadTimeoutmSec, dwWriteTimeoutmSec);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_SetDeviceLatencyTimer(FTC_HANDLE ftHandle, BYTE LatencyTimermSec)
+ {
+   // Set the device latency timer to a number of milliseconds
+-  return FT_SetLatencyTimer((FT_HANDLE)ftHandle, LatencyTimermSec);
++  return FT_SetLatencyTimer(ftc_native_handle(ftHandle), LatencyTimermSec);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_GetDeviceLatencyTimer(FTC_HANDLE ftHandle, LPBYTE lpLatencyTimermSec)
+ {
+-  return FT_GetLatencyTimer((FT_HANDLE)ftHandle, lpLatencyTimermSec);
++  return FT_GetLatencyTimer(ftc_native_handle(ftHandle), lpLatencyTimermSec);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_ResetMPSSEInterface(FTC_HANDLE ftHandle)
+ {
+-  return FT_SetBitMode((FT_HANDLE)ftHandle, MPSSE_INTERFACE_MASK, RESET_MPSSE_INTERFACE);
++  return FT_SetBitMode(ftc_native_handle(ftHandle), MPSSE_INTERFACE_MASK, RESET_MPSSE_INTERFACE);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_EnableMPSSEInterface(FTC_HANDLE ftHandle)
+ {
+-  return FT_SetBitMode((FT_HANDLE)ftHandle, MPSSE_INTERFACE_MASK, ENABLE_MPSSE_INTERFACE);
++  return FT_SetBitMode(ftc_native_handle(ftHandle), MPSSE_INTERFACE_MASK, ENABLE_MPSSE_INTERFACE);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_SendReceiveCommandFromMPSSEInterface(FTC_HANDLE ftHandle, BOOLEAN bSendEchoCommandContinuouslyOnce, BYTE EchoCommand, LPBOOL lpbCommandEchod)
+@@ -635,7 +462,8 @@
+   {
+     // Causes the device to echo back the command character and wait in command mode
+     FTC_AddByteToOutputBuffer(EchoCommand, true);
+-    FTC_SendBytesToDevice(ftHandle);
++    Status = FTC_SendBytesToDevice(ftHandle);
++    if (Status) return Status;
+   }
+ 
+   GetLocalTime(&StartTime);
+@@ -647,11 +475,12 @@
+     {
+       // Causes the device to echo back the command character and wait in command mode
+       FTC_AddByteToOutputBuffer(EchoCommand, true);
+-      FTC_SendBytesToDevice(ftHandle);
++      Status = FTC_SendBytesToDevice(ftHandle);
++    if (Status) return Status;
+     }
+ 
+     // Get the number of bytes in the device input buffer
+-    Status = FT_GetQueueStatus((FT_HANDLE)ftHandle, &dwNumBytesDeviceInputBuffer);
++    Status = FT_GetQueueStatus(ftc_native_handle(ftHandle), &dwNumBytesDeviceInputBuffer);
+ 
+     if (Status == FTC_SUCCESS)
+     {
+@@ -664,7 +493,7 @@
+     {
+       if (dwNumBytesDeviceInputBuffer > 0)
+       {
+-        FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead);
++        Status = FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, std::min<DWORD>(dwNumBytesDeviceInputBuffer, INPUT_BUFFER_SIZE), &dwNumBytesRead);
+ 
+         if (dwNumBytesRead > 0)
+         {
+@@ -709,12 +538,13 @@
+   BOOL bCommandEchod = false;
+ 
+   // Get the number of bytes in the device input buffer
+-  Status = FT_GetQueueStatus((FT_HANDLE)ftHandle, &dwNumBytesDeviceInputBuffer);
++  Status = FT_GetQueueStatus(ftc_native_handle(ftHandle), &dwNumBytesDeviceInputBuffer);
+ 
+   if (Status == FTC_SUCCESS)
+   {
+     if (dwNumBytesDeviceInputBuffer > 0)
+-      FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead);
++      Status = FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, std::min<DWORD>(dwNumBytesDeviceInputBuffer, INPUT_BUFFER_SIZE), &dwNumBytesRead);
++    if (Status) return Status;
+ 
+     Status = FTC_SendReceiveCommandFromMPSSEInterface(ftHandle, TRUE, AA_ECHO_CMD_1, &bCommandEchod);
+ 
+@@ -740,30 +570,10 @@
+ 
+ BOOLEAN FT2232c::FTC_Timeout(SYSTEMTIME StartSystemTime, DWORD dwTimeoutmSecs)
+ {
+-  BOOLEAN bTimoutExpired = false;
+-  FILETIME StartFileTime;
+-  ULARGE_INTEGER StartTime;
+-  SYSTEMTIME EndSystemTime;
+-  FILETIME EndFileTime;
+-  ULARGE_INTEGER EndTime;
+-  ULONGLONG ulTimeoutmSecs = dwTimeoutmSecs * CONVERT_1MS_TO_100NS; //10000;
+-
+-  GetLocalTime(&EndSystemTime);
+-
+-  SystemTimeToFileTime(&StartSystemTime, &StartFileTime);
+-
+-  StartTime.LowPart = StartFileTime.dwLowDateTime;
+-  StartTime.HighPart = StartFileTime.dwHighDateTime;
+-
+-  SystemTimeToFileTime(&EndSystemTime, &EndFileTime);
+-
+-  EndTime.LowPart = EndFileTime.dwLowDateTime;
+-  EndTime.HighPart = EndFileTime.dwHighDateTime;
+-
+-  if ((EndTime.QuadPart - StartTime.QuadPart) > ulTimeoutmSecs)
+-    bTimoutExpired = true;
+-
+-  return bTimoutExpired;
++SYSTEMTIME end;
++  GetLocalTime(&end);
++  int64_t us = (int64_t(end.tv_sec) - StartSystemTime.tv_sec) * 1000000 + end.tv_usec - StartSystemTime.tv_usec;
++  return us >= int64_t(dwTimeoutmSecs) * 1000;
+ }
+ 
+ FTC_STATUS FT2232c::FTC_GetNumberBytesFromDeviceInputBuffer(FTC_HANDLE ftHandle, LPDWORD lpdwNumBytesDeviceInputBuffer)
+@@ -776,7 +586,7 @@
+   do
+   {
+     // Get the number of bytes in the device input buffer
+-    Status = FT_GetQueueStatus((FT_HANDLE)ftHandle, lpdwNumBytesDeviceInputBuffer);
++    Status = FT_GetQueueStatus(ftc_native_handle(ftHandle), lpdwNumBytesDeviceInputBuffer);
+ 
+     if (Status == FTC_SUCCESS)
+     {
+@@ -800,6 +610,7 @@
+   if (bClearOutputBuffer == TRUE)
+     dwNumBytesToSend = 0;
+ 
++  if (dwNumBytesToSend >= OUTPUT_BUFFER_SIZE) throw std::length_error("output buffer full");
+   OutputBuffer[dwNumBytesToSend] = (dwOutputByte & '\xFF');
+ 
+   dwNumBytesToSend = dwNumBytesToSend + 1;
+@@ -812,208 +623,44 @@
+ 
+ FTC_STATUS FT2232c::FTC_SendBytesToDevice(FTC_HANDLE ftHandle)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumDataBytesToSend = 0;
+-  DWORD dwNumBytesSent = 0;
+-  DWORD dwTotalNumBytesSent = 0;
+-
+-  if (dwNumBytesToSend > MAX_NUM_BYTES_USB_WRITE)
+-  {
+-    do
+-    {
+-      // 25/08/05 - Can only use 4096 byte block as Windows 2000 Professional does not allow you to alter the USB buffer size
+-      // 25/08/05 - Windows 2000 Professional always sets the USB buffer size to 4K ie 4096
+-      if ((dwTotalNumBytesSent + MAX_NUM_BYTES_USB_WRITE) <= dwNumBytesToSend)
+-        dwNumDataBytesToSend = MAX_NUM_BYTES_USB_WRITE;
+-      else
+-        dwNumDataBytesToSend = (dwNumBytesToSend - dwTotalNumBytesSent);
+-
+-      // This function sends data to a FT2232C dual type device. The dwNumBytesToSend variable specifies the number of
+-      // bytes in the output buffer to be sent to a FT2232C dual type device. The dwNumBytesSent variable contains
+-      // the actual number of bytes sent to a FT2232C dual type device.
+-      Status = FT_Write((FT_HANDLE)ftHandle, &OutputBuffer[dwTotalNumBytesSent], dwNumDataBytesToSend, &dwNumBytesSent);
+-
+-      dwTotalNumBytesSent = dwTotalNumBytesSent + dwNumBytesSent;
+-    }
+-    while ((dwTotalNumBytesSent < dwNumBytesToSend) && (Status == FTC_SUCCESS)); 
+-  }
+-  else
+-  {
+-    // This function sends data to a FT2232C dual type device. The dwNumBytesToSend variable specifies the number of
+-    // bytes in the output buffer to be sent to a FT2232C dual type device. The dwNumBytesSent variable contains
+-    // the actual number of bytes sent to a FT2232C dual type device.
+-    Status = FT_Write((FT_HANDLE)ftHandle, OutputBuffer, dwNumBytesToSend, &dwNumBytesSent);
+-  }
+-
++FTC_STATUS status = ftc_write_exact(ftc_native_handle(ftHandle), OutputBuffer, dwNumBytesToSend);
+   dwNumBytesToSend = 0;
+-
+-  return Status;
++  return status;
+ }
+ 
+ FTC_STATUS FT2232c::FTC_ReadBytesFromDevice(FTC_HANDLE ftHandle, PInputByteBuffer InputBuffer,
+                                             DWORD dwNumBytesToRead, LPDWORD lpdwNumBytesRead)
+ {
+-  // This function reads data from a FT2232C dual type device. The dwNumBytesToRead variable specifies the maximum
+-  // number of bytes to be read from a FT2232C dual type device. The lpdwNumBytesRead variable contains the actual
+-  // number of bytes read from a FT2232C dual type device, which may range from zero to the actual number of bytes
+-  // requested, depending on how many have been received at the time of the request + the read timeout value.
+-  // The bytes read from a FT2232C dual type device, will be returned in the input buffer.
+-  return FT_Read((FT_HANDLE)ftHandle, InputBuffer, dwNumBytesToRead, lpdwNumBytesRead);
++if (dwNumBytesToRead > INPUT_BUFFER_SIZE) return FTC_IO_ERROR;
++  return FT_Read(ftc_native_handle(ftHandle), *InputBuffer, dwNumBytesToRead, lpdwNumBytesRead);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_ReadFixedNumBytesFromDevice(FTC_HANDLE ftHandle, PInputByteBuffer InputBuffer,
+                                                     DWORD dwNumBytesToRead, LPDWORD lpdwNumDataBytesRead)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumBytesDeviceInputBuffer = 0;
+-  InputByteBuffer TmpInputByteBuffer;
+-  DWORD dwNumBytesRead = 0;
+-  DWORD dwBytesReadIndex = 0;
+-
+-  do
+-  {
+-    Status = FTC_GetNumberBytesFromDeviceInputBuffer(ftHandle, &dwNumBytesDeviceInputBuffer);
+-
+-    if ((Status == FTC_SUCCESS) && (dwNumBytesDeviceInputBuffer > 0))
+-    {
+-      Status = FTC_ReadBytesFromDevice(ftHandle, &TmpInputByteBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead);
+-
+-      if (Status == FTC_SUCCESS)
+-      {
+-        for (dwBytesReadIndex = 0 ; dwBytesReadIndex < dwNumBytesRead; dwBytesReadIndex++)
+-        {
+-          (*InputBuffer)[*lpdwNumDataBytesRead] = TmpInputByteBuffer[dwBytesReadIndex];
+-          *lpdwNumDataBytesRead = (*lpdwNumDataBytesRead + 1);
+-        }
+-      }
+-    }
+-  }
+-  while ((*lpdwNumDataBytesRead < dwNumBytesToRead) && (Status == FTC_SUCCESS));
+-
+-  return Status;
++if (dwNumBytesToRead > INPUT_BUFFER_SIZE || *lpdwNumDataBytesRead > dwNumBytesToRead) return FTC_IO_ERROR;
++  DWORD existing = *lpdwNumDataBytesRead;
++  DWORD received = 0;
++  FTC_STATUS status = ftc_read_exact(ftc_native_handle(ftHandle), (*InputBuffer) + existing, dwNumBytesToRead - existing, &received);
++  *lpdwNumDataBytesRead += received;
++  return status;
+ }
+ 
+ FTC_STATUS FT2232c::FTC_SendReadBytesToFromDevice(FTC_HANDLE ftHandle, PInputByteBuffer InputBuffer,
+                                                   DWORD dwNumBytesToRead, LPDWORD lpdwNumBytesRead)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumBytesSent = 0;
+-  DWORD dwNumControlSendBytes = 0;
+-  DWORD dwNumDataBytesRead = 0;
+-
+-  if (dwNumBytesToSend > MAX_NUM_BYTES_USB_WRITE_READ)
+-  {
+-    // This function sends data to a FT2232C dual type device. The dwNumBytesToSend variable specifies the number of
+-    // bytes in the output buffer to be sent to a FT2232C dual type device. The dwNumBytesSent variable contains
+-    // the actual number of bytes sent to a FT2232C dual type device.
+-    Status = FT_Write((FT_HANDLE)ftHandle, OutputBuffer, MAX_NUM_BYTES_USB_WRITE_READ, &dwNumBytesSent);
+-
+-    if (Status == FTC_SUCCESS)
+-    {
+-      dwNumControlSendBytes = (dwNumBytesToSend - dwNumBytesToRead);
+-
+-      Status = FTC_ReadFixedNumBytesFromDevice(ftHandle, InputBuffer, (MAX_NUM_BYTES_USB_WRITE_READ - dwNumControlSendBytes), &dwNumDataBytesRead);
+-
+-      if (Status == FTC_SUCCESS)
+-      {
+-        Status = FT_Write((FT_HANDLE)ftHandle, &OutputBuffer[dwNumBytesSent], (dwNumBytesToSend - dwNumBytesSent), &dwNumBytesSent);
+-
+-        if (Status == FTC_SUCCESS)
+-        {
+-          Status = FTC_ReadFixedNumBytesFromDevice(ftHandle, InputBuffer, (dwNumBytesToRead - dwNumDataBytesRead), &dwNumDataBytesRead);
+-
+-          if (Status == FTC_SUCCESS)
+-            *lpdwNumBytesRead = dwNumDataBytesRead;
+-        }
+-      }
+-    }
+-  }
+-  else
+-  {
+-    // This function sends data to a FT2232C dual type device. The dwNumBytesToSend variable specifies the number of
+-    // bytes in the output buffer to be sent to a FT2232C dual type device. The dwNumBytesSent variable contains
+-    // the actual number of bytes sent to a FT2232C dual type device.
+-    Status = FT_Write((FT_HANDLE)ftHandle, OutputBuffer, dwNumBytesToSend, &dwNumBytesSent);
+-
+-    if (Status == FTC_SUCCESS)
+-    {
+-      Status = FTC_ReadFixedNumBytesFromDevice(ftHandle, InputBuffer, dwNumBytesToRead, &dwNumDataBytesRead);
+-
+-      if (Status == FTC_SUCCESS)
+-        *lpdwNumBytesRead = dwNumDataBytesRead;
+-    }
+-  }
+-
++FTC_STATUS status = ftc_duplex(ftc_native_handle(ftHandle), OutputBuffer, dwNumBytesToSend, *InputBuffer, dwNumBytesToRead, lpdwNumBytesRead);
+   dwNumBytesToSend = 0;
+-
+-  return Status;
++  return status;
+ }
+ 
+ FTC_STATUS FT2232c::FTC_SendCommandsSequenceToDevice(FTC_HANDLE ftHandle)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumDataBytesToSend = 0;
+-  DWORD dwNumBytesSent = 0;
+-  DWORD dwTotalNumBytesSent = 0;
+-
+-  if (dwNumBytesToSend > MAX_NUM_BYTES_USB_WRITE)
+-  {
+-    do
+-    {
+-      if ((dwTotalNumBytesSent + MAX_NUM_BYTES_USB_WRITE) <= dwNumBytesToSend)
+-        dwNumDataBytesToSend = MAX_NUM_BYTES_USB_WRITE;
+-      else
+-        dwNumDataBytesToSend = (dwNumBytesToSend - dwTotalNumBytesSent);
+-
+-      // This function sends data to a FT2232C dual type device. The dwNumBytesToSend variable specifies the number of
+-      // bytes in the output buffer to be sent to a FT2232C dual type device. The dwNumBytesSent variable contains
+-      // the actual number of bytes sent to a FT2232C dual type device.
+-      Status = FT_Write((FT_HANDLE)ftHandle, &OutputBuffer[dwTotalNumBytesSent], dwNumDataBytesToSend, &dwNumBytesSent);
+-
+-      dwTotalNumBytesSent = dwTotalNumBytesSent + dwNumBytesSent;
+-    }
+-    while ((dwTotalNumBytesSent < dwNumBytesToSend) && (Status == FTC_SUCCESS)); 
+-  }
+-  else
+-  {
+-    // This function sends data to a FT2232C dual type device. The dwNumBytesToSend variable specifies the number of
+-    // bytes in the output buffer to be sent to a FT2232C dual type device. The dwNumBytesSent variable contains
+-    // the actual number of bytes sent to a FT2232C dual type device.
+-    Status = FT_Write((FT_HANDLE)ftHandle, OutputBuffer, dwNumBytesToSend, &dwNumBytesSent);
+-  }
+-
+-  dwNumBytesToSend = 0;
+-  
+-  return Status;
++return FTC_SendBytesToDevice(ftHandle);
+ }
+ 
+ FTC_STATUS FT2232c::FTC_ReadCommandsSequenceBytesFromDevice(FTC_HANDLE ftHandle, PInputByteBuffer InputBuffer,
+                                                             DWORD dwNumBytesToRead, LPDWORD lpdwNumBytesRead)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumDataBytesToRead = 0;
+-  DWORD dwNumBytesRead = 0;
+-  DWORD dwTotalNumBytesRead = 0;
+-
+-  if (dwNumBytesToRead > MAX_NUM_BYTES_USB_READ)
+-  {
+-    do
+-    {
+-      if ((dwTotalNumBytesRead + MAX_NUM_BYTES_USB_WRITE_READ) <= dwNumBytesToRead)
+-        dwNumDataBytesToRead = MAX_NUM_BYTES_USB_WRITE_READ;
+-      else
+-        dwNumDataBytesToRead = (dwNumBytesToRead - dwTotalNumBytesRead);
+-
+-      Status = FTC_ReadFixedNumBytesFromDevice(ftHandle, InputBuffer, dwNumDataBytesToRead, &dwNumBytesRead);
+-
+-      dwTotalNumBytesRead = dwTotalNumBytesRead + dwNumBytesRead;
+-    }
+-    while ((dwTotalNumBytesRead < dwNumBytesToRead) && (Status == FTC_SUCCESS));
+-
+-    *lpdwNumBytesRead = dwTotalNumBytesRead;
+-  }
+-  else
+-    Status = FTC_ReadFixedNumBytesFromDevice(ftHandle, InputBuffer, dwNumBytesToRead, lpdwNumBytesRead);
+-  
+-  return Status;
+-}
++return FTC_ReadFixedNumBytesFromDevice(ftHandle, InputBuffer, dwNumBytesToRead, lpdwNumBytesRead);
++}
+--- upstream/ftcjtag/FT2232c.h
++++ src/FT2232c.h
+@@ -27,7 +27,7 @@
+ #ifndef FT2232c_H
+ #define FT2232c_H
+ 
+-#include <windows.h>
++#include "linux_platform.h"
+ 
+ #include "ftd2xx.h"
+ 
+--- upstream/ftcjtag/FT2232h.cpp
++++ src/FT2232h.cpp
+@@ -122,7 +122,7 @@
+         bDeviceNameFound = false;
+ 
+         // If the FT_GetDeviceInfoDetail function returns a location id of 0 then this device is already open
+-        Status = FT_GetDeviceInfoDetail(HiSpeedIndexes[dwDeviceIndex], &dwFlags, lpdwDeviceType, &dwProductVendorID,
++        Status = ftc_device_detail(HiSpeedIndexes[dwDeviceIndex], &dwFlags, lpdwDeviceType, &dwProductVendorID,
+                                         &dwLocID, szSerialNumber, szDeviceNameBuffer, &ftHandle);
+ 
+         if (Status == FTC_SUCCESS)
+@@ -286,168 +286,38 @@
+ 
+ FTC_STATUS FT2232h::FTC_GetNumHiSpeedDevices(LPDWORD lpdwNumHiSpeedDevices, HiSpeedDeviceIndexes *HiSpeedIndexes)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-
+-  DWORD dwNumOfDevices = 0;
+-  FT_DEVICE_LIST_INFO_NODE *pDevInfoList;
+-  FT_DEVICE_LIST_INFO_NODE devInfo;
+-  DWORD dwDeviceIndex = 0;
+-  BOOL bHiSpeedTypeDevice = FALSE;
+-
+-  *lpdwNumHiSpeedDevices = 0;
+-
+-  // Get the number of high speed devices(FT2232H and FT4232H) connected to the system
+-  if ((Status = FT_CreateDeviceInfoList(&dwNumOfDevices)) == FTC_SUCCESS)
+-  {
+-    if (dwNumOfDevices > 0)
+-    {
+-      // allocate storage for the device list based on dwNumOfDevices
+-      if ((pDevInfoList = new FT_DEVICE_LIST_INFO_NODE[dwNumOfDevices]) != NULL )
+-      {
+-        if ((Status = FT_GetDeviceInfoList(pDevInfoList, &dwNumOfDevices)) == FTC_SUCCESS)
+-        {
+-          do
+-          {
+-            devInfo = pDevInfoList[dwDeviceIndex];
+-
+-            if ((Status = FTC_IsDeviceHiSpeedType(devInfo, &bHiSpeedTypeDevice)) == FTC_SUCCESS)
+-            {
+-              if (bHiSpeedTypeDevice == TRUE)
+-              {
+-                // The number of devices returned is, not opened devices ie channel A and channel B plus devices opened
+-                // by the calling application. Devices previously opened by another application are not included in this
+-                // number.
+-                (*HiSpeedIndexes)[*lpdwNumHiSpeedDevices] = dwDeviceIndex;
+-
+-                *lpdwNumHiSpeedDevices = *lpdwNumHiSpeedDevices + 1;
+-              }
+-            }
+-
+-            dwDeviceIndex++;
+-          }
+-          while ((dwDeviceIndex < dwNumOfDevices) && (Status == FTC_SUCCESS));
+-        }
+-
+-        delete pDevInfoList;
+-      }
+-      else
+-        Status = FTC_INSUFFICIENT_RESOURCES;
+-    }
+-  }
+-
+-  return Status;
++return ftc_enumerate(true, lpdwNumHiSpeedDevices, *HiSpeedIndexes);
+ }
+ 
+ FTC_STATUS FT2232h::FTC_GetHiSpeedDeviceNameLocationIDChannel(DWORD dwDeviceIndex, LPSTR lpDeviceName, DWORD dwDeviceNameBufferSize, LPDWORD lpdwLocationID, LPSTR lpChannel, DWORD dwChannelBufferSize, LPDWORD lpdwDeviceType)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumHiSpeedDevices = 0;
+-  HiSpeedDeviceIndexes HiSpeedIndexes;
+-  DWORD dwFlags = 0;
+-  DWORD dwProductVendorID = 0;
+-  SerialNumber szSerialNumber;
+-  char szDeviceNameBuffer[DEVICE_STRING_BUFF_SIZE + 1];
+-  FT_HANDLE ftHandle;
+-  LPSTR pszStringSearch;
+-
+-  *lpdwDeviceType = 0;
+-
+-  if ((lpDeviceName != NULL) && (lpChannel != NULL))
+-  {
+-    if ((Status = FTC_GetNumHiSpeedDevices(&dwNumHiSpeedDevices, &HiSpeedIndexes)) == FTC_SUCCESS)
+-    {
+-      if (dwNumHiSpeedDevices > 0)
+-      {
+-        if (dwDeviceIndex < dwNumHiSpeedDevices)
+-        {
+-          Status = FT_GetDeviceInfoDetail(HiSpeedIndexes[dwDeviceIndex], &dwFlags, lpdwDeviceType, &dwProductVendorID,
+-                                         lpdwLocationID, szSerialNumber, szDeviceNameBuffer, &ftHandle);
+-
+-          if (Status == FTC_SUCCESS)
+-          {
+-            if (strlen(szDeviceNameBuffer) <= dwDeviceNameBufferSize)
+-            {
+-              strcpy(lpDeviceName, szDeviceNameBuffer);
+-
+-              // Check for hi-speed device channel A or channel B
+-              if (((pszStringSearch = strstr(strupr(szDeviceNameBuffer), DEVICE_NAME_CHANNEL_A)) != NULL) ||
+-                  ((pszStringSearch = strstr(strupr(szDeviceNameBuffer), DEVICE_NAME_CHANNEL_B)) != NULL))
+-              {
+-                if (dwChannelBufferSize >= CHANNEL_STRING_MIN_BUFF_SIZE)
+-                {
+-                  if ((pszStringSearch = strstr(strupr(szDeviceNameBuffer), DEVICE_NAME_CHANNEL_A)) != NULL)
+-                    strcpy(lpChannel, CHANNEL_A);
+-                  else
+-                    strcpy(lpChannel, CHANNEL_B);
+-                }
+-                else
+-                  Status = FTC_CHANNEL_BUFFER_TOO_SMALL;
+-              }
+-              else
+-                Status = FTC_DEVICE_NOT_FOUND;
+-            }
+-            else
+-              Status = FTC_DEVICE_NAME_BUFFER_TOO_SMALL;
+-          }
+-        }
+-        else
+-          Status = FTC_INVALID_DEVICE_NAME_INDEX;
+-      }
+-      else
+-        Status = FTC_DEVICE_NOT_FOUND;
+-    }
+-  }
+-  else
+-  {
+-    if (lpDeviceName == NULL)
+-      Status = FTC_NULL_DEVICE_NAME_BUFFER_POINTER;
+-    else
+-      Status = FTC_NULL_CHANNEL_BUFFER_POINTER;
+-  }
+-
+-  return Status;
++return ftc_name(true, dwDeviceIndex, lpDeviceName, dwDeviceNameBufferSize, lpdwLocationID, lpChannel, dwChannelBufferSize, lpdwDeviceType);
+ }
+ 
+ FTC_STATUS FT2232h::FTC_OpenSpecifiedHiSpeedDevice(LPSTR lpDeviceName, DWORD dwLocationID, LPSTR lpChannel, FTC_HANDLE *pftHandle)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwDeviceType = 0;
+-  FT_HANDLE ftHandle;
+-
+-  if ((lpDeviceName != NULL) && (lpChannel != NULL))
+-  {
+-    if ((strcmp(strupr(lpChannel), CHANNEL_A) == 0) || (strcmp(strupr(lpChannel), CHANNEL_B) == 0))
+-    {
+-      if ((Status = FTC_IsDeviceNameLocationIDValid(lpDeviceName, dwLocationID, &dwDeviceType)) == FTC_SUCCESS)
+-      {
+-        if (!FTC_DeviceInUse(lpDeviceName, dwLocationID))
+-        {
+-          if (!FTC_DeviceOpened(lpDeviceName, dwLocationID, pftHandle))
+-          {
+-            if ((Status = FT_OpenEx((PVOID)dwLocationID, FT_OPEN_BY_LOCATION, &ftHandle)) == FTC_SUCCESS)
+-            {
+-              *pftHandle = (DWORD)ftHandle;
+-
+-              FTC_InsertDeviceHandle(lpDeviceName, dwLocationID, lpChannel, dwDeviceType, *pftHandle);
+-            }
+-          }
+-        }
+-        else
+-          Status = FTC_DEVICE_IN_USE;
+-      }
+-    }
+-    else
+-      Status = FTC_INVALID_CHANNEL;
+-  }
+-  else
+-  {
+-    if (lpDeviceName == NULL)
+-      Status = FTC_NULL_DEVICE_NAME_BUFFER_POINTER;
+-    else
+-      Status = FTC_NULL_CHANNEL_BUFFER_POINTER;
+-  }
+-
+-  return Status;
++*pftHandle = 0;
++  if (!lpDeviceName) return FTC_NULL_DEVICE_NAME_BUFFER_POINTER;
++  if (strlen(lpDeviceName) >= MAX_NUM_DEVICE_NAME_CHARS) return FTC_INVALID_DEVICE_NAME;
++
++  if (!lpChannel) return FTC_NULL_CHANNEL_BUFFER_POINTER;
++  char channel[2] = {static_cast<char>(std::toupper(static_cast<unsigned char>(lpChannel[0]))), 0};
++  if (!lpChannel[0] || lpChannel[1] || (channel[0] != 'A' && channel[0] != 'B')) return FTC_INVALID_CHANNEL;
++
++  if (FTC_DeviceOpened(lpDeviceName, dwLocationID, pftHandle)) {
++    for (const auto& device : OpenedHiSpeedDevices)
++      if (device.dwProcessId == GetCurrentProcessId() && device.hDevice == *pftHandle && strcmp(device.szChannel,channel)) { *pftHandle=0; return FTC_INVALID_CHANNEL; }
++    return FTC_SUCCESS;
++  }
++  if (uiNumOpenedHiSpeedDevices >= MAX_NUM_DEVICES) return FTC_INSUFFICIENT_RESOURCES;
++  FT_HANDLE native = nullptr;
++  DWORD type = 0;
++  FTC_STATUS status = ftc_open_selected(lpDeviceName, dwLocationID, channel, true, &native, &type);
++  if (status) return status;
++  *pftHandle = ftc_register_handle(native);
++  if (!*pftHandle) { FT_Close(native); return FTC_INSUFFICIENT_RESOURCES; }
++  FTC_InsertDeviceHandle(lpDeviceName, dwLocationID, channel, type, *pftHandle);
++  return FTC_SUCCESS;
+ }
+ 
+ FTC_STATUS FT2232h::FTC_GetHiSpeedDeviceType(FTC_HANDLE ftHandle, LPBOOL lpbHiSpeedFT2232HTDeviceType)
+@@ -476,9 +346,9 @@
+ 
+   if ((Status = FTC_IsHiSpeedDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+   {
+-    Status = FT_Close((FT_HANDLE)ftHandle);
+-
+-    FTC_RemoveHiSpeedDeviceHandle(ftHandle);
++    Status = ftc_close_handle(ftHandle);
++
++    if (Status == FTC_SUCCESS) FTC_RemoveHiSpeedDeviceHandle(ftHandle);
+   }
+ 
+   if (Status == FTC_INVALID_HANDLE) {
+@@ -559,47 +429,24 @@
+   }
+ }
+ 
+-FTC_STATUS FT2232h::FTC_InitHiSpeedDevice(FTC_HANDLE ftHandle)
+-{
+-  FTC_STATUS Status = FTC_SUCCESS;
+-
+-  if ((Status = FTC_TurnOffDivideByFiveClockingHiSpeedDevice(ftHandle)) == FTC_SUCCESS)
+-  {
+-    if ((Status = FTC_TurnOffAdaptiveClockingHiSpeedDevice(ftHandle)) == FTC_SUCCESS)
+-      Status = FTC_TurnOffThreePhaseDataClockingHiSpeedDevice(ftHandle);
+-  }
+-
+-  return Status;
+-}
+-
+ FTC_STATUS FT2232h::FTC_TurnOnDivideByFiveClockingHiSpeedDevice(FTC_HANDLE ftHandle)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-
+-  if ((Status = FTC_IsHiSpeedDeviceHandleValid( ftHandle)) == FTC_SUCCESS)
+-  {
+-    FTC_SetDeviceDivideByFiveState(ftHandle, TRUE);
+-
+-    FTC_AddByteToOutputBuffer(TURN_ON_DIVIDE_BY_FIVE_CLOCKING_CMD, TRUE);
+-    Status = FTC_SendBytesToDevice(ftHandle);
+-  }
+-
+-  return Status;
++FTC_STATUS status = FTC_IsHiSpeedDeviceHandleValid(ftHandle);
++  if (status) return status;
++  FTC_AddByteToOutputBuffer(TURN_ON_DIVIDE_BY_FIVE_CLOCKING_CMD, TRUE);
++  status = FTC_SendBytesToDevice(ftHandle);
++  if (!status) FTC_SetDeviceDivideByFiveState(ftHandle, TRUE);
++  return status;
+ }
+ 
+ FTC_STATUS FT2232h::FTC_TurnOffDivideByFiveClockingHiSpeedDevice(FTC_HANDLE ftHandle)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-
+-  if ((Status = FTC_IsHiSpeedDeviceHandleValid( ftHandle)) == FTC_SUCCESS)
+-  {
+-    FTC_SetDeviceDivideByFiveState(ftHandle, FALSE);
+-
+-    FTC_AddByteToOutputBuffer(TURN_OFF_DIVIDE_BY_FIVE_CLOCKING_CMD, TRUE);
+-    Status = FTC_SendBytesToDevice(ftHandle);
+-  }
+-
+-  return Status;
++FTC_STATUS status = FTC_IsHiSpeedDeviceHandleValid(ftHandle);
++  if (status) return status;
++  FTC_AddByteToOutputBuffer(TURN_OFF_DIVIDE_BY_FIVE_CLOCKING_CMD, TRUE);
++  status = FTC_SendBytesToDevice(ftHandle);
++  if (!status) FTC_SetDeviceDivideByFiveState(ftHandle, FALSE);
++  return status;
+ }
+ 
+ FTC_STATUS FT2232h::FTC_TurnOnAdaptiveClockingHiSpeedDevice(FTC_HANDLE ftHandle)
+@@ -632,14 +479,10 @@
+ 
+ FTC_STATUS FT2232h::FTC_SetDeviceLatencyTimer(FTC_HANDLE ftHandle, BYTE LatencyTimermSec)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-
+-  if ((LatencyTimermSec >= MIN_LATENCY_TIMER_VALUE) && (LatencyTimermSec <= MAX_LATENCY_TIMER_VALUE))
+-    FT2232c::FTC_SetDeviceLatencyTimer(ftHandle, LatencyTimermSec);
+-  else
+-    Status = FTC_INVALID_TIMER_VALUE;
+-
+-  return Status;
++FTC_STATUS status = FTC_IsDeviceHandleValid(ftHandle);
++  if (status) return status;
++  if (LatencyTimermSec < MIN_LATENCY_TIMER_VALUE) return FTC_INVALID_TIMER_VALUE;
++  return FT2232c::FTC_SetDeviceLatencyTimer(ftHandle, LatencyTimermSec);
+ }
+ 
+ void FT2232h::FTC_GetHiSpeedDeviceClockFrequencyValues(FTC_HANDLE ftHandle, DWORD dwClockFrequencyValue, LPDWORD lpdwClockFrequencyHz)
+@@ -660,7 +503,7 @@
+ FTC_STATUS FT2232h::FTC_IsDeviceHiSpeedType(FTC_HANDLE ftHandle, LPBOOL lpbHiSpeedDeviceType)
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwDeviceType = 0;
++  FT_DEVICE dwDeviceType = FT_DEVICE_UNKNOWN;
+   DWORD dwDeviceID = 0;
+   SerialNumber szSerialNumber;
+   char szDeviceNameBuffer[DEVICE_STRING_BUFF_SIZE + 1];
+@@ -668,7 +511,7 @@
+ 
+   *lpbHiSpeedDeviceType = FALSE;
+ 
+-  if ((Status = FT_GetDeviceInfo((FT_HANDLE)ftHandle, &dwDeviceType, &dwDeviceID, szSerialNumber, szDeviceNameBuffer, pvDummy)) == FTC_SUCCESS)
++  if ((Status = FT_GetDeviceInfo(ftc_native_handle(ftHandle), &dwDeviceType, &dwDeviceID, szSerialNumber, szDeviceNameBuffer, pvDummy)) == FTC_SUCCESS)
+   {
+     if ((dwDeviceType == FT_DEVICE_2232H) || (dwDeviceType == FT_DEVICE_4232H))
+     {
+@@ -682,7 +525,7 @@
+ FTC_STATUS FT2232h::FTC_IsDeviceHiSpeedFT2232HType(FTC_HANDLE ftHandle, LPBOOL lpbHiSpeedFT2232HTDeviceype)
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwDeviceType = 0;
++  FT_DEVICE dwDeviceType = FT_DEVICE_UNKNOWN;
+   DWORD dwDeviceID = 0;
+   SerialNumber szSerialNumber;
+   char szDeviceNameBuffer[DEVICE_STRING_BUFF_SIZE + 1];
+@@ -690,7 +533,7 @@
+ 
+   *lpbHiSpeedFT2232HTDeviceype = FALSE;
+ 
+-  if ((Status = FT_GetDeviceInfo((FT_HANDLE)ftHandle, &dwDeviceType, &dwDeviceID, szSerialNumber, szDeviceNameBuffer, pvDummy)) == FTC_SUCCESS)
++  if ((Status = FT_GetDeviceInfo(ftc_native_handle(ftHandle), &dwDeviceType, &dwDeviceID, szSerialNumber, szDeviceNameBuffer, pvDummy)) == FTC_SUCCESS)
+   {
+     if (dwDeviceType == FT_DEVICE_2232H)
+     {
+--- upstream/ftcjtag/FT2232h.h
++++ src/FT2232h.h
+@@ -29,7 +29,7 @@
+ #ifndef FT2232h_H
+ #define FT2232h_H
+ 
+-#include <windows.h>
++#include "linux_platform.h"
+ 
+ #include "FT2232c.h"
+ 
+@@ -122,7 +122,6 @@
+   FTC_STATUS FTC_IsDeviceHandleValid(FTC_HANDLE ftHandle);
+   FTC_STATUS FTC_IsHiSpeedDeviceHandleValid(FTC_HANDLE ftHandle);
+   void       FTC_RemoveHiSpeedDeviceHandle(FTC_HANDLE ftHandle);
+-  FTC_STATUS FTC_InitHiSpeedDevice(FTC_HANDLE ftHandle);
+   FTC_STATUS FTC_TurnOnDivideByFiveClockingHiSpeedDevice(FTC_HANDLE ftHandle);
+   FTC_STATUS FTC_TurnOffDivideByFiveClockingHiSpeedDevice(FTC_HANDLE ftHandle);
+   FTC_STATUS FTC_TurnOnAdaptiveClockingHiSpeedDevice(FTC_HANDLE ftHandle);
+--- upstream/ftcjtag/FT2232hMpsseJtag.cpp
++++ src/FT2232hMpsseJtag.cpp
+@@ -33,7 +33,7 @@
+ 
+ #include "stdafx.h"
+ 
+-#include <io.h>
++#include <unistd.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
+@@ -78,6 +78,7 @@
+     // This is used when you are building up a sequence of commands ie write, read and write/read
+     dwNumBytesToSend = OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex].dwNumBytesToSend;
+ 
++    if (dwNumBytesToSend >= OUTPUT_BUFFER_SIZE - 1) throw std::length_error("command sequence full");
+     (*OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex].pCommandsSequenceDataOutPutBuffer)[dwNumBytesToSend] = (dwOutputByte & '\xFF');
+ 
+     dwNumBytesToSend = dwNumBytesToSend + 1;
+@@ -136,7 +137,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  if ((dwClockDivisor >= MIN_CLOCK_DIVISOR) && (dwClockDivisor <= MAX_CLOCK_DIVISOR))
++  if ((dwClockDivisor <= MAX_CLOCK_DIVISOR))
+   {
+     Status = FTC_ResetUSBDevicePurgeUSBInputBuffer(ftHandle);
+ 
+@@ -147,7 +148,7 @@
+       Status = FTC_SetDeviceSpecialCharacters(ftHandle, false, FT_EVENT_VALUE, false, FT_ERROR_VALUE);
+ 
+     if (Status == FTC_SUCCESS)
+-      Status = FTC_SetReadWriteDeviceTimeouts(ftHandle, DEVICE_READ_TIMEOUT_INFINITE, DEVICE_WRITE_TIMEOUT);
++      Status = FTC_SetReadWriteDeviceTimeouts(ftHandle, MAX_COMMAND_TIMEOUT_PERIOD, DEVICE_WRITE_TIMEOUT);
+ 
+     if (Status == FTC_SUCCESS)
+       Status = FTC_SetDeviceLatencyTimer(ftHandle, DEVICE_LATENCY_TIMER_VALUE);
+@@ -166,7 +167,11 @@
+ 
+     if (Status == FTC_SUCCESS)
+       Sleep(20); // wait for all the USB stuff to complete
+-
++    if (Status == FTC_SUCCESS && FTC_IsHiSpeedDeviceHandleValid(ftHandle) == FTC_SUCCESS) {
++      Status = FTC_TurnOffDivideByFiveClockingHiSpeedDevice(ftHandle);
++      if (!Status) Status = FTC_TurnOffAdaptiveClockingHiSpeedDevice(ftHandle);
++      if (!Status) Status = FTC_TurnOffThreePhaseDataClockingHiSpeedDevice(ftHandle);
++    }
+     if (Status == FTC_SUCCESS)
+       Status = InitDataInOutClockFrequency(ftHandle, dwClockDivisor);
+ 
+@@ -251,7 +256,11 @@
+ DWORD FT2232hMpsseJtag::MoveJTAGFromOneStateToAnother(JtagStates NewJtagState, DWORD dwLastDataBit, BOOL bDoReadOperation)
+ {
+   DWORD dwNumTmsClocks = 0;
+-
++  if (NewJtagState == Undefined) {
++    SetJTAGToNewState(0x7f, 7, false);
++    CurrentJtagState = TestLogicReset;
++    return 7;
++  }
+   if (CurrentJtagState == Undefined)
+   {
+     SetJTAGToNewState('\x7F', 7, false);
+@@ -260,6 +269,7 @@
+ 
+   switch (CurrentJtagState)
+   {
++    case Undefined: break;
+     case TestLogicReset:
+       dwNumTmsClocks = TestLogicResetToNewJTAGStateNumTMSClocks[NewJtagState];
+       SetJTAGToNewState((TestLogicResetToNewJTAGState[NewJtagState] | (dwLastDataBit << 7)), dwNumTmsClocks, bDoReadOperation);
+@@ -511,42 +521,13 @@
+ 
+ FTC_STATUS FT2232hMpsseJtag::GetGeneralPurposeLowerInputOutputPins(FTC_HANDLE ftHandle, PFTC_LOW_HIGH_PINS pLowPinsInputData)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  InputByteBuffer InputBuffer;
+-  DWORD dwNumBytesRead = 0;
+-  DWORD dwNumBytesDeviceInputBuffer;
+-
+-  pLowPinsInputData->bPin1LowHighState = FALSE;
+-  pLowPinsInputData->bPin2LowHighState = FALSE;
+-  pLowPinsInputData->bPin3LowHighState = FALSE;
+-  pLowPinsInputData->bPin4LowHighState = FALSE;
+-
+-  // Get the number of bytes in the device input buffer
+-  if ((Status = FT_GetQueueStatus((FT_HANDLE)ftHandle, &dwNumBytesDeviceInputBuffer)) == FTC_SUCCESS)
+-  {
+-    if (dwNumBytesDeviceInputBuffer > 0)
+-      Status = FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead);
+-
+-    if (Status == FTC_SUCCESS)
+-    {
+-      // get the states of the general purpose I/O low pins 1-4
+-      AddByteToOutputBuffer(GET_LOW_BYTE_DATA_BITS_CMD, TRUE);
+-      AddByteToOutputBuffer(SEND_ANSWER_BACK_IMMEDIATELY_CMD, FALSE);
+-      Status = FTC_SendBytesToDevice(ftHandle);
+-
+-      if (Status == FTC_SUCCESS)
+-      {
+-        if ((Status = FTC_GetNumberBytesFromDeviceInputBuffer(ftHandle, &dwNumBytesDeviceInputBuffer)) == FTC_SUCCESS)
+-        {
+-          if ((Status = FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead)) == FTC_SUCCESS)
+-            // shift right by 4 bits ie move general purpose I/O low pins 1-4 from bits 4-7 to bits 0-3
+-            GetGeneralPurposeInputOutputPinsInputStates((InputBuffer[0] >> 4), pLowPinsInputData);
+-        }
+-      }
+-    }
+-  }
+-
+-  return Status;
++BYTE value=0; DWORD received=0;
++  AddByteToOutputBuffer(GET_LOW_BYTE_DATA_BITS_CMD, true);
++  AddByteToOutputBuffer(SEND_ANSWER_BACK_IMMEDIATELY_CMD, false);
++  FTC_STATUS status=FTC_SendBytesToDevice(ftHandle);
++  if (!status) status=ftc_read_exact(ftc_native_handle(ftHandle), &value, 1, &received);
++  if (!status) { memset(pLowPinsInputData,0,sizeof *pLowPinsInputData); GetGeneralPurposeInputOutputPinsInputStates(value>>4,pLowPinsInputData); }
++  return status;
+ }
+ 
+ FTC_STATUS FT2232hMpsseJtag::GetGeneralPurposeInputOutputPins(FTC_HANDLE ftHandle, BOOL bControlLowInputOutputPins,
+@@ -554,63 +535,25 @@
+                                                               BOOL bControlHighInputOutputPins,
+                                                               PFTC_LOW_HIGH_PINS pHighPinsInputData)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  InputByteBuffer InputBuffer;
+-  DWORD dwNumBytesRead = 0;
+-  DWORD dwNumBytesDeviceInputBuffer;
+-  BOOL bHiSpeedTypeDevice = FALSE;
+-  BOOL bHiSpeedFT2232HTDeviceype = FALSE;
+-
+-  pHighPinsInputData->bPin1LowHighState = FALSE;
+-  pHighPinsInputData->bPin2LowHighState = FALSE;
+-  pHighPinsInputData->bPin3LowHighState = FALSE;
+-  pHighPinsInputData->bPin4LowHighState = FALSE;
+-
+-  // Put in this small delay incase the application programmer does a get GPIOs immediately after a set GPIOs
+-  Sleep(5);
+-
+-  if (bControlLowInputOutputPins != FALSE)
+-    Status = GetGeneralPurposeLowerInputOutputPins(ftHandle, pLowPinsInputData);
+-
+-  if (Status == FTC_SUCCESS)
+-  {
+-    if (bControlHighInputOutputPins != FALSE)
+-    {
+-      if (((Status = FTC_IsDeviceHiSpeedType(ftHandle, &bHiSpeedTypeDevice)) == FTC_SUCCESS) &&
+-          ((Status = FTC_IsDeviceHiSpeedFT2232HType(ftHandle, &bHiSpeedFT2232HTDeviceype)) == FTC_SUCCESS))
+-      {
+-        // If the device is not a hi-speed device or is a FT2232H hi-speed device
+-        if ((bHiSpeedTypeDevice == FALSE) || ((bHiSpeedTypeDevice == TRUE) && (bHiSpeedFT2232HTDeviceype == TRUE)))
+-        {
+-          // Get the number of bytes in the device input buffer
+-          if ((Status = FT_GetQueueStatus((FT_HANDLE)ftHandle, &dwNumBytesDeviceInputBuffer)) == FTC_SUCCESS)
+-          {
+-            if (dwNumBytesDeviceInputBuffer > 0)
+-              Status = FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead);
+-
+-            if (Status == FTC_SUCCESS)
+-            {
+-              // get the states of the general purpose I/O high pins 1-4
+-              AddByteToOutputBuffer(GET_HIGH_BYTE_DATA_BITS_CMD, TRUE);
+-              AddByteToOutputBuffer(SEND_ANSWER_BACK_IMMEDIATELY_CMD, FALSE);
+-              Status = FTC_SendBytesToDevice(ftHandle);
+-
+-              if (Status == FTC_SUCCESS)
+-              {
+-                if ((Status = FTC_GetNumberBytesFromDeviceInputBuffer(ftHandle, &dwNumBytesDeviceInputBuffer)) == FTC_SUCCESS)
+-                {
+-                  if ((Status = FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead)) == FTC_SUCCESS)
+-                    GetGeneralPurposeInputOutputPinsInputStates(InputBuffer[0], pHighPinsInputData);
+-                }
+-              }
+-            }
+-          }
+-        }
+-      }
+-    }
+-  }
+-
+-  return Status;
++Sleep(5);
++  FTC_STATUS status=FTC_SUCCESS;
++  if (bControlLowInputOutputPins) status=GetGeneralPurposeLowerInputOutputPins(ftHandle,pLowPinsInputData);
++  if (status || !bControlHighInputOutputPins) return status;
++  BOOL is2232=FALSE;
++  status=FTC_IsDeviceHiSpeedFT2232HType(ftHandle,&is2232);
++  if (status) return status;
++  memset(pHighPinsInputData,0,sizeof *pHighPinsInputData);
++  BOOL isHigh=FALSE;
++  status=FTC_IsDeviceHiSpeedType(ftHandle,&isHigh);
++  if (status) return status;
++  if (isHigh && !is2232) return FTC_SUCCESS; // FT4232H has no high-byte MPSSE GPIO
++  BYTE value=0; DWORD received=0;
++  AddByteToOutputBuffer(GET_HIGH_BYTE_DATA_BITS_CMD,true);
++  AddByteToOutputBuffer(SEND_ANSWER_BACK_IMMEDIATELY_CMD,false);
++  status=FTC_SendBytesToDevice(ftHandle);
++  if (!status) status=ftc_read_exact(ftc_native_handle(ftHandle),&value,1,&received);
++  if (!status) GetGeneralPurposeInputOutputPinsInputStates(value,pHighPinsInputData);
++  return status;
+ }
+ 
+ void  FT2232hMpsseJtag::GetHiSpeedDeviceGeneralPurposeInputOutputPinsInputStates(DWORD dwInputStatesReturnedValue, PFTH_LOW_HIGH_PINS pPinsInputData)
+@@ -645,71 +588,29 @@
+                                                                            BOOL bControlHighInputOutputPins,
+                                                                            PFTH_LOW_HIGH_PINS pHighPinsInputData)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  InputByteBuffer InputBuffer;
+-  DWORD dwNumBytesRead = 0;
+-  DWORD dwNumBytesDeviceInputBuffer;
+-  BOOL bHiSpeedFT2232HTDeviceype = FALSE;
+-
+-  pHighPinsInputData->bPin1LowHighState = FALSE;
+-  pHighPinsInputData->bPin2LowHighState = FALSE;
+-  pHighPinsInputData->bPin3LowHighState = FALSE;
+-  pHighPinsInputData->bPin4LowHighState = FALSE;
+-  pHighPinsInputData->bPin5LowHighState = FALSE;
+-  pHighPinsInputData->bPin6LowHighState = FALSE;
+-  pHighPinsInputData->bPin7LowHighState = FALSE;
+-  pHighPinsInputData->bPin8LowHighState = FALSE;
+-
+-  // Put in this small delay incase the application programmer does a get GPIOs immediately after a set GPIOs
+-  Sleep(5);
+-
+-  if (bControlLowInputOutputPins != FALSE)
+-    Status = GetGeneralPurposeLowerInputOutputPins(ftHandle, pLowPinsInputData);
+-
+-  if (Status == FTC_SUCCESS)
+-  {
+-    if (bControlHighInputOutputPins != FALSE)
+-    {
+-      if ((Status = FTC_IsDeviceHiSpeedFT2232HType(ftHandle, &bHiSpeedFT2232HTDeviceype)) == FTC_SUCCESS)
+-      {
+-        // If the device is a FT2232H hi-speed device
+-        if (bHiSpeedFT2232HTDeviceype == TRUE)
+-        {
+-          // Get the number of bytes in the device input buffer
+-          if ((Status = FT_GetQueueStatus((FT_HANDLE)ftHandle, &dwNumBytesDeviceInputBuffer)) == FTC_SUCCESS)
+-          {
+-            if (dwNumBytesDeviceInputBuffer > 0)
+-              Status = FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead);
+-
+-            if (Status == FTC_SUCCESS)
+-            {
+-              // get the states of the general purpose I/O high pins 1-4
+-              AddByteToOutputBuffer(GET_HIGH_BYTE_DATA_BITS_CMD, TRUE);
+-              AddByteToOutputBuffer(SEND_ANSWER_BACK_IMMEDIATELY_CMD, FALSE);
+-              Status = FTC_SendBytesToDevice(ftHandle);
+-
+-              if (Status == FTC_SUCCESS)
+-              {
+-                if ((Status = FTC_GetNumberBytesFromDeviceInputBuffer(ftHandle, &dwNumBytesDeviceInputBuffer)) == FTC_SUCCESS)
+-                {
+-                  if ((Status = FTC_ReadBytesFromDevice(ftHandle, &InputBuffer, dwNumBytesDeviceInputBuffer, &dwNumBytesRead)) == FTC_SUCCESS)
+-                    GetHiSpeedDeviceGeneralPurposeInputOutputPinsInputStates(InputBuffer[0], pHighPinsInputData);
+-                }
+-              }
+-            }
+-          }
+-        }
+-      }
+-    }
+-  }
+-
+-  return Status;
++Sleep(5);
++  FTC_STATUS status=FTC_SUCCESS;
++  if (bControlLowInputOutputPins) status=GetGeneralPurposeLowerInputOutputPins(ftHandle,pLowPinsInputData);
++  if (status || !bControlHighInputOutputPins) return status;
++  BOOL is2232=FALSE;
++  status=FTC_IsDeviceHiSpeedFT2232HType(ftHandle,&is2232);
++  if (status) return status;
++  memset(pHighPinsInputData,0,sizeof *pHighPinsInputData);
++  if (!is2232) return FTC_SUCCESS; // FT4232H has no high-byte MPSSE GPIO
++  BYTE value=0; DWORD received=0;
++  AddByteToOutputBuffer(GET_HIGH_BYTE_DATA_BITS_CMD,true);
++  AddByteToOutputBuffer(SEND_ANSWER_BACK_IMMEDIATELY_CMD,false);
++  status=FTC_SendBytesToDevice(ftHandle);
++  if (!status) status=ftc_read_exact(ftc_native_handle(ftHandle),&value,1,&received);
++  if (!status) GetHiSpeedDeviceGeneralPurposeInputOutputPinsInputStates(value,pHighPinsInputData);
++  return status;
+ }
+ 
+ void FT2232hMpsseJtag::AddWriteCommandDataToOutPutBuffer(BOOL bInstructionTestData, DWORD dwNumBitsToWrite,
+                                                          PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                                          DWORD dwTapControllerState)
+ {
++  (void)dwNumBytesToWrite;
+   DWORD dwModNumBitsToWrite = 0;
+   DWORD dwDataBufferIndex = 0;
+   DWORD dwNumDataBytes = 0;
+@@ -767,6 +668,12 @@
+   else
+     dwLastDataBit = (dwLastDataBit >> (dwDataBitIndex - 1));
+ 
++  if (dwTapControllerState == DWORD(CurrentJtagState + 1)) {
++    AddByteToOutputBuffer(0x1b, false);
++    AddByteToOutputBuffer(0, false);
++    AddByteToOutputBuffer(dwLastDataBit & 1u, false);
++    return;
++  }
+   // end it in state passed in, take 1 off the dwTapControllerState variable to correspond with JtagStates enumerated types
+   MoveJTAGFromOneStateToAnother(JtagStates((dwTapControllerState - 1)), dwLastDataBit, false);
+ }
+@@ -824,7 +731,6 @@
+   DWORD dwNumReadDataBytes = 0;
+   DWORD dwNumRemainingDataBits = 0;
+   DWORD dwNumDataBytesRead = 0;
+-  DWORD dwNumBytesDeviceInputBuffer = 0;
+   InputByteBuffer InputBuffer;
+   DWORD dwBytesReadIndex = 0;
+   BYTE LastDataBit = 0;
+@@ -904,6 +810,11 @@
+     AddByteToOutputBuffer((dwNumRemainingDataBits & '\xFF'), false);
+   }
+ 
++  if (dwTapControllerState == DWORD(CurrentJtagState + 1)) {
++    AddByteToOutputBuffer(0x2a, false);
++    AddByteToOutputBuffer(0, false);
++    return 1;
++  }
+   // end it in state passed in, take 1 off the dwTapControllerState variable to correspond with JtagStates enumerated types
+   dwNumTmsClocks = MoveJTAGFromOneStateToAnother(JtagStates((dwTapControllerState - 1)), NO_LAST_DATA_BIT, true);
+ 
+@@ -935,6 +846,7 @@
+                                                               PWriteDataByteBuffer pWriteDataBuffer,
+                                                               DWORD dwNumBytesToWrite, DWORD dwTapControllerState)
+ {
++  (void)dwNumBytesToWrite;
+   DWORD dwModNumBitsToWriteRead = 0;
+   DWORD dwNumWriteDataBytes = 0;
+   DWORD dwDataBufferIndex = 0;
+@@ -988,11 +900,17 @@
+   dwLastDataBit = (*pWriteDataBuffer)[dwDataBufferIndex];
+   dwDataBitIndex = (dwNumBitsToWriteRead % 8);
+ 
+-  if (dwDataBitIndex == 8)
++  if (dwDataBitIndex == 0)
+     dwLastDataBit = (dwLastDataBit >> ((8 - dwDataBitIndex) - 1));
+   else
+     dwLastDataBit = (dwLastDataBit >> (dwDataBitIndex - 1));
+ 
++  if (dwTapControllerState == DWORD(CurrentJtagState + 1)) {
++    AddByteToOutputBuffer(0x3b, false);
++    AddByteToOutputBuffer(0, false);
++    AddByteToOutputBuffer(dwLastDataBit & 1u, false);
++    return 1;
++  }
+   // end it in state passed in, take 1 off the dwTapControllerState variable to correspond with JtagStates enumerated types
+   dwNumTmsClocks = MoveJTAGFromOneStateToAnother(JtagStates((dwTapControllerState - 1)), dwLastDataBit, true);
+ 
+@@ -1058,12 +976,12 @@
+ FTC_STATUS FT2232hMpsseJtag::GenerateTCKClockPulses(FTC_HANDLE ftHandle, DWORD dwNumClockPulses)
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
++  FTC_ClearOutputBuffer();
+   DWORD dwTotalNumClockPulsesBytes = 0;
+   DWORD dwNumClockPulsesByteBlocks = 0;
+   DWORD dwNumClockPulsesByteBlockCntr = 0;
+   DWORD dwNumClockPulsesBytes = 0;
+   DWORD dwNumRemainingClockPulsesBits = 0;
+-  DWORD dwDataBufferIndex = 0;
+ 
+   MoveJTAGFromOneStateToAnother(RunTestIdle, NO_LAST_DATA_BIT, FALSE);
+ 
+@@ -1134,45 +1052,20 @@
+ 
+ FTC_STATUS FT2232hMpsseJtag::GenerateClockPulsesHiSpeedDevice(FTC_HANDLE ftHandle, BOOL bPulseClockTimesEightFactor, DWORD dwNumClockPulses, BOOL bControlLowInputOutputPin, BOOL bStopClockPulsesState)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-
+-  if (!bControlLowInputOutputPin)
+-  {
+-    if (!bPulseClockTimesEightFactor)
+-    {
+-      // pulses the clock the specified number of times with no data transfer
+-      AddByteToOutputBuffer(CLK_FOR_NUM_CLOCKS_NO_DATA_BYTES_CMD, TRUE);
+-      AddByteToOutputBuffer((dwNumClockPulses & '\xFF'), FALSE);
+-    }
+-    else
+-    {
+-      // pulses the clock eight times the specified number of times with no data transfer
+-      AddByteToOutputBuffer(CLK_FOR_TIMES_EIGHT_CLOCKS_NO_DATA_BYTES_CMD, TRUE);
+-      AddByteToOutputBuffer((dwNumClockPulses & '\xFF'), FALSE);
+-      AddByteToOutputBuffer(((dwNumClockPulses / 256) & '\xFF'), FALSE);
+-    }
+-  }
+-  else
+-  {
+-    if (!bStopClockPulsesState)
+-    {
+-      // pulses the clock eight times the specified number of times or until GPIOL2 goes low with no data transfer
+-      AddByteToOutputBuffer(CLK_FOR_TIMES_EIGHT_CLOCKS_GPIOL2_LOW_NO_DATA_BYTES_CMD, TRUE);
+-      AddByteToOutputBuffer((dwNumClockPulses & '\xFF'), FALSE);
+-      AddByteToOutputBuffer(((dwNumClockPulses / 256) & '\xFF'), FALSE);
+-    }
+-    else
+-    {
+-      // pulses the clock eight times the specified number of times or until GPIOL2 goes high with no data transfer
+-      AddByteToOutputBuffer(CLK_FOR_TIMES_EIGHT_CLOCKS_GPIOL2_HIGH_NO_DATA_BYTES_CMD, TRUE);
+-      AddByteToOutputBuffer((dwNumClockPulses & '\xFF'), FALSE);
+-      AddByteToOutputBuffer(((dwNumClockPulses / 256) & '\xFF'), FALSE);
+-    }
+-  }
+-
+-  Status = FTC_SendBytesToDevice(ftHandle);
+-
+-  return Status;
++FTC_ClearOutputBuffer();
++  DWORD remaining=dwNumClockPulses;
++  do {
++    DWORD block=std::min<DWORD>(remaining,bPulseClockTimesEightFactor ? 65536 : 8);
++    BYTE cmd=bPulseClockTimesEightFactor ? CLK_FOR_TIMES_EIGHT_CLOCKS_NO_DATA_BYTES_CMD : CLK_FOR_NUM_CLOCKS_NO_DATA_BYTES_CMD;
++    if (bControlLowInputOutputPin) cmd=bStopClockPulsesState ? CLK_FOR_TIMES_EIGHT_CLOCKS_GPIOL2_HIGH_NO_DATA_BYTES_CMD : CLK_FOR_TIMES_EIGHT_CLOCKS_GPIOL2_LOW_NO_DATA_BYTES_CMD;
++    AddByteToOutputBuffer(cmd,true);
++    AddByteToOutputBuffer((block-1)&0xff,false);
++    if (bPulseClockTimesEightFactor || bControlLowInputOutputPin) AddByteToOutputBuffer(((block-1)>>8)&0xff,false);
++    FTC_STATUS status=FTC_SendBytesToDevice(ftHandle);
++    if (status) return status;
++    remaining-=block;
++  } while (remaining);
++  return FTC_SUCCESS;
+ }
+ 
+ void FT2232hMpsseJtag::ProcessReadCommandsSequenceBytes(PInputByteBuffer pInputBuffer, DWORD dwNumBytesRead, PReadCmdSequenceDataByteBuffer pReadCmdSequenceDataBuffer,
+@@ -1199,13 +1092,14 @@
+ 
+     for (CommandSequenceIndex = 0; (CommandSequenceIndex < dwNumReadCommandSequences); CommandSequenceIndex++)
+     {
+-      pReadCmdSequenceData = (*pReadCommandsSequenceDataBuffer)[CommandSequenceIndex];
++      pReadCmdSequenceData = pReadCommandsSequenceDataBuffer[CommandSequenceIndex];
+       dwNumBitsToRead = (*pReadCmdSequenceData)[0];
+       dwNumTmsClocks = (*pReadCmdSequenceData)[1];
+ 
+       GetNumDataBytesToRead(dwNumBitsToRead, &dwNumReadDataBytes, &dwNumRemainingDataBits);
+ 
+       dwNumReadBytesProcessed = (dwNumReadBytesProcessed + dwNumReadDataBytes);
++      if (dwNumReadBytesProcessed > dwNumBytesRead) throw std::length_error("sequence read bounds");
+ 
+       // adjust last 2 bytes
+       if (dwNumRemainingDataBits < 8)
+@@ -1257,7 +1151,7 @@
+ 
+     for (CommandSequenceIndex = 0; (CommandSequenceIndex < dwNumReadCommandSequences); CommandSequenceIndex++)
+     {
+-      pReadCmdSequenceData = (*pReadCommandsSequenceDataBuffer)[CommandSequenceIndex];
++      pReadCmdSequenceData = pReadCommandsSequenceDataBuffer[CommandSequenceIndex];
+       dwNumBitsToRead = (*pReadCmdSequenceData)[0];
+ 
+       GetNumDataBytesToRead(dwNumBitsToRead, &dwNumDataBytesToRead, &dwNumRemainingDataBits);
+@@ -1278,11 +1172,11 @@
+ 
+   for (CommandSequenceIndex = 0; (CommandSequenceIndex < dwSizeReadCommandsSequenceDataBuffer); CommandSequenceIndex++)
+   {
+-    pReadCmdSequenceData = (*pSourceBuffer)[CommandSequenceIndex];
++    pReadCmdSequenceData = pSourceBuffer[CommandSequenceIndex];
+     dwNumBitsToRead = (*pReadCmdSequenceData)[0];
+     dwNumTmsClocks = (*pReadCmdSequenceData)[1];
+ 
+-    pReadCmdSequenceData = (*pDestinationBuffer)[CommandSequenceIndex];
++    pReadCmdSequenceData = pDestinationBuffer[CommandSequenceIndex];
+     (*pReadCmdSequenceData)[0] = dwNumBitsToRead;
+     (*pReadCmdSequenceData)[1] = dwNumTmsClocks;
+   }
+@@ -1290,108 +1184,52 @@
+ 
+ FTC_STATUS FT2232hMpsseJtag::AddReadCommandSequenceData(DWORD dwNumBitsToRead, DWORD dwNumTmsClocks)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwSizeReadCommandsSequenceDataBuffer;
+-  PReadCommandsSequenceData pReadCommandsSequenceDataBuffer;
+-  DWORD dwNumReadCommandSequences;
+-  PReadCommandsSequenceData pTmpReadCmdsSequenceDataBuffer;
+-  PReadCommandSequenceData pReadCmdSequenceData;
+-
+-  if (iCommandsSequenceDataDeviceIndex != -1)
+-  {
+-    dwSizeReadCommandsSequenceDataBuffer = OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex].dwSizeReadCommandsSequenceDataBuffer;
+-    pReadCommandsSequenceDataBuffer = OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex].pReadCommandsSequenceDataBuffer;
+-    dwNumReadCommandSequences = OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex].dwNumReadCommandSequences;
+-
+-    if (dwNumReadCommandSequences > (dwSizeReadCommandsSequenceDataBuffer - 1))
+-    {
+-      pTmpReadCmdsSequenceDataBuffer = CreateReadCommandsSequenceDataBuffer(dwSizeReadCommandsSequenceDataBuffer);
+-
+-      if (pTmpReadCmdsSequenceDataBuffer != NULL)
+-      {
+-        // Temporary save the contents of the read commands sequence data buffer
+-        CopyReadCommandsSequenceDataBuffer(pTmpReadCmdsSequenceDataBuffer, pReadCommandsSequenceDataBuffer, dwSizeReadCommandsSequenceDataBuffer);
+-
+-        DeleteReadCommandsSequenceDataBuffer(pReadCommandsSequenceDataBuffer, dwSizeReadCommandsSequenceDataBuffer);
+-
+-        // Increase the size of the read commands sequence data buffer
+-        pReadCommandsSequenceDataBuffer = CreateReadCommandsSequenceDataBuffer((dwSizeReadCommandsSequenceDataBuffer + COMMAND_SEQUENCE_READ_DATA_BUFFER_SIZE_INCREMENT));
+-  
+-        if (pReadCommandsSequenceDataBuffer != NULL)
+-        {
+-          CopyReadCommandsSequenceDataBuffer(pReadCommandsSequenceDataBuffer, pTmpReadCmdsSequenceDataBuffer, dwSizeReadCommandsSequenceDataBuffer);
+-
+-          DeleteReadCommandsSequenceDataBuffer(pTmpReadCmdsSequenceDataBuffer, dwSizeReadCommandsSequenceDataBuffer);
+-
+-          dwSizeReadCommandsSequenceDataBuffer = (dwSizeReadCommandsSequenceDataBuffer + COMMAND_SEQUENCE_READ_DATA_BUFFER_SIZE_INCREMENT);
+-
+-          OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex].dwSizeReadCommandsSequenceDataBuffer = dwSizeReadCommandsSequenceDataBuffer;
+-          OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex].pReadCommandsSequenceDataBuffer = pReadCommandsSequenceDataBuffer;
+-        }
+-        else
+-          Status = FTC_INSUFFICIENT_RESOURCES;
+-      }
+-      else
+-        Status = FTC_INSUFFICIENT_RESOURCES;
+-    }
+-
+-    if (Status == FTC_SUCCESS)
+-    {
+-      if (dwNumReadCommandSequences > 0)
+-        pReadCmdSequenceData = (*pReadCommandsSequenceDataBuffer)[(dwNumReadCommandSequences - 1)];
+-
+-      pReadCmdSequenceData = (*pReadCommandsSequenceDataBuffer)[dwNumReadCommandSequences];
+-
+-      (*pReadCmdSequenceData)[0] = dwNumBitsToRead;
+-      (*pReadCmdSequenceData)[1] = dwNumTmsClocks;
+-
+-      dwNumReadCommandSequences = (dwNumReadCommandSequences + 1);
+-
+-      OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex].dwNumReadCommandSequences = dwNumReadCommandSequences;
+-    }
+-  }
+-
+-  return Status;
++if (iCommandsSequenceDataDeviceIndex < 0) return FTC_INVALID_HANDLE;
++  auto& data = OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex];
++  DWORD bytes, remaining;
++  GetNumDataBytesToRead(dwNumBitsToRead, &bytes, &remaining);
++  if (GetTotalNumCommandsSequenceDataBytesToRead() + bytes > INPUT_BUFFER_SIZE) return FTC_COMMAND_SEQUENCE_BUFFER_FULL;
++  if (data.dwNumReadCommandSequences == data.dwSizeReadCommandsSequenceDataBuffer) {
++    DWORD size = data.dwSizeReadCommandsSequenceDataBuffer + COMMAND_SEQUENCE_READ_DATA_BUFFER_SIZE_INCREMENT;
++    auto replacement = CreateReadCommandsSequenceDataBuffer(size);
++    if (!replacement) return FTC_INSUFFICIENT_RESOURCES;
++    CopyReadCommandsSequenceDataBuffer(replacement, data.pReadCommandsSequenceDataBuffer, data.dwSizeReadCommandsSequenceDataBuffer);
++    DeleteReadCommandsSequenceDataBuffer(data.pReadCommandsSequenceDataBuffer, data.dwSizeReadCommandsSequenceDataBuffer);
++    data.pReadCommandsSequenceDataBuffer = replacement;
++    data.dwSizeReadCommandsSequenceDataBuffer = size;
++  }
++  auto item = data.pReadCommandsSequenceDataBuffer[data.dwNumReadCommandSequences++];
++  (*item)[0] = dwNumBitsToRead; (*item)[1] = dwNumTmsClocks;
++  return FTC_SUCCESS;
+ }
+ 
+ PReadCommandsSequenceData FT2232hMpsseJtag::CreateReadCommandsSequenceDataBuffer(DWORD dwSizeReadCmdsSequenceDataBuffer)
+ {
+-  PReadCommandsSequenceData pReadCmdsSequenceDataBuffer;
+-  DWORD CommandSequenceIndex = 0;
+-  PReadCommandSequenceData pReadCmdSequenceData;
+-
+-  pReadCmdsSequenceDataBuffer = PReadCommandsSequenceData(new ReadCommandsSequenceData[dwSizeReadCmdsSequenceDataBuffer]);
+-
+-  if (pReadCmdsSequenceDataBuffer != NULL)
+-  {
+-    for (CommandSequenceIndex = 0; (CommandSequenceIndex < dwSizeReadCmdsSequenceDataBuffer); CommandSequenceIndex++)
+-    {
+-      pReadCmdSequenceData = PReadCommandSequenceData(new ReadCommandSequenceData);
+-
+-      (*pReadCmdsSequenceDataBuffer)[CommandSequenceIndex] = pReadCmdSequenceData;
+-    }
+-  }
+-
+-  return pReadCmdsSequenceDataBuffer;
++auto entries = new (std::nothrow) PReadCommandSequenceData[dwSizeReadCmdsSequenceDataBuffer]();
++  if (!entries) return nullptr;
++  for (DWORD i = 0; i < dwSizeReadCmdsSequenceDataBuffer; ++i) {
++    entries[i] = reinterpret_cast<PReadCommandSequenceData>(new (std::nothrow) DWORD[2]());
++    if (!entries[i]) {
++      for (DWORD j = 0; j < i; ++j) delete [] reinterpret_cast<DWORD *>(entries[j]);
++      delete [] entries; return nullptr;
++    }
++  }
++  return reinterpret_cast<PReadCommandsSequenceData>(entries);
+ }
+ 
+ void FT2232hMpsseJtag::DeleteReadCommandsSequenceDataBuffer(PReadCommandsSequenceData pReadCmdsSequenceDataBuffer, DWORD dwSizeReadCommandsSequenceDataBuffer)
+ {
+-  DWORD CommandSequenceIndex = 0;
+-  PReadCommandSequenceData pReadCmdSequenceData;
+-
+-  for (CommandSequenceIndex = 0; (CommandSequenceIndex < dwSizeReadCommandsSequenceDataBuffer); CommandSequenceIndex++)
+-  {
+-    pReadCmdSequenceData = (*pReadCmdsSequenceDataBuffer)[CommandSequenceIndex];
+-
+-    delete [] pReadCmdSequenceData;
+-  }
+-
+-  delete [] pReadCmdsSequenceDataBuffer;
++auto entries = reinterpret_cast<PReadCommandSequenceData *>(pReadCmdsSequenceDataBuffer);
++  if (!entries) return;
++  for (DWORD i = 0; i < dwSizeReadCommandsSequenceDataBuffer; ++i) delete [] reinterpret_cast<DWORD *>(entries[i]);
++  delete [] entries;
+ }
+ 
+ FTC_STATUS FT2232hMpsseJtag::CreateDeviceCommandsSequenceDataBuffers(FTC_HANDLE ftHandle)
+ {
++  for (DWORD i = 0; i < MAX_NUM_DEVICES; ++i)
++    if (OpenedDevicesCommandsSequenceData[i].hDevice == ftHandle) return FTC_SUCCESS;
++  if (dwNumOpenedDevices >= MAX_NUM_DEVICES) return FTC_INSUFFICIENT_RESOURCES;
+   FTC_STATUS Status = FTC_SUCCESS;
+   DWORD dwDeviceIndex = 0;
+   bool bDeviceDataBuffersCreated = false;
+@@ -1402,7 +1240,7 @@
+     {
+       bDeviceDataBuffersCreated = true;
+ 
+-      OpenedDevicesCommandsSequenceData[dwDeviceIndex].pCommandsSequenceDataOutPutBuffer = POutputByteBuffer(new OutputByteBuffer);
++      OpenedDevicesCommandsSequenceData[dwDeviceIndex].pCommandsSequenceDataOutPutBuffer = reinterpret_cast<POutputByteBuffer>(new (std::nothrow) BYTE[OUTPUT_BUFFER_SIZE]);
+ 
+       if (OpenedDevicesCommandsSequenceData[dwDeviceIndex].pCommandsSequenceDataOutPutBuffer != NULL)
+       {
+@@ -1417,7 +1255,7 @@
+         }
+         else
+         {
+-          delete [] OpenedDevicesCommandsSequenceData[dwDeviceIndex].pCommandsSequenceDataOutPutBuffer;
++          delete [] reinterpret_cast<BYTE *>(OpenedDevicesCommandsSequenceData[dwDeviceIndex].pCommandsSequenceDataOutPutBuffer);
+ 
+           Status = FTC_INSUFFICIENT_RESOURCES;
+         }
+@@ -1435,6 +1273,7 @@
+ 
+ void FT2232hMpsseJtag::ClearDeviceCommandSequenceData(FTC_HANDLE ftHandle)
+ {
++  CurrentJtagState = Undefined;
+   DWORD dwDeviceIndex = 0;
+   BOOLEAN bDeviceHandleFound = false;
+ 
+@@ -1530,7 +1369,7 @@
+       OpenedDevicesCommandsSequenceData[dwDeviceIndex].hDevice = 0;
+       OpenedDevicesCommandsSequenceData[dwDeviceIndex].dwNumBytesToSend = 0;
+       pCmdsSequenceDataOutPutBuffer = OpenedDevicesCommandsSequenceData[dwDeviceIndex].pCommandsSequenceDataOutPutBuffer;
+-      delete [] pCmdsSequenceDataOutPutBuffer;
++      delete [] reinterpret_cast<BYTE *>(pCmdsSequenceDataOutPutBuffer);
+       OpenedDevicesCommandsSequenceData[dwDeviceIndex].pCommandsSequenceDataOutPutBuffer = NULL;
+       DeleteReadCommandsSequenceDataBuffer(OpenedDevicesCommandsSequenceData[dwDeviceIndex].pReadCommandsSequenceDataBuffer,
+                                            OpenedDevicesCommandsSequenceData[dwDeviceIndex].dwSizeReadCommandsSequenceDataBuffer);
+@@ -1546,6 +1385,10 @@
+                                                    PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                                    DWORD dwTapControllerState)
+ {
++  DWORD index = GetCommandsSequenceDataDeviceIndex(ftHandle);
++  if (index >= MAX_NUM_DEVICES) return FTC_INVALID_HANDLE;
++  DWORD oldCount = OpenedDevicesCommandsSequenceData[index].dwNumBytesToSend;
++  JtagStates oldState = CurrentJtagState;
+   FTC_STATUS Status = FTC_SUCCESS;
+   DWORD dwNumCommandDataBytes = 0;
+ 
+@@ -1577,11 +1420,16 @@
+   else
+     Status = FTC_NULL_WRITE_DATA_BUFFER_POINTER;
+ 
++  if (Status != FTC_SUCCESS) { OpenedDevicesCommandsSequenceData[index].dwNumBytesToSend = oldCount; CurrentJtagState = oldState; }
+   return Status;
+ }
+ 
+ FTC_STATUS FT2232hMpsseJtag::AddDeviceReadCommand(FTC_HANDLE ftHandle, BOOL bInstructionTestData, DWORD dwNumBitsToRead, DWORD dwTapControllerState)
+ {
++  DWORD index = GetCommandsSequenceDataDeviceIndex(ftHandle);
++  if (index >= MAX_NUM_DEVICES) return FTC_INVALID_HANDLE;
++  DWORD oldCount = OpenedDevicesCommandsSequenceData[index].dwNumBytesToSend;
++  JtagStates oldState = CurrentJtagState;
+   FTC_STATUS Status = FTC_SUCCESS;
+   DWORD dwNumTmsClocks = 0;
+ 
+@@ -1609,6 +1457,7 @@
+   else
+     Status = FTC_INVALID_NUMBER_BITS;
+ 
++  if (Status != FTC_SUCCESS) { OpenedDevicesCommandsSequenceData[index].dwNumBytesToSend = oldCount; CurrentJtagState = oldState; }
+   return Status;
+ }
+ 
+@@ -1616,6 +1465,10 @@
+                                                        PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                                        DWORD dwTapControllerState)
+ {
++  DWORD index = GetCommandsSequenceDataDeviceIndex(ftHandle);
++  if (index >= MAX_NUM_DEVICES) return FTC_INVALID_HANDLE;
++  DWORD oldCount = OpenedDevicesCommandsSequenceData[index].dwNumBytesToSend;
++  JtagStates oldState = CurrentJtagState;
+   FTC_STATUS Status = FTC_SUCCESS;
+   DWORD dwNumCommandDataBytes = 0;
+   DWORD dwNumTmsClocks = 0;
+@@ -1652,6 +1505,7 @@
+   else
+     Status = FTC_NULL_WRITE_DATA_BUFFER_POINTER;
+ 
++  if (Status != FTC_SUCCESS) { OpenedDevicesCommandsSequenceData[index].dwNumBytesToSend = oldCount; CurrentJtagState = oldState; }
+   return Status;
+ }
+ 
+@@ -1690,7 +1544,7 @@
+         pCmdsSequenceDataOutPutBuffer = OpenedDevicesCommandsSequenceData[dwDeviceIndex].pCommandsSequenceDataOutPutBuffer;
+ 
+         if (pCmdsSequenceDataOutPutBuffer != NULL)
+-          delete [] pCmdsSequenceDataOutPutBuffer;
++          delete [] reinterpret_cast<BYTE *>(pCmdsSequenceDataOutPutBuffer);
+ 
+         OpenedDevicesCommandsSequenceData[dwDeviceIndex].pCommandsSequenceDataOutPutBuffer = NULL;
+ 
+@@ -1711,13 +1565,13 @@
+   FTC_STATUS Status = FTC_SUCCESS;
+   FT2232CDeviceIndexes FT2232CIndexes;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   *lpdwNumDevices = 0;
+ 
+   Status = FTC_GetNumDevices(lpdwNumDevices, &FT2232CIndexes);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1727,13 +1581,13 @@
+   FTC_STATUS Status = FTC_SUCCESS;
+   HiSpeedDeviceIndexes HiSpeedIndexes;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   *lpdwNumHiSpeedDevices = 0;
+ 
+   Status = FTC_GetNumHiSpeedDevices(lpdwNumHiSpeedDevices, &HiSpeedIndexes);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1742,11 +1596,11 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_GetDeviceNameLocationID(dwDeviceNameIndex, lpDeviceNameBuffer, dwBufferSize, lpdwLocationID);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1756,7 +1610,7 @@
+   FTC_STATUS Status = FTC_SUCCESS;
+   DWORD dwDeviceType = 0;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   *lpdwHiSpeedDeviceType = 0;
+ 
+@@ -1775,7 +1629,7 @@
+       Status = FTC_DEVICE_NOT_FOUND;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1784,7 +1638,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_OpenDevice(pftHandle);
+ 
+@@ -1800,7 +1654,7 @@
+     }
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1809,7 +1663,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_OpenSpecifiedDevice(lpDeviceName, dwLocationID, pftHandle);
+ 
+@@ -1825,7 +1679,7 @@
+     }
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1834,7 +1688,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_OpenSpecifiedHiSpeedDevice(lpDeviceName, dwLocationID, lpChannel, pftHandle);
+ 
+@@ -1850,7 +1704,7 @@
+     }
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1860,7 +1714,7 @@
+   FTC_STATUS Status = FTC_SUCCESS;
+   BOOL bHiSpeedFT2232HTDeviceType = FALSE;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   *lpdwHiSpeedDeviceType = 0;
+ 
+@@ -1875,7 +1729,7 @@
+       *lpdwHiSpeedDeviceType = FT4232H_DEVICE_TYPE;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1885,12 +1739,12 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if ((Status = FTC_CloseDevice(ftHandle)) == FTC_SUCCESS)
+     DeleteDeviceCommandsSequenceDataBuffers(ftHandle);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1899,7 +1753,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if ((Status = FTC_IsDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+   {
+@@ -1912,7 +1766,7 @@
+       Status = FTC_NULL_CLOSE_FINAL_STATE_BUFFER_POINTER;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1921,25 +1775,22 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if ((Status = FTC_IsHiSpeedDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+   {
+-    if ((Status = FTC_InitHiSpeedDevice(ftHandle)) == FTC_SUCCESS)
++    Status = InitDevice(ftHandle, dwClockDivisor);
++  }
++
++  if (Status == FTC_INVALID_HANDLE)
++  {
++    if ((Status = FT2232c::FTC_IsDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+     {
+       Status = InitDevice(ftHandle, dwClockDivisor);
+     }
+   }
+ 
+-  if (Status == FTC_INVALID_HANDLE)
+-  {
+-    if ((Status = FT2232c::FTC_IsDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+-    {
+-      Status = InitDevice(ftHandle, dwClockDivisor);
+-    }
+-  }
+-
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1948,11 +1799,11 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_TurnOnDivideByFiveClockingHiSpeedDevice(ftHandle);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1961,11 +1812,11 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_TurnOffDivideByFiveClockingHiSpeedDevice(ftHandle);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1974,11 +1825,11 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_TurnOnAdaptiveClockingHiSpeedDevice(ftHandle);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -1987,11 +1838,11 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_TurnOffAdaptiveClockingHiSpeedDevice(ftHandle);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2000,11 +1851,11 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_SetDeviceLatencyTimer(ftHandle, LatencyTimermSec);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2013,11 +1864,11 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_GetDeviceLatencyTimer(ftHandle, lpLatencyTimermSec);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2026,14 +1877,14 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
+-
+-  if ((dwClockDivisor >= MIN_CLOCK_DIVISOR) && (dwClockDivisor <= MAX_CLOCK_DIVISOR))
++  FtcLock methodLock(&threadAccess);
++
++  if ((dwClockDivisor <= MAX_CLOCK_DIVISOR))
+     FTC_GetClockFrequencyValues(dwClockDivisor, lpdwClockFrequencyHz);
+   else
+     Status = FTC_INVALID_CLOCK_DIVISOR;
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2042,14 +1893,14 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
+-
+-  if ((dwClockDivisor >= MIN_CLOCK_DIVISOR) && (dwClockDivisor <= MAX_CLOCK_DIVISOR))
++  FtcLock methodLock(&threadAccess);
++
++  if ((dwClockDivisor <= MAX_CLOCK_DIVISOR))
+     FTC_GetHiSpeedDeviceClockFrequencyValues(dwClockDivisor, lpdwClockFrequencyHz);
+   else
+     Status = FTC_INVALID_CLOCK_DIVISOR;
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2058,9 +1909,9 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
+-
+-  if ((dwClockDivisor >= MIN_CLOCK_DIVISOR) && (dwClockDivisor <= MAX_CLOCK_DIVISOR))
++  FtcLock methodLock(&threadAccess);
++
++  if ((dwClockDivisor <= MAX_CLOCK_DIVISOR))
+   {
+     if ((Status = FTC_IsHiSpeedDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+     {
+@@ -2083,7 +1934,7 @@
+   else
+     Status = FTC_INVALID_CLOCK_DIVISOR;
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2092,13 +1943,13 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if ((Status = FTC_IsDeviceHandleValid(ftHandle)) == FTC_SUCCESS) {
+     Status = FTC_SetDeviceLoopbackState(ftHandle, bLoopbackState);
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2110,7 +1961,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+@@ -2125,7 +1976,7 @@
+       Status = FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2137,7 +1988,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if ((Status = FTC_IsHiSpeedDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+   {
+@@ -2150,7 +2001,7 @@
+       Status = FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2162,7 +2013,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+@@ -2175,7 +2026,7 @@
+       Status = FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2187,7 +2038,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if ((Status = FTC_IsHiSpeedDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+   {
+@@ -2198,7 +2049,7 @@
+       Status = FTC_NULL_INPUT_OUTPUT_BUFFER_POINTER;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2209,7 +2060,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+@@ -2232,7 +2083,7 @@
+       Status = FTC_NULL_WRITE_DATA_BUFFER_POINTER;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2243,7 +2094,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+@@ -2266,7 +2117,7 @@
+       Status = FTC_NULL_READ_DATA_BUFFER_POINTER;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2278,7 +2129,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+@@ -2307,7 +2158,7 @@
+     }
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2316,7 +2167,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if ((Status = FTC_IsDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+   {
+@@ -2326,7 +2177,7 @@
+       Status = FTC_INVALID_NUMBER_CLOCK_PULSES;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2335,7 +2186,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if ((Status = FTC_IsHiSpeedDeviceHandleValid(ftHandle)) == FTC_SUCCESS)
+   {
+@@ -2356,7 +2207,7 @@
+     Status = GenerateClockPulsesHiSpeedDevice(ftHandle, bPulseClockTimesEightFactor, dwNumClockPulses, bControlLowInputOutputPin, bStopClockPulsesState);
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2364,119 +2215,64 @@
+ 
+ FTC_STATUS FT2232hMpsseJtag::JTAG_ClearCommandSequence(void)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumDevices;
+-  FT2232CDeviceIndexes FT2232CIndexes;
+-
+-  EnterCriticalSection(&threadAccess);
+-
+-  Status = FTC_GetNumDevices(&dwNumDevices, &FT2232CIndexes);
+-
+-  if (Status == FTC_SUCCESS)
+-  {
+-    if (dwNumDevices == 1)
+-      ClearDeviceCommandSequenceData(0);
+-    else
+-      Status = FTC_TOO_MANY_DEVICES;
+-  }
+-
+-  LeaveCriticalSection(&threadAccess);
+-
+-  return Status;
++FtcLock methodLock(&threadAccess);
++  if (!dwNumOpenedDevices) return FTC_DEVICE_NOT_OPENED;
++  if (dwNumOpenedDevices != 1) return FTC_TOO_MANY_DEVICES;
++  FTC_HANDLE handle=0;
++  for (const auto& d : OpenedDevicesCommandsSequenceData) if (d.hDevice) handle=d.hDevice;
++  LinuxSelectContext(handle);
++  ClearDeviceCommandSequenceData(handle); return FTC_SUCCESS;
+ }
+ 
+ FTC_STATUS FT2232hMpsseJtag::JTAG_AddWriteCommand(BOOL bInstructionTestData, DWORD dwNumBitsToWrite,
+                                                   PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                                   DWORD dwTapControllerState)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumCommandDataBytes = 0;
+-  DWORD dwNumDevices;
+-  FT2232CDeviceIndexes FT2232CIndexes;
+-
+-  EnterCriticalSection(&threadAccess);
+-
+-  Status = FTC_GetNumDevices(&dwNumDevices, &FT2232CIndexes);
+-
+-  if (Status == FTC_SUCCESS)
+-  {
+-    if (dwNumDevices == 1)
+-      // ftHandle parameter set to 0 to indicate only one device present in the system
+-      Status = AddDeviceWriteCommand(0, bInstructionTestData, dwNumBitsToWrite, pWriteDataBuffer, dwNumBytesToWrite, dwTapControllerState);
+-    else
+-      Status = FTC_TOO_MANY_DEVICES;
+-  }
+-
+-  LeaveCriticalSection(&threadAccess);
+-
+-  return Status;
++FtcLock methodLock(&threadAccess);
++  if (!dwNumOpenedDevices) return FTC_DEVICE_NOT_OPENED;
++  if (dwNumOpenedDevices != 1) return FTC_TOO_MANY_DEVICES;
++  FTC_HANDLE handle=0;
++  for (const auto& d : OpenedDevicesCommandsSequenceData) if (d.hDevice) handle=d.hDevice;
++  LinuxSelectContext(handle);
++  return AddDeviceWriteCommand(handle, bInstructionTestData, dwNumBitsToWrite, pWriteDataBuffer, dwNumBytesToWrite, dwTapControllerState);
+ }
+ 
+ FTC_STATUS FT2232hMpsseJtag::JTAG_AddReadCommand(BOOL bInstructionTestData, DWORD dwNumBitsToRead, DWORD dwTapControllerState)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumTmsClocks = 0;
+-  DWORD dwNumDevices;
+-  FT2232CDeviceIndexes FT2232CIndexes;
+-
+-  EnterCriticalSection(&threadAccess);
+-
+-  Status = FTC_GetNumDevices(&dwNumDevices, &FT2232CIndexes);
+-
+-  if (Status == FTC_SUCCESS)
+-  {
+-    if (dwNumDevices == 1)
+-      // ftHandle parameter set to 0 to indicate only one device present in the system
+-      Status = AddDeviceReadCommand(0, bInstructionTestData, dwNumBitsToRead, dwTapControllerState);
+-    else
+-      Status = FTC_TOO_MANY_DEVICES;
+-  }
+-
+-  LeaveCriticalSection(&threadAccess);
+-
+-  return Status;
++FtcLock methodLock(&threadAccess);
++  if (!dwNumOpenedDevices) return FTC_DEVICE_NOT_OPENED;
++  if (dwNumOpenedDevices != 1) return FTC_TOO_MANY_DEVICES;
++  FTC_HANDLE handle=0;
++  for (const auto& d : OpenedDevicesCommandsSequenceData) if (d.hDevice) handle=d.hDevice;
++  LinuxSelectContext(handle);
++  return AddDeviceReadCommand(handle, bInstructionTestData, dwNumBitsToRead, dwTapControllerState);
+ }
+ 
+ FTC_STATUS FT2232hMpsseJtag::JTAG_AddWriteReadCommand(BOOL bInstructionTestData, DWORD dwNumBitsToWriteRead,
+                                                       PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                                       DWORD dwTapControllerState)
+ {
+-  FTC_STATUS Status = FTC_SUCCESS;
+-  DWORD dwNumCommandDataBytes = 0;
+-  DWORD dwNumTmsClocks = 0;
+-  DWORD dwNumDevices;
+-  FT2232CDeviceIndexes FT2232CIndexes;
+-
+-  EnterCriticalSection(&threadAccess);
+-
+-  Status = FTC_GetNumDevices(&dwNumDevices, &FT2232CIndexes);
+-
+-  if (Status == FTC_SUCCESS)
+-  {
+-    if (dwNumDevices == 1)
+-      // ftHandle parameter set to 0 to indicate only one device present in the system
+-      Status = AddDeviceWriteReadCommand(0, bInstructionTestData, dwNumBitsToWriteRead, pWriteDataBuffer, dwNumBytesToWrite, dwTapControllerState);
+-    else
+-      Status = FTC_TOO_MANY_DEVICES;
+-  }
+-
+-  LeaveCriticalSection(&threadAccess);
+-
+-  return Status;
++FtcLock methodLock(&threadAccess);
++  if (!dwNumOpenedDevices) return FTC_DEVICE_NOT_OPENED;
++  if (dwNumOpenedDevices != 1) return FTC_TOO_MANY_DEVICES;
++  FTC_HANDLE handle=0;
++  for (const auto& d : OpenedDevicesCommandsSequenceData) if (d.hDevice) handle=d.hDevice;
++  LinuxSelectContext(handle);
++  return AddDeviceWriteReadCommand(handle, bInstructionTestData, dwNumBitsToWriteRead, pWriteDataBuffer, dwNumBytesToWrite, dwTapControllerState);
+ }
+ 
+ FTC_STATUS FT2232hMpsseJtag::JTAG_ClearDeviceCommandSequence(FTC_HANDLE ftHandle)
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+   if (Status == FTC_SUCCESS)
+     ClearDeviceCommandSequenceData(ftHandle);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2487,14 +2283,14 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+   if (Status == FTC_SUCCESS)
+     Status = AddDeviceWriteCommand(ftHandle, bInstructionTestData, dwNumBitsToWrite, pWriteDataBuffer, dwNumBytesToWrite, dwTapControllerState);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2503,14 +2299,14 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+   if (Status == FTC_SUCCESS)
+     Status = AddDeviceReadCommand(ftHandle, bInstructionTestData, dwNumBitsToRead, dwTapControllerState);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2521,14 +2317,14 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+   if (Status == FTC_SUCCESS)
+     Status = AddDeviceWriteReadCommand(ftHandle, bInstructionTestData, dwNumBitsToWriteRead, pWriteDataBuffer, dwNumBytesToWrite, dwTapControllerState);
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2543,7 +2339,7 @@
+   DWORD dwTotalNumBytesToBeRead = 0;
+   DWORD dwNumBytesRead = 0;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   Status = FTC_IsDeviceHandleValid(ftHandle);
+ 
+@@ -2569,7 +2365,8 @@
+ 
+         OpenedDevicesCommandsSequenceData[iCommandsSequenceDataDeviceIndex].dwNumBytesToSend = 0;
+ 
+-        Status = FTC_SendCommandsSequenceToDevice(ftHandle);
++        dwTotalNumBytesToBeRead = GetTotalNumCommandsSequenceDataBytesToRead();
++        Status = FTC_SendReadBytesToFromDevice(ftHandle, &InputBuffer, dwTotalNumBytesToBeRead, &dwNumBytesRead);
+ 
+         if (Status == FTC_SUCCESS)
+         {
+@@ -2578,7 +2375,7 @@
+             // Calculate the total number of bytes to be read, as a result of a command sequence
+             dwTotalNumBytesToBeRead = GetTotalNumCommandsSequenceDataBytesToRead();
+ 
+-            Status = FTC_ReadCommandsSequenceBytesFromDevice(ftHandle, &InputBuffer, dwTotalNumBytesToBeRead, &dwNumBytesRead);
++
+         
+             if (Status == FTC_SUCCESS)
+             {
+@@ -2599,7 +2396,7 @@
+       Status = FTC_NULL_READ_CMDS_DATA_BUFFER_POINTER;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2608,7 +2405,7 @@
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if (lpDllVersionBuffer != NULL)
+   {
+@@ -2620,7 +2417,7 @@
+   else
+     Status = FTC_NULL_DLL_VERSION_BUFFER_POINTER;
+ 
+-  LeaveCriticalSection(&threadAccess);
++
+ 
+   return Status;
+ }
+@@ -2629,22 +2426,22 @@
+                                                      LPSTR lpErrorMessageBuffer, DWORD dwBufferSize)
+ {
+   FTC_STATUS Status = FTC_SUCCESS;
+-  CHAR szErrorMsg[MAX_ERROR_MSG_SIZE];
++  char szErrorMsg[MAX_ERROR_MSG_SIZE];
+   INT iCharCntr = 0;
+ 
+-  EnterCriticalSection(&threadAccess);
++  FtcLock methodLock(&threadAccess);
+ 
+   if ((lpLanguage != NULL) && (lpErrorMessageBuffer != NULL))
+   {
+     for (iCharCntr = 0; (iCharCntr < MAX_ERROR_MSG_SIZE); iCharCntr++)
+       szErrorMsg[iCharCntr] = '\0';
+ 
+-    if (((StatusCode >= FTC_SUCCESS) && (StatusCode <= FTC_INSUFFICIENT_RESOURCES)) ||
++    if (((StatusCode <= FTC_INSUFFICIENT_RESOURCES)) ||
+         ((StatusCode >= FTC_FAILED_TO_COMPLETE_COMMAND) && (StatusCode <= FTC_INVALID_STATUS_CODE)))
+     {
+       if (strcmp(lpLanguage, ENGLISH) == 0)
+       {
+-        if ((StatusCode >= FTC_SUCCESS) && (StatusCode <= FTC_INSUFFICIENT_RESOURCES))
++        if ((StatusCode <= FTC_INSUFFICIENT_RESOURCES))
+           strcpy_s(szErrorMsg, EN_Common_Errors[StatusCode]);
+         else
+           strcpy_s(szErrorMsg, EN_New_Errors[(StatusCode - FTC_FAILED_TO_COMPLETE_COMMAND)]);
+@@ -2658,7 +2455,7 @@
+     }
+     else
+     {
+-      sprintf(szErrorMsg, "%s%d", EN_New_Errors[FTC_INVALID_STATUS_CODE - FTC_FAILED_TO_COMPLETE_COMMAND], StatusCode);
++      snprintf(szErrorMsg, sizeof szErrorMsg, "Unknown status code = %u", StatusCode);
+ 
+       Status = FTC_INVALID_STATUS_CODE;
+     }
+@@ -2676,7 +2473,31 @@
+       Status = FTC_NULL_ERROR_MESSAGE_BUFFER_POINTER;
+   }
+ 
+-  LeaveCriticalSection(&threadAccess);
+-
+-  return Status;
+-}
++
++
++  return Status;
++}
++
++void FT2232hMpsseJtag::LinuxSelectContext(FTC_HANDLE handle) {
++  if (activeContext == handle) return;
++  if (activeContext) for (auto& c : contexts) if (c.handle == activeContext) {
++    c.state = CurrentJtagState; c.direction = dwSavedLowPinsDirection; c.value = dwSavedLowPinsValue;
++  }
++  activeContext = handle;
++  for (auto& c : contexts) if (c.handle == handle) {
++    CurrentJtagState = c.state; dwSavedLowPinsDirection = c.direction; dwSavedLowPinsValue = c.value; return;
++  }
++  for (auto& c : contexts) if (!c.handle) {
++    c = {handle, Undefined, 0, 0};
++    CurrentJtagState = Undefined; dwSavedLowPinsDirection = dwSavedLowPinsValue = 0; return;
++  }
++  throw std::length_error("device contexts full");
++}
++void FT2232hMpsseJtag::LinuxFinishContext(FTC_HANDLE handle, FTC_STATUS status, bool closing) {
++  iCommandsSequenceDataDeviceIndex = -1;
++  if (status == FTC_IO_ERROR || status == FTC_FAILED_TO_COMPLETE_COMMAND || status == FTC_DEVICE_NOT_FOUND) CurrentJtagState = Undefined;
++  if (closing && !status) {
++    for (auto& c : contexts) if (c.handle == handle) c = {};
++    activeContext = 0;
++  }
++}
+--- upstream/ftcjtag/FT2232hMpsseJtag.h
++++ src/FT2232hMpsseJtag.h
+@@ -33,9 +33,9 @@
+ #ifndef FT2232hMpsseJtag_H
+ #define FT2232hMpsseJtag_H
+ 
+-#include <windows.h>
+-
+-#include "ftcjtag.h"
++#include "linux_platform.h"
++
++#include "FTCJTAG.h"
+ 
+ #include "FT2232h.h"
+ 
+@@ -85,9 +85,9 @@
+ 
+ #define MAX_ERROR_MSG_SIZE 250
+ 
+-const CHAR ENGLISH[3] = "EN";
+-
+-const CHAR EN_Common_Errors[FTC_INSUFFICIENT_RESOURCES + 1][MAX_ERROR_MSG_SIZE] = {
++const char ENGLISH[3] = "EN";
++
++const char EN_Common_Errors[FTC_INSUFFICIENT_RESOURCES + 1][MAX_ERROR_MSG_SIZE] = {
+     "",
+     "Invalid device handle.",
+     "Device not found.",
+@@ -95,7 +95,7 @@
+     "General device IO error.",
+     "Insufficient resources available to execute function."};
+ 
+-const CHAR EN_New_Errors[(FTC_INVALID_STATUS_CODE - FTC_FAILED_TO_COMPLETE_COMMAND) + 1][MAX_ERROR_MSG_SIZE] = {
++const char EN_New_Errors[(FTC_INVALID_STATUS_CODE - FTC_FAILED_TO_COMPLETE_COMMAND) + 1][MAX_ERROR_MSG_SIZE] = {
+     "Failed to complete command.",
+     "Failed to synchronize the device MPSSE interface.",
+     "Invalid device name index.",
+@@ -166,16 +166,16 @@
+ const BYTE RunTestIdleToNewJTAGState[NUM_JTAG_TMS_STATES]         = {'\x07', '\x00', '\x05', '\x0B', '\x01', '\x03'};
+ const BYTE PauseDataRegToNewJTAGState[NUM_JTAG_TMS_STATES]        = {'\x1F', '\x03', '\x17', '\x2F', '\x01', '\x0F'};
+ const BYTE PauseInstructionRegToNewJTAGState[NUM_JTAG_TMS_STATES] = {'\x1F', '\x03', '\x17', '\x2F', '\x07', '\x01'};
+-const BYTE ShiftDataRegToNewJTAGState[NUM_JTAG_TMS_STATES]        = {'\x1F', '\x03', '\x01', '\x2F', '\x00', '\x00'};
+-const BYTE ShiftInstructionRegToNewJTAGState[NUM_JTAG_TMS_STATES] = {'\x1F', '\x03', '\x17', '\x01', '\x00', '\x00'};
++const BYTE ShiftDataRegToNewJTAGState[NUM_JTAG_TMS_STATES]        = {'\x1F', '\x03', '\x01', '\x2F', '\x00', '\x0F'};
++const BYTE ShiftInstructionRegToNewJTAGState[NUM_JTAG_TMS_STATES] = {'\x1F', '\x03', '\x17', '\x01', '\x07', '\x00'};
+ 
+ // number of TMS clocks to go from current JTAG state to new JTAG state ->       tlr rti pdr pir sdr sir
+ const BYTE TestLogicResetToNewJTAGStateNumTMSClocks[NUM_JTAG_TMS_STATES]      = {1,  1,  5,  6,  4,  5};
+ const BYTE RunTestIdleToNewJTAGStateNumTMSClocks[NUM_JTAG_TMS_STATES]         = {3,  5,  4,  5,  3,  4};
+ const BYTE PauseDataRegToNewJTAGStateNumTMSClocks[NUM_JTAG_TMS_STATES]        = {5,  3,  6,  7,  2,  6};
+ const BYTE PauseInstructionRegToNewJTAGStateNumTMSClocks[NUM_JTAG_TMS_STATES] = {5,  3,  6,  7,  5,  2};
+-const BYTE ShiftDataRegToNewJTAGStateNumTMSClocks[NUM_JTAG_TMS_STATES]        = {5,  3,  2,  7,  0,  0};
+-const BYTE ShiftInstructionRegToNewJTAGStateNumTMSClocks[NUM_JTAG_TMS_STATES] = {5,  4,  6,  2,  0,  0};
++const BYTE ShiftDataRegToNewJTAGStateNumTMSClocks[NUM_JTAG_TMS_STATES]        = {5,  3,  2,  7,  0,  6};
++const BYTE ShiftInstructionRegToNewJTAGStateNumTMSClocks[NUM_JTAG_TMS_STATES] = {5,  4,  6,  2,  5,  0};
+ 
+ #define NO_LAST_DATA_BIT 0
+ 
+@@ -186,8 +186,7 @@
+ typedef DWORD ReadCommandSequenceData[NUM_COMMAND_SEQUENCE_READ_DATA_BYTES];
+ typedef ReadCommandSequenceData *PReadCommandSequenceData;
+ 
+-typedef PReadCommandSequenceData ReadCommandsSequenceData[1];
+-typedef ReadCommandsSequenceData *PReadCommandsSequenceData;
++typedef PReadCommandSequenceData *PReadCommandsSequenceData;
+ 
+ typedef struct Ft_Device_Cmd_Sequence_Data{
+   DWORD hDevice;                                    // handle to the opened and initialized FT2232C dual type device
+@@ -202,6 +201,13 @@
+ //----------------------------------------------------------------------------
+ class FT2232hMpsseJtag : private FT2232h
+ {
++  struct Context { FTC_HANDLE handle; JtagStates state; DWORD direction; DWORD value; };
++  Context contexts[100] = {};
++  FTC_HANDLE activeContext = 0;
++public:
++  void LinuxSelectContext(FTC_HANDLE handle);
++  void LinuxFinishContext(FTC_HANDLE handle, FTC_STATUS status, bool closing);
++
+ private:
+   // This object is used to restricted access to one thread, when a process/application has multiple 
+   // threads running. The critical section object will ensure that only one public method in the DLL 

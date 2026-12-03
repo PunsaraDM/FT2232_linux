@@ -1,0 +1,10 @@
+downloads/ftcjtag-source.zip	https://www.ftdichip.cn/Support/SoftwareExamples/MPSSE/FTCJTAG/FTCJTAG_Source.zip	b0716867f6011a9093023f0e4bd8afdc8dbf406bb0df187f6cf90e6495df3972
+downloads/d2xx-1.4.33.tgz	https://www.ftdichip.cn/Drivers/D2XX/Linux/libftd2xx-linux-x86_64-1.4.33.tgz	e260a4594a313583b87bf230c79cec9d46f11db6dcfd7c7d4f963279703214d3
+docs/references/AN_110.pdf	https://www.ftdichip.cn/Support/Documents/AppNotes/AN_110_Programmers_Guide_for_High_Speed_FTCJTAG_DLL.pdf	15a5d111fa28dd6f395c6cabe4e7bc915b8c51b8f960600dc8fcb19428a98fbc
+docs/references/AN_108.pdf	https://www.ftdichip.cn/Support/Documents/AppNotes/AN_108_Command_Processor_for_MPSSE_and_MCU_Host_Bus_Emulation_Modes.pdf	328dc52a180521c1a1af152d860fc138e55212d3e7a260e4f8b99380b3eac915
+docs/references/AN_135.pdf	https://www.ftdichip.cn/Support/Documents/AppNotes/AN_135_MPSSE_Basics.pdf	5e9ce52c6818c6e19c754f42c3bf7472936b258519f456f3d5caaf3daa4637dd
+docs/references/AN_129.pdf	https://www.ftdichip.cn/Support/Documents/AppNotes/AN_129_FTDI_Hi_Speed_USB_To_JTAG_Example.pdf	4728ea5a1a1e9f31d3c97558cea41d38e78fd37c6a38b83e07eb6faeb2cd0fdb
+docs/references/AN_220.pdf	https://www.ftdichip.cn/Support/Documents/AppNotes/AN_220_FTDI_Drivers_Installation_Guide_for_Linux.pdf	df41d71656578744409cccb4427a775724897d5f80e23d48a7699e138a430361
+docs/references/D2XX_Programmers_Guide.pdf	https://www.ftdichip.cn/Support/Documents/ProgramGuides/D2XX_Programmer's_Guide(FT_000071).pdf	29592786d47713801f75dc805816b862d8f0b3be27197e1f4fdc264d0ad19191
+docs/references/DS_FT2232H.pdf	https://www.ftdichip.cn/Support/Documents/DataSheets/ICs/DS_FT2232H.pdf	e2c6745b2c5eab03e41e81d7b0b0cbc4c2dcddc3d0af3802897bc73f0483ac4f
+docs/references/Original_FTCJTAG_Guide.html	https://www.ftdichip.cn/Support/Knowledgebase/jtagintroduction.htm	0137049c771e311bd77c1673c36bb1d33ad1333c570f4517a36136d08c2bce2b

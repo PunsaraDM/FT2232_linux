@@ -1,0 +1,73 @@
+mkdir -p build/release
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread -O2 -g -MMD -MP -c src/FTCJTAG.cpp -o build/release/FTCJTAG.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread -O2 -g -MMD -MP -c src/FT2232c.cpp -o build/release/FT2232c.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread -O2 -g -MMD -MP -c src/FT2232h.cpp -o build/release/FT2232h.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread -O2 -g -MMD -MP -c src/FT2232hMpsseJtag.cpp -o build/release/FT2232hMpsseJtag.o
+src/FT2232h.cpp: In member function 'FTC_STATUS FT2232h::FTC_InitHiSpeedDevice(FTC_HANDLE)':
+src/FT2232h.cpp:428:54: warning: unused parameter 'ftHandle' [-Wunused-parameter]
+ FTC_STATUS FT2232h::FTC_InitHiSpeedDevice(FTC_HANDLE ftHandle)
+                                           ~~~~~~~~~~~^~~~~~~~
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::InitDevice(FTC_HANDLE, DWORD)':
+src/FT2232hMpsseJtag.cpp:140:23: warning: comparison of unsigned expression >= 0 is always true [-Wtype-limits]
+   if ((dwClockDivisor >= MIN_CLOCK_DIVISOR) && (dwClockDivisor <= MAX_CLOCK_DIVISOR))
+src/FT2232hMpsseJtag.cpp: In member function 'DWORD FT2232hMpsseJtag::MoveJTAGFromOneStateToAnother(JtagStates, DWORD, BOOL)':
+src/FT2232hMpsseJtag.cpp:270:10: warning: enumeration value 'Undefined' not handled in switch [-Wswitch]
+   switch (CurrentJtagState)
+          ^
+src/FT2232hMpsseJtag.cpp: In member function 'void FT2232hMpsseJtag::AddWriteCommandDataToOutPutBuffer(BOOL, DWORD, PWriteDataByteBuffer, DWORD, DWORD)':
+src/FT2232hMpsseJtag.cpp:719:103: warning: unused parameter 'dwNumBytesToWrite' [-Wunused-parameter]
+                                                          PWriteDataByteBuffer pWriteDataBuffer, DWORD dwNumBytesToWrite,
+                                                                                                 ~~~~~~^~~~~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::GetDataFromExternalDevice(FTC_HANDLE, DWORD, DWORD, PReadDataByteBuffer, LPDWORD)':
+src/FT2232hMpsseJtag.cpp:842:9: warning: unused variable 'dwNumBytesDeviceInputBuffer' [-Wunused-variable]
+   DWORD dwNumBytesDeviceInputBuffer = 0;
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp: In member function 'DWORD FT2232hMpsseJtag::AddWriteReadCommandDataToOutPutBuffer(BOOL, DWORD, PWriteDataByteBuffer, DWORD, DWORD)':
+src/FT2232hMpsseJtag.cpp:956:69: warning: unused parameter 'dwNumBytesToWrite' [-Wunused-parameter]
+                                                               DWORD dwNumBytesToWrite, DWORD dwTapControllerState)
+                                                               ~~~~~~^~~~~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::GenerateTCKClockPulses(FTC_HANDLE, DWORD)':
+src/FT2232hMpsseJtag.cpp:1093:9: warning: unused variable 'dwDataBufferIndex' [-Wunused-variable]
+   DWORD dwDataBufferIndex = 0;
+         ^~~~~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp: In member function 'void FT2232hMpsseJtag::ProcessReadCommandsSequenceBytes(PInputByteBuffer, DWORD, PReadCmdSequenceDataByteBuffer, LPDWORD)':
+src/FT2232hMpsseJtag.cpp:1205:94: warning: unused parameter 'dwNumBytesRead' [-Wunused-parameter]
+ void FT2232hMpsseJtag::ProcessReadCommandsSequenceBytes(PInputByteBuffer pInputBuffer, DWORD dwNumBytesRead, PReadCmdSequenceDataByteBuffer pReadCmdSequenceDataBuffer,
+                                                                                        ~~~~~~^~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::JTAG_GetClock(DWORD, LPDWORD)':
+src/FT2232hMpsseJtag.cpp:2017:23: warning: comparison of unsigned expression >= 0 is always true [-Wtype-limits]
+   if ((dwClockDivisor >= MIN_CLOCK_DIVISOR) && (dwClockDivisor <= MAX_CLOCK_DIVISOR))
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::JTAG_GetHiSpeedDeviceClock(DWORD, LPDWORD)':
+src/FT2232hMpsseJtag.cpp:2033:23: warning: comparison of unsigned expression >= 0 is always true [-Wtype-limits]
+   if ((dwClockDivisor >= MIN_CLOCK_DIVISOR) && (dwClockDivisor <= MAX_CLOCK_DIVISOR))
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::JTAG_SetClock(FTC_HANDLE, DWORD, LPDWORD)':
+src/FT2232hMpsseJtag.cpp:2049:23: warning: comparison of unsigned expression >= 0 is always true [-Wtype-limits]
+   if ((dwClockDivisor >= MIN_CLOCK_DIVISOR) && (dwClockDivisor <= MAX_CLOCK_DIVISOR))
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::JTAG_AddWriteCommand(BOOL, DWORD, PWriteDataByteBuffer, DWORD, DWORD)':
+src/FT2232hMpsseJtag.cpp:2379:9: warning: unused variable 'dwNumCommandDataBytes' [-Wunused-variable]
+   DWORD dwNumCommandDataBytes = 0;
+         ^~~~~~~~~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::JTAG_AddReadCommand(BOOL, DWORD, DWORD)':
+src/FT2232hMpsseJtag.cpp:2404:9: warning: unused variable 'dwNumTmsClocks' [-Wunused-variable]
+   DWORD dwNumTmsClocks = 0;
+         ^~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::JTAG_AddWriteReadCommand(BOOL, DWORD, PWriteDataByteBuffer, DWORD, DWORD)':
+src/FT2232hMpsseJtag.cpp:2431:9: warning: unused variable 'dwNumCommandDataBytes' [-Wunused-variable]
+   DWORD dwNumCommandDataBytes = 0;
+         ^~~~~~~~~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp:2432:9: warning: unused variable 'dwNumTmsClocks' [-Wunused-variable]
+   DWORD dwNumTmsClocks = 0;
+         ^~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::JTAG_GetErrorCodeString(LPSTR, FTC_STATUS, LPSTR, DWORD)':
+src/FT2232hMpsseJtag.cpp:2629:22: warning: comparison of unsigned expression >= 0 is always true [-Wtype-limits]
+     if (((StatusCode >= FTC_SUCCESS) && (StatusCode <= FTC_INSUFFICIENT_RESOURCES)) ||
+src/FT2232hMpsseJtag.cpp:2634:25: warning: comparison of unsigned expression >= 0 is always true [-Wtype-limits]
+         if ((StatusCode >= FTC_SUCCESS) && (StatusCode <= FTC_INSUFFICIENT_RESOURCES))
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread -O2 -g -MMD -MP -c src/linux_platform.cpp -o build/release/linux_platform.o
+src/FT2232hMpsseJtag.cpp:2648:27: warning: 'sprintf' may write a terminating nul past the end of the destination [-Wformat-overflow=]
+       sprintf(szErrorMsg, "%s%d", EN_New_Errors[FTC_INVALID_STATUS_CODE - FTC_FAILED_TO_COMPLETE_COMMAND], StatusCode);
+                           ^~~~~~
+src/FT2232hMpsseJtag.cpp:2648:14: note: 'sprintf' output between 2 and 261 bytes into a destination of size 250
+       sprintf(szErrorMsg, "%s%d", EN_New_Errors[FTC_INVALID_STATUS_CODE - FTC_FAILED_TO_COMPLETE_COMMAND], StatusCode);
+       ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+g++ -shared -Wl,--no-undefined -Wl,-z,relro,-z,now -Wl,-soname,libftcjtag.so -Wl,--version-script=scripts/exports.map -Wl,-rpath,'$ORIGIN:$ORIGIN/../../third_party/d2xx/lib' -o build/release/libftcjtag.so build/release/FTCJTAG.o build/release/FT2232c.o build/release/FT2232h.o build/release/FT2232hMpsseJtag.o build/release/linux_platform.o -Lthird_party/d2xx/lib -lftd2xx -pthread

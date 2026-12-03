@@ -1,0 +1,43 @@
+PASS: offline archive file checksums and exclusion of third-party binaries
+rm -rf build/release build/debug build/test build/mock build/asan build/mock-asan build/test_sanitized build/test_lifecycle build/test_api_link build/test_smoke build/test_unit build/test_ftcjtag build/test_jtag_idcode build/test_d2xx build/test_mpsse
+make all MODE=release BUILD=build/release
+make[1]: Entering directory '/tmp/ftcjtag-offline.D4Y6i9/FTCJTAG_Linux'
+mkdir -p build/release
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FTCJTAG.cpp -o build/release/FTCJTAG.o
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232c.cpp -o build/release/FT2232c.o
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232h.cpp -o build/release/FT2232h.o
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232hMpsseJtag.cpp -o build/release/FT2232hMpsseJtag.o
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/linux_platform.cpp -o build/release/linux_platform.o
+g++ -shared -Wl,--no-undefined -Wl,-z,relro,-z,now  -Wl,--enable-new-dtags -Wl,-soname,libftcjtag.so -Wl,--version-script=scripts/exports.map -Wl,-rpath,'$ORIGIN:/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/lib' -o build/release/libftcjtag.so build/release/FTCJTAG.o build/release/FT2232c.o build/release/FT2232h.o build/release/FT2232hMpsseJtag.o build/release/linux_platform.o -L/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/lib -lftd2xx -pthread
+make[1]: Leaving directory '/tmp/ftcjtag-offline.D4Y6i9/FTCJTAG_Linux'
+gcc -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_ftcjtag.c -Lbuild/release -lftcjtag -Wl,-rpath,'$ORIGIN/release' -o build/test_ftcjtag
+gcc -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_jtag_idcode.c -Lbuild/release -lftcjtag -Wl,-rpath,'$ORIGIN/release' -o build/test_jtag_idcode
+gcc -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_d2xx.c -L/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/lib -lftd2xx -Wl,-rpath,'$ORIGIN/../third_party/d2xx/lib' -o build/test_d2xx
+gcc -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_mpsse.c -L/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/lib -lftd2xx -Wl,-rpath,'$ORIGIN/../third_party/d2xx/lib' -o build/test_mpsse
+mkdir -p build/mock
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -shared -pthread -Wall -Wextra -g  tests/mock_d2xx/mock.cpp -o build/mock/libftd2xx.so
+make all BUILD=build/test MODE=debug D2XX_LIB=build/mock D2XX_RUNPATH='/tmp/ftcjtag-offline.D4Y6i9/FTCJTAG_Linux/build/mock'
+make[1]: Entering directory '/tmp/ftcjtag-offline.D4Y6i9/FTCJTAG_Linux'
+mkdir -p build/test
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FTCJTAG.cpp -o build/test/FTCJTAG.o
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232c.cpp -o build/test/FT2232c.o
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232h.cpp -o build/test/FT2232h.o
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232hMpsseJtag.cpp -o build/test/FT2232hMpsseJtag.o
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/linux_platform.cpp -o build/test/linux_platform.o
+g++ -shared -Wl,--no-undefined -Wl,-z,relro,-z,now  -Wl,--enable-new-dtags -Wl,-soname,libftcjtag.so -Wl,--version-script=scripts/exports.map -Wl,-rpath,'/tmp/ftcjtag-offline.D4Y6i9/FTCJTAG_Linux/build/mock' -o build/test/libftcjtag.so build/test/FTCJTAG.o build/test/FT2232c.o build/test/FT2232h.o build/test/FT2232hMpsseJtag.o build/test/linux_platform.o -Lbuild/mock -lftd2xx -pthread
+make[1]: Leaving directory '/tmp/ftcjtag-offline.D4Y6i9/FTCJTAG_Linux'
+gcc -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_api_link.c -Lbuild/release -lftcjtag -Wl,-rpath,'/tmp/ftcjtag-offline.D4Y6i9/FTCJTAG_Linux/build/release' -o build/test_api_link
+gcc -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_smoke.c -Lbuild/release -lftcjtag -Wl,-rpath,'$ORIGIN/release' -o build/test_smoke
+g++ -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c++11 -Wall -Wextra -pthread -g  tests/unit/test.cpp -Lbuild/test -lftcjtag -Lbuild/mock -lftd2xx -Wl,-rpath,'$ORIGIN/test:$ORIGIN/mock' -o build/test_unit
+gcc -Iinclude -I/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/third_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_lifecycle.c -ldl -o build/test_lifecycle
+bash scripts/verify_exports.sh build/release/libftcjtag.so
+PASS: 18 mandatory C API exports
+PASS: all public header functions exported
+./build/test_api_link
+./build/test_smoke
+PASS: real D2XX-linked library load, version, clocks and invalid handle (no USB access)
+./build/test_unit
+PASS: 221 scan/state cases; ABI, clocks, GPIO, short I/O, queue growth/bounds, selection, thread serialization, faults, timeouts, cleanup
+./build/test_lifecycle build/mock/libftd2xx.so build/test/libftcjtag.so
+PASS: dlopen/dlclose cleans an unclosed native handle and queue resources
+PASS: extracted offline package rebuilt and tested without dependency downloads

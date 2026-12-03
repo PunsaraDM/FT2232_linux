@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+<head>
+   <title>Welcome to the FTCJTAG Programmer's Guide</title>
+   <meta name="generator" content="Help & Manual">
+   <meta name="keywords" content="Welcome,Introduction,JTAG,MPSSE,FT2232C ,FTCJTAG Programmer's Guide">
+
+   <style>
+	a:link { color: #0000FF }
+	a:hover { color: #FF0000; }
+   </style>
+
+
+
+<!-- This style sheet goes into Browser based help only-->
+   <link rel="stylesheet" >
+   <style>
+	#nsr
+	 {
+	 padding: 6px 6px 0px 6px;
+	 border-bottom: none;
+	 background: #649CCC;
+	 visibility: visible;
+	 left: 0;
+	 top: 0;
+	 width: 100%;
+	 }
+	#mainbody
+	 {
+	 left: 0;
+	 top: 0px;
+	 margin: 0;
+	 padding: 10px;
+	 }
+   </style>
+   <script language="JavaScript">
+       <!--
+           if(top.frames.length==0) top.location.href='index.html?jtagintroduction.htm'
+       //-->
+  </script>
+  <noscript>
+	 Your browser does not allow scripts<br><a href="knowledgebase_content.htm">Please click here to view a static table of contents without scripts</a>
+  </noscript>
+
+</head>
+<body bgcolor="#FFFFFF" 
+ marginheight="0" marginwidth="0" leftmargin="0" topmargin="0"
+ 
+>
+
+
+<div id="nsr">
+<table width="100%" border="0" cellspacing="0" cellpadding="2"
+ bgcolor="#649CCC">
+  <tr valign="top">
+    <td align="left">
+      
+<span style="font-family:Arial,Helvetica; font-size:12pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:12pt; color:#FFFFFF"><b>Welcome to the FTCJTAG Programmer's Guide
+<br>
+</b></span></span></span>
+    </td>
+    <td align="right">
+     <font face="Arial" size="2">
+     <a href="javaScript:parent.reDisplay('1',1,0)"
+        onmouseover="document.images.main.src='button_main_h.gif'" 
+  	onmouseout="document.images.main.src='button_main.gif'">
+        <img name=main src="button_main.gif" border=0 alt="Return to Introduction"></a>&nbsp;
+     <a href="javaScript:parent.reDisplay('2.4.2.3.2',1,0)"
+        onmouseover="document.images.prev.src='button_prev_h.gif'" 
+  	onmouseout="document.images.prev.src='button_prev.gif'"><img name=prev src="button_prev.gif" border=0 alt="Previous page"></a>&nbsp;
+     
+
+     <a href="javaScript:parent.reDisplay('2.4.3.2',1,0)"
+        onmouseover="document.images.next.src='button_next_h.gif'" 
+  	onmouseout="document.images.next.src='button_next.gif'"><img name=next src="button_next.gif" border=0 alt="Next page"></a>
+     
+     </font>
+    </td>
+  </tr>
+</table>
+</div>
+
+
+<div id="mainbody">
+
+<span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000080">The FT2232C device contains FTDI's multi-protocol synchronous serial engine (MPSSE) controller which may be used to interface to many popular synchronous serial protocols including JTAG, SPI and I2C.
+<br>
+
+<br>
+The FTCJTAG DLL has been created to allow application developers to use the FT2232C to create a USB to Joint Test Action Group (JTAG) protocol interface without any knowledge of the MPSSE command set.  All of the functions in FTCJTAG.DLL can be replicated using calls to FTD2XX.DLL and sending the appropriate commands to the MPSSE as per application note </span><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#0000FF"><u><span class="weblink"><a href="http://www.ftdichip.com/Documents/AppNotes/AN2232C-01_MPSSE_Cmnd_11.pdf" target="_blank">AN2232C-01 Command Processor For MPSSE and MCU Host Bus Emulation Modes</a></span></u></span></span></span><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000080">.
+<br>
+
+<br>
+The latest version of FTDI's FTCD2XX drivers must be installed to use FTCJTAG.DLL as several calls are made to a new version of FTD2XX.DLL.  The MPSSE is available through channel A of the FT2232C device only; channel B does not support the MPSSE.  Channel B may be controlled independently using FTDI's FTCD2XX drivers while channel A is being used for JTAG communication.
+<br>
+
+<br>
+This document lists all of the functions available in FTCJTAG.DLL.
+<br>
+</span></span></span><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000080">
+<br>
+The FTCJTAG DLL can be downloaded from the </span></span></span><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#0000FF"><u><span class="weblink"><a href="http://www.ftdichip.com/Projects/MPSSE/FTCJTAG.htm" target="_blank">FTCJTAG</a></span></u></span></span></span><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000080"> page of the </span></span></span><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#0000FF"><u><span class="weblink"><a href="http://www.ftdichip.com/Projects/MPSSE.htm" target="_blank">MPSSE section</a></span></u></span></span></span><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000080"> in the </span></span></span><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#0000FF"><u><span class="weblink"><a href="http://www.ftdichip.com/FTProjects.htm" target="_blank">Projects</a></span></u></span></span></span><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000000"><span style="font-family:Arial,Helvetica; font-size:10pt; color:#000080"> area of the site.
+<br>
+
+<br>
+
+<br>
+</span></span></span></span></span></span>
+</div>
+
+
+</body>
+</html>

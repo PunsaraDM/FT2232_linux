@@ -1,0 +1,27 @@
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FTCJTAG.cpp -o build/release/FTCJTAG.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232c.cpp -o build/release/FT2232c.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232h.cpp -o build/release/FT2232h.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232hMpsseJtag.cpp -o build/release/FT2232hMpsseJtag.o
+src/FT2232hMpsseJtag.cpp: In member function 'void FT2232hMpsseJtag::ProcessReadCommandsSequenceBytes(PInputByteBuffer, DWORD, PReadCmdSequenceDataByteBuffer, LPDWORD)':
+src/FT2232hMpsseJtag.cpp:1092:82: error: cannot convert 'ReadCommandsSequenceData' {aka 'unsigned int (* [1])[2]'} to 'PReadCommandSequenceData' {aka 'unsigned int (*)[2]'} in assignment
+       pReadCmdSequenceData = pReadCommandsSequenceDataBuffer[CommandSequenceIndex];
+                                                                                  ^
+src/FT2232hMpsseJtag.cpp: In member function 'DWORD FT2232hMpsseJtag::GetTotalNumCommandsSequenceDataBytesToRead()':
+src/FT2232hMpsseJtag.cpp:1151:82: error: cannot convert 'ReadCommandsSequenceData' {aka 'unsigned int (* [1])[2]'} to 'PReadCommandSequenceData' {aka 'unsigned int (*)[2]'} in assignment
+       pReadCmdSequenceData = pReadCommandsSequenceDataBuffer[CommandSequenceIndex];
+                                                                                  ^
+src/FT2232hMpsseJtag.cpp: In member function 'void FT2232hMpsseJtag::CopyReadCommandsSequenceDataBuffer(PReadCommandsSequenceData, PReadCommandsSequenceData, DWORD)':
+src/FT2232hMpsseJtag.cpp:1172:62: error: cannot convert 'ReadCommandsSequenceData' {aka 'unsigned int (* [1])[2]'} to 'PReadCommandSequenceData' {aka 'unsigned int (*)[2]'} in assignment
+     pReadCmdSequenceData = pSourceBuffer[CommandSequenceIndex];
+                                                              ^
+src/FT2232hMpsseJtag.cpp:1176:67: error: cannot convert 'ReadCommandsSequenceData' {aka 'unsigned int (* [1])[2]'} to 'PReadCommandSequenceData' {aka 'unsigned int (*)[2]'} in assignment
+     pReadCmdSequenceData = pDestinationBuffer[CommandSequenceIndex];
+                                                                   ^
+src/FT2232hMpsseJtag.cpp: In member function 'FTC_STATUS FT2232hMpsseJtag::AddReadCommandSequenceData(DWORD, DWORD)':
+src/FT2232hMpsseJtag.cpp:1199:16: error: incompatible types in assignment of 'DWORD' {aka 'unsigned int'} to 'unsigned int [2]'
+   (*item)[0] = dwNumBitsToRead; (*item)[1] = dwNumTmsClocks;
+                ^~~~~~~~~~~~~~~
+src/FT2232hMpsseJtag.cpp:1199:46: error: incompatible types in assignment of 'DWORD' {aka 'unsigned int'} to 'unsigned int [2]'
+   (*item)[0] = dwNumBitsToRead; (*item)[1] = dwNumTmsClocks;
+                                              ^~~~~~~~~~~~~~
+make: *** [Makefile:27: build/release/FT2232hMpsseJtag.o] Error 1

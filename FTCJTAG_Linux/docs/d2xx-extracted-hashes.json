@@ -1,0 +1,32 @@
+[
+  {
+    "path": "third_party/d2xx/include/ftd2xx.h",
+    "sha256": "b16597fe1a632b3bb44811b5d4df024957d4be4b0deddccfcc4ac2928bacb6dc",
+    "from": "downloads/d2xx-1.4.33.tgz"
+  },
+  {
+    "path": "third_party/d2xx/include/WinTypes.h",
+    "sha256": "bd768f08305d3cc2b106a343b7c281676080cddce9e57bd04f27cbd449cb27cb",
+    "from": "downloads/d2xx-1.4.33.tgz"
+  },
+  {
+    "path": "third_party/d2xx/lib/libftd2xx.so",
+    "sha256": "bab3e589500e48c9be71eedc3fc127b883ec20a752f46077202a25d66211c04f",
+    "from": "downloads/d2xx-1.4.33.tgz"
+  },
+  {
+    "path": "third_party/d2xx/lib/libftd2xx.so.1.4.33",
+    "sha256": "bab3e589500e48c9be71eedc3fc127b883ec20a752f46077202a25d66211c04f",
+    "from": "downloads/d2xx-1.4.33.tgz"
+  },
+  {
+    "path": "third_party/d2xx/README.pdf",
+    "sha256": "5c8fabe409f5d602e64cfcd1bf1ca54e0ac70cdc829da780dd17086ed2759027",
+    "from": "downloads/d2xx-1.4.33.tgz"
+  },
+  {
+    "path": "third_party/d2xx/release-notes.txt",
+    "sha256": "aa3396c46b4703e25734716ea39911f8b68cd8ead651e9e445e8be2fa0fa781c",
+    "from": "downloads/d2xx-1.4.33.tgz"
+  }
+]

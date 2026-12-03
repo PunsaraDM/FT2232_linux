@@ -1,0 +1,101 @@
+{
+  "sha": "9b9a1d3a3760608da54b59b7099b36a053b051ad",
+  "node_id": "C_kwDOMlUQMdoAKDliOWExZDNhMzc2MDYwOGRhNTRiNTliNzA5OWIzNmEwNTNiMDUxYWQ",
+  "commit": {
+    "author": {
+      "name": "Abraham Lemos",
+      "email": "113347490+abrahanlp@users.noreply.github.com",
+      "date": "2024-07-19T05:02:06Z"
+    },
+    "committer": {
+      "name": "Abraham Lemos",
+      "email": "113347490+abrahanlp@users.noreply.github.com",
+      "date": "2024-07-19T05:02:06Z"
+    },
+    "message": "Update README.md",
+    "tree": {
+      "sha": "e55ba4a91aa5fd619cf8323e70954d7028314420",
+      "url": "https://api.github.com/repos/abrahanlp/FTCJTAG-by-FP/git/trees/e55ba4a91aa5fd619cf8323e70954d7028314420"
+    },
+    "url": "https://api.github.com/repos/abrahanlp/FTCJTAG-by-FP/git/commits/9b9a1d3a3760608da54b59b7099b36a053b051ad",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/abrahanlp/FTCJTAG-by-FP/commits/9b9a1d3a3760608da54b59b7099b36a053b051ad",
+  "html_url": "https://github.com/abrahanlp/FTCJTAG-by-FP/commit/9b9a1d3a3760608da54b59b7099b36a053b051ad",
+  "comments_url": "https://api.github.com/repos/abrahanlp/FTCJTAG-by-FP/commits/9b9a1d3a3760608da54b59b7099b36a053b051ad/comments",
+  "author": {
+    "login": "abrahanlp",
+    "id": 113347490,
+    "node_id": "U_kgDOBsGLog",
+    "avatar_url": "https://avatars.githubusercontent.com/u/113347490?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/abrahanlp",
+    "html_url": "https://github.com/abrahanlp",
+    "followers_url": "https://api.github.com/users/abrahanlp/followers",
+    "following_url": "https://api.github.com/users/abrahanlp/following{/other_user}",
+    "gists_url": "https://api.github.com/users/abrahanlp/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/abrahanlp/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/abrahanlp/subscriptions",
+    "organizations_url": "https://api.github.com/users/abrahanlp/orgs",
+    "repos_url": "https://api.github.com/users/abrahanlp/repos",
+    "events_url": "https://api.github.com/users/abrahanlp/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/abrahanlp/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "abrahanlp",
+    "id": 113347490,
+    "node_id": "U_kgDOBsGLog",
+    "avatar_url": "https://avatars.githubusercontent.com/u/113347490?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/abrahanlp",
+    "html_url": "https://github.com/abrahanlp",
+    "followers_url": "https://api.github.com/users/abrahanlp/followers",
+    "following_url": "https://api.github.com/users/abrahanlp/following{/other_user}",
+    "gists_url": "https://api.github.com/users/abrahanlp/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/abrahanlp/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/abrahanlp/subscriptions",
+    "organizations_url": "https://api.github.com/users/abrahanlp/orgs",
+    "repos_url": "https://api.github.com/users/abrahanlp/repos",
+    "events_url": "https://api.github.com/users/abrahanlp/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/abrahanlp/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "ed89a2ed1ce646c0d748f6777a8695731daba1da",
+      "url": "https://api.github.com/repos/abrahanlp/FTCJTAG-by-FP/commits/ed89a2ed1ce646c0d748f6777a8695731daba1da",
+      "html_url": "https://github.com/abrahanlp/FTCJTAG-by-FP/commit/ed89a2ed1ce646c0d748f6777a8695731daba1da"
+    }
+  ],
+  "stats": {
+    "total": 8,
+    "additions": 6,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "e5fb31033d23441d14f9a5ac9974f152eb3871bc",
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "blob_url": "https://github.com/abrahanlp/FTCJTAG-by-FP/blob/9b9a1d3a3760608da54b59b7099b36a053b051ad/README.md",
+      "raw_url": "https://github.com/abrahanlp/FTCJTAG-by-FP/raw/9b9a1d3a3760608da54b59b7099b36a053b051ad/README.md",
+      "contents_url": "https://api.github.com/repos/abrahanlp/FTCJTAG-by-FP/contents/README.md?ref=9b9a1d3a3760608da54b59b7099b36a053b051ad",
+      "patch": "@@ -1,2 +1,6 @@\n-# FTCJTAG\n- FTCJTAG originaly from FTDI\n+# FTCJTAG (by FaultyProject)\n+FTCJTAG is a library originaly from FTDI, unfortunately (for some of us) it is no longer maintained, so no new devices or improvements will be added by this company.\n+\n+Thanks to their open license, original code is taken for working on it.\n+\n+More info about the proceess on https://faultyproject.es/electronica/jtag/ftdi-ftcjtag-vs2022/"
+    }
+  ]
+}

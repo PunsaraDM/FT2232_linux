@@ -1,0 +1,647 @@
+<html>
+<head><meta charset="utf-8"><meta name="baidu-site-verification" content="IfUuh8mCnz" />
+	<title>D2XX 驱动程序</title>
+	<meta name="ProgId" content="FrontPage.Editor.Document"><meta name="reply-to" content="webmaster@ftdichip.com"><meta name="Rating" content="General"><meta name="Language" content="en"><meta name="distribution" content="Global"><meta name="Copyright" content="&copy; Future Technology Devices International Ltd. 2011"><meta name="Classification" content="Hardware"><meta name="keywords" content="USB RS232, USB Serial, USB Legacy, USB drivers, USB devices, USB dock, USB hub, FT8U232AM, FTDI, FT8U245AM, FT8U100AX, USB chips, USB UART, USB FIFO, USB Semiconductors, ASIC design, USB product design"><meta name="description" content="USB RS232 - FTDI designs and supplies USB semiconductor devices with Legacy support including royalty-free drivers. Application areas include USB RS232, ( USB Serial ), USB Parallel, USB Docking Stations, and upgrades of Legacy designs to USB.">
+	<style fprolloverstyle="" type="text/css">A:hover {color: #FF0000}
+	</style>
+	<style type="text/css">.style1 {
+	color: #0000FF; text-decoration:none
+}
+.style3 {
+	color: #FF0000;
+}
+.style23 {
+	border-left-width: 0px;
+	border-right-width: 0px;
+	border-top-width: 0px;
+}
+.style22 {
+	border-left: medium none #C0C0C0;
+	border-right: medium none #C0C0C0;
+	border-top: medium none #C0C0C0;
+	border-bottom: thin solid #C0C0C0;
+	font-weight: bold;
+	text-align: center;
+}
+.style24 {
+	border-left: medium none #C0C0C0;
+	border-right: thin solid #C0C0C0;
+	border-top: medium none #C0C0C0;
+	border-bottom: thin solid #C0C0C0;
+	text-align: center;
+	font-weight: bold;
+}
+.style16 {
+	border: thin solid #C0C0C0;
+	font-weight: bold;
+	text-align: center;
+}
+.style25 {
+	border-left: thin solid #C0C0C0;
+	border-right: medium none #C0C0C0;
+	border-top: medium none #C0C0C0;
+	border-bottom: thin solid #C0C0C0;
+	text-align: center;
+	font-weight: bold;
+}
+.style29 {
+	border: thin solid #C0C0C0;
+	text-align: center;
+}
+.style30 {
+	color: #0000FF;
+}
+.style31 {
+	border: thin solid #C0C0C0;
+	text-align: center;
+	color: #0000FF;
+}
+.style32 {
+	border: thin solid #C0C0C0;
+	text-align: center;
+	font-size: x-small;
+}
+.auto-style1 {
+	border-width: 0px;
+}
+	</style>
+	<script type="text/javascript" src="../google_script.js"></script>
+</head>
+<body bgcolor="#ffffff" leftmargin="0" link="#FFFFFF" marginheight="0" marginwidth="0" text="#000080" topmargin="0" vlink="#FFFFFF">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+	<tbody>
+		<tr>
+			<td background="../Images/ftdi_4.gif" colspan="2"><a href="https://www.ftdichip.com"><img border="0" height="78" src="../Images/ftdi_1.gif" width="175" /></a><img height="78" src="../Images/ftdi_2.gif" width="376" /><img height="78" src="../Images/ftdi_3.gif" width="94" /></td>
+		</tr>
+		<tr valign="top">
+			<td background="../Images/ftdi_5.gif" valign="top"><img height="42" src="../Images/ftdi_6.gif" width="551" /></td>
+			<td align="right" background="../Images/ftdi_5.gif" valign="top"></td>
+		</tr>
+	</tbody>
+</table>
+
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+	<tbody>
+		<tr valign="top">
+			<td width="1%">
+			<table bgcolor="#6E8BB1" border="0" cellpadding="0" cellspacing="0" style="text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0" width="175">
+				<tbody>
+					<tr>
+						<td height="25" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial"><span style="text-decoration: none"><a href="../index.html"><span style="text-decoration: none">首页</span></a></span></font></span></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial"><span style="text-decoration: none"><a href="../FTProducts.htm"><span style="text-decoration: none">产品</span></a></span></font></span></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial"><span style="text-decoration: none"><a href="../FTDrivers.htm"><span style="text-decoration: none">驱动程序</span></a></span></font></span></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 30; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial" size="2"><a href="VCP.htm"><span style="text-decoration: none">VCP 驱动程序</span></a></font></span></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 30; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial" size="2"><a href="D2XX.htm"><span style="text-decoration: none">D2XX 驱动程序</span></a></font></span></td>
+					</tr>
+					<tr>
+						<td bgcolor="#819EC4" height="25" style="text-align: left; text-indent: 30; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial" size="2"><a href="D3XX.htm"><span style="text-decoration: none">D3XX 驱动程序</span></a></font></span></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial"><span style="text-decoration: none"><a href="../FTFirmware.htm"><span style="text-decoration: none">固件</span></a></span></font></span></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><font face="Arial"><a href="../FTSupport.htm"><span style="text-decoration: none; font-weight: 700">技术支持</span></a></font></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-align: left; text-indent: 20; word-spacing: 0; line-height: 150%; margin-left:10; margin-right:0; margin-top:0; margin-bottom:0" valign="top"><span style="font-weight: 700"><font face="Arial"><span style="text-decoration: none"><a href="../Android.htm"><span style="text-decoration: none">安卓(Android)</span></a></span></font></span></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><font face="Arial"><span style="text-decoration: none; font-weight: 700"><a href="../FTSalesNetwork.htm"><span style="text-decoration: none">销售网络</span></a></span></font></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><a href="https://www.ftdichip.com/PrivacyNotice.htm" target="_blank"><span style="text-decoration: none; font-weight: 700"><font face="Arial">网上商店</font></span></a></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><b><font face="Arial"><a href="../FTNewsLetter.htm"><span style="text-decoration: none">新闻稿</span></a></font></b></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><font face="Arial"><a href="../FTCorporate.htm"><span style="text-decoration: none; font-weight: 700">企业介绍</span></a></font></td>
+					</tr>
+					<tr>
+						<td height="25" style="text-indent: 20; text-align: left; word-spacing: 0; line-height: 150%; margin-left: 10; margin-right: 0; margin-top: 0; margin-bottom: 0" valign="top"><font face="Arial"><a href="../FTContact.htm"><span style="text-decoration: none; font-weight: 700">联系方式</span></a></font></td>
+					</tr>
+				</tbody>
+			</table>
+
+			<table bgcolor="#6E8BB1" border="0" cellpadding="0" cellspacing="0" width="175">
+				<tbody>
+					<tr valign="top">
+						<td height="2" width="1%"></td>
+					</tr>
+					<tr>
+						<td><img height="29" src="../Images/ftdi_21.gif" width="175" /></td>
+					</tr>
+				</tbody>
+			</table>
+			<!--			  
+<form action="https://www.ftdichip.com/searchresults.html" id="cse-search-box">
+  <div style="text-align: center; vertical-align:middle">
+    <input type="hidden" name="cx" value="014628871466428152281:vv2ecvdr1ky" />
+    <input type="hidden" name="cof" value="FORID:10" />
+    <input type="hidden" name="ie" value="UTF-8" />
+    <input type="text" name="q" size="16" />&nbsp;
+	<input type="image" name="sa" src="../Images/searchicon.gif" height="25" width="25" alt="Search"/>
+  	<br><br>
+  </div>
+</form>
+<script type="text/javascript" src="https://www.google.com/cse/brand?form=cse-search-box&lang=en&sitesearch=true"></script>
+    -->
+
+			<p style="font-family: Arial; font-size: 10pt; text-align: center; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; font-weight: 700;"></p>
+
+			<p style="font-family: Arial; font-size: 10pt; text-align: center; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; font-weight: 700;"></p>
+
+			<p style="font-family: Arial; font-size: 10pt; text-align: center; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; font-weight: 700;"></p>
+
+			<p style="font-family: Arial; font-size: 10pt; text-align: center; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; font-weight: 700;"><a href="https://www.ftdicommunity.com" target="_blank"><img class="auto-style1" src="../Images/Community-Icon.png" width="120" /></a></p>
+			<!--<p style="font-family: Arial; font-size: 10pt; text-align: center; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; font-weight: 700;">
+	 Win a Nexus 9<br>
+	   <a class="style1" href="https://www.surveymonkey.com/r/FTDI_Survey_2015"><strong>Click here to Enter</strong></a></p>
+	  <p style="font-family: Arial; font-size: 10pt; text-align: center; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; font-weight: 700;"><a href="https://www.surveymonkey.com/r/FTDI_Survey_2015">
+	  <strong>
+ <img src="/Images/Nexus9front.png" width="100"></strong></a><a class="style1" href="https://www.surveymonkey.com/r/FTDI_CHIP_SURVEY_2015"><strong>
+	  </strong></a></p>
+	  <p style="font-family: Arial; font-size: 10pt; text-align: center; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; font-weight: 700;"><br>
+	  </p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--></td>
+			<td valign="top" width="99%"><!-- Start -->
+			<div align="left">
+			<table border="0" cellpadding="0" cellspacing="6" height="623" style="text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; text-align:left" width="100%"><!--NirO banner for KickStarter Project - commented on 7 Jan 2016--><!--<tr> 
+    <a href="https://www.kickstarter.com/projects/1218034479/nero-an-energy-efficient-arduino-uno-compatible-de" target="_blank"><img border="0" src="../Images/NerO/NerO Web Banner.gif"></a>
+  </tr>--><!--NirO banner for KickStarter Project - commented on 7 Jan 2016--><!--EW2016 banner --><!--<tr> 
+    <center><a href="/ew2016.htm" target="_blank"><img border="0" src="../Images/ew2016banner.jpg"></a></center>
+  </tr>--><!--EW2016 banner --><!--<tr> 
+    <a href="../FT-XPromoRegistration.htm">
+		   <center>
+    <img src="../Images/EWBanner.jpg"/></center></a>
+    </tr>  !-->
+				<tbody>
+					<tr>
+						<td height="23">
+						<table border="0" cellpadding="0" cellspacing="0" width="100%">
+							<tbody>
+								<tr>
+									<td width="1%"><font face="Arial"><img border="0" height="22" src="../Images/pointer_b.gif" width="22" /></font></td>
+									<td bgcolor="#6E8BB1" id="title"><b><font color="#FFFFFF" face="Arial">&nbsp; D2XX Direct 驱动程序</font></b></td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+					<tr>
+						<td align="left" height="34" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0" valign="top">
+						<p>此页面包含当前可用于FTDI设备的D2XX驱动程序。</p>
+
+						<p>点击<a href="https://ftdichip.com/wp-content/uploads/2021/08/CDM212364_Setup.zip"><font color="#0000FF">此处</font></a>以下载Windows 7 到 Windows 11 和 Windows Server (详见下面 * ) 驱动安装程序，安装程序包含VCP和D2XX的驱动。</p>
+
+						<p>虚拟 COM 端口 (VCP)驱动程序，请点击<a href="VCP.htm"> <font color="#0000FF">此处</font></a>.</p>
+
+						<p>关于所选操作系统的 <a href="../Support/Documents/InstallGuides.htm"><font color="#0000FF"> 安装指南</font></a>，请参阅本网站<a href="../Support/FTDocuments.htm"> <font color="#0000FF">参考文档</font></a>的安装指南页面。</p>
+						</td>
+					</tr>
+					<tr>
+						<td height="23">
+						<table border="0" cellpadding="0" cellspacing="0" width="100%">
+							<tbody>
+								<tr>
+									<td width="1%"><font face="Arial"><img border="0" height="22" src="../Images/pointer_b.gif" width="22" /></font></td>
+									<td bgcolor="#6E8BB1" id="title1"><b><font color="#FFFFFF" face="Arial">&nbsp; D2XX 驱动程序</font></b></td>
+								</tr>
+							</tbody>
+						</table>
+						</td>
+					</tr>
+					<tr>
+						<td align="left" height="50" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0" valign="top">
+						<div align="left">
+						<table border="0" cellpadding="0" cellspacing="6" height="1018" style="text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0; text-align:left; border-left-width:0px; border-right-width:0px; border-bottom-width:0px" width="100%">
+							<tbody>
+								<tr>
+									<td align="left" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; margin: 0; " valign="top">D2XX驱动程序能够通过DLL直接访问USB设备。&nbsp; 应用程序可以通过一系列的DLL函数调用访问USB设备。&nbsp; <a href="../Support/Documents/ProgramGuides/D2XX_Programmer's_Guide(FT_000071).pdf" target="_blank"><font color="#0000FF"> D2XX编程指南</font></a>中列出了可用功能，可从本网站的<font color="#0000FF"> <a href="../Support/FTDocuments.htm"><font color="#0000FF">参考文档</font></a></font> 部分获取。&nbsp;
+									<p style="margin-top: 0; margin-bottom: 0"></p>
+
+									<p style="margin-top: 0; margin-bottom: 0">使用D2XX驱动程序和DLL的示例可以在本网站的<a href="../Support/FTSwExamples.htm"> <font color="#0000FF">软件示例</font></a> 部分找到。</p>
+
+									<p style="margin-top: 0; margin-bottom: 0"></p>
+									<span lang="EN-GB"><font size="2"> </font></span>
+
+									<p class="style3"><span lang="EN-GB"><font size="2">本软件由Future Technology Devices International Limited &rdquo;按现状&rdquo; 提供， 无论明示或暗示的保证，包括但不限于适销性和针对特定用途的保证在此作无责声明。 Future Technology Devices International Limited在任何情况下均不对任何直接的， 间接的，附带的，特殊的，示范性或相应的损害负责（包括但不限于替代产品或服务的采购;使用， 数据或利润的损失;或业务中断），无论是因合同，严格责任或侵权行为（包括疏忽或其他原因） 而引起的任何责任理论，即使已被告知可能发生此类损害。<br />
+									FTDI 驱动程序只可与基于 FTDI 部件的产品一起使用。<br />
+									FTDI 驱动程序可以以任何形式分发，只要许可信息未被修改。<br />
+									如果使用自定义供应商ID和/或产品ID或说明字符串， 则产品制造商有责任维护所做的任何更改和随后的WHCK重新认证。<br />
+									若 FTDI 网站上英语版本的信息与翻译后的信息之间存在任何差異，仍以英语版本为准。<br />
+									更多关于FTDI芯片驱动程序许可条款的详细信息，请点击<a href="../Drivers/FTDriverLicenceTermsSummary.htm"> <font color="#0000FF">此处</font></a>。</font></span></p>
+									<span lang="EN-GB"><font size="2"> </font></span>
+
+									<p><span lang="EN-GB"><font size="2">&nbsp;</font></span></p>
+									<span lang="EN-GB"><font size="2"> </font></span>
+
+									<p><span lang="EN-GB"><font size="2">目前支持的D2XX驱动程序：</font></span></p>
+									<span lang="EN-GB"><font size="2"> <span lang="EN-GB"> </span><span lang="EN-GB"> </span></font></span>
+
+									<table align="center" cellpadding="4" cellspacing="0" class="style23" style="font-family: Arial; font-size: 10pt" width="100%">
+										<tbody>
+											<tr>
+												<td class="style22" style="width: 158px"><span lang="EN-GB"><font size="2">&nbsp;</font></span></td>
+												<td class="style24" style="width: 104px"><span lang="EN-GB"><font size="2">&nbsp;</font></span></td>
+												<td class="style16" colspan="6"><span lang="EN-GB"><font size="2">处理器架构</font></span></td>
+												<td class="style25"><span lang="EN-GB"><font size="2">&nbsp;</font></span></td>
+											</tr>
+											<tr>
+												<td class="style16" style="width: 158px"><span lang="EN-GB"><font size="2">作业系统</font></span></td>
+												<td class="style16" style="width: 104px"><span lang="EN-GB"><font size="2">发布日期</font></span></td>
+												<td class="style16" style="width: 154px"><span lang="EN-GB"><font size="2">x86 (32位)</font></span></td>
+												<td class="style16" style="width: 151px"><span lang="EN-GB"><font size="2">x64 (64位)</font></span></td>
+												<td class="style16" style="width: 467px"><span lang="EN-GB"><font size="2">ARM</font></span></td>
+												<td class="style16" style="width: 209px"><span lang="EN-GB"><font size="2">MIPS</font></span></td>
+												<td class="style16"><span lang="EN-GB"><font size="2">SH4</font></span></td>
+												<td class="style16" style="width: 548px"><span lang="EN-GB"><font size="2">注记</font></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 158px"><span lang="EN-GB"><font size="2">Windows (Desktop)*</font></span></td>
+												<td class="style29" style="width: 104px"><span lang="EN-GB"><font size="2">2021-07-15</font></span></td>
+												<td class="style29" style="width: 154px"><span lang="EN-GB"><font size="2"><a class="style1" href="https://www.ftdichip.cn/Drivers/CDM/CDM%20v2.12.36.4%20WHQL%20Certified.zip">2.12.36.4</a> </font></span></td>
+												<td class="style29" style="width: 151px"><span lang="EN-GB"><font size="2"><a class="style1" href="https://www.ftdichip.cn/Drivers/CDM/CDM%20v2.12.36.4%20WHQL%20Certified.zip">2.12.36.4</a></font></span></td>
+												<td class="style29" style="width: 467px">
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="CDM/CDM-v2.12.36.4-for-ARM64-Signed-Distributable.zip">2.12.36.4A*****</a></font></span></p>
+												</td>
+												<td class="style29" style="width: 209px">
+												<p><span lang="EN-GB"><font size="2">-</font></span></p>
+												</td>
+												<td class="style29" style="width: 90px">
+												<p><span lang="EN-GB"><font size="2">-</font></span></p>
+												</td>
+												<td class="style29" style="height: 48px; width: 548px;"><span lang="EN-GB"><font size="2">WHQL认证。包括VCP和D2XX。<br />
+												也可以取得 <a class="style1" href="https://ftdichip.com/wp-content/uploads/2021/08/CDM212364_Setup.zip">安装执行档</a><br />
+												请参阅 <a class="style1" href="https://www.ftdichip.com/Drivers/CDM/CDM%202%2012%2036.4%20Release%20Info.rtf" target="_blank">发行说明</a> 与 <a class="style1" href="https://www.ftdichip.com/Support/Documents/InstallGuides.htm">安装指南</a>。 </font></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="height: 84px"><span lang="EN-GB"><font size="2">Windows (Universal)****</font></span></td>
+												<td class="style29" style="width: 104px"><span lang="EN-GB"><font size="2">2021-11-12</font></span></td>
+												<td class="style29" style="width: 154px"><span lang="EN-GB"><font size="2"><a class="style1" href="https://ftdichip.com/wp-content/uploads/2021/11/CDM-v2.12.36.4.U-WHQL-Certified.zip">2.12.36.4.U</a> </font></span></td>
+												<td class="style29" style="width: 151px"><span lang="EN-GB"><font size="2"><a class="style1" href="https://ftdichip.com/wp-content/uploads/2021/11/CDM-v2.12.36.4.U-WHQL-Certified.zip">2.12.36.4.U</a> </font></span></td>
+												<td class="style29" style="height: 48px; width: 467px;"><span lang="EN-GB"><font size="2">-</font></span></td>
+												<td class="style29" style="height: 48px; width: 209px;"><span lang="EN-GB"><font size="2">-</font></span></td>
+												<td class="style29" style="height: 48px; width: 90px;"><span lang="EN-GB"><font size="2">-</font></span></td>
+												<td class="style29" style="height: 84px"><span lang="EN-GB"><font size="2">WHQL认证。包括VCP和D2XX。 </font></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 158px"><span lang="EN-GB"><font size="2">Windows RT</font></span></td>
+												<td class="style29" style="width: 104px"><span lang="EN-GB"><font size="2">2014-07-04</font></span></td>
+												<td class="style29" style="width: 154px">
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinRT/D2xx WinRT 1.0.2.zip">1.0.2</a></font></span></p>
+												</td>
+												<td class="style29" style="width: 151px">
+												<p><span lang="EN-GB"><font size="2">-</font></span></p>
+												</td>
+												<td class="style29" style="width: 467px">
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinRT/D2xx WinRT 1.0.2.zip">1.0.2</a></font></span></p>
+												</td>
+												<td class="style29" style="width: 209px">
+												<p><span lang="EN-GB"><font size="2">-</font></span></p>
+												</td>
+												<td class="style29" style="width: 90px">
+												<p><span lang="EN-GB"><font size="2">-</font></span></p>
+												</td>
+												<td class="style29" style="width: 548px"><span lang="EN-GB"><font size="2">提供该驱动程序应用指南(AN_271)请点击 <a class="style1" href="../Support/Documents/InstallGuides/AN_271 D2xx WinRT Guide.pdf">here</a></font></span>
+												<p></p>
+												</td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 158px"><span lang="EN-GB"><font size="2">Linux</font></span></td>
+												<td class="style29" style="width: 104px"><span lang="EN-GB"><font size="2">2020-12-21</font></span></td>
+												<td class="style29" style="width: 154px"><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-linux-x86_32-1.4.33.tgz">1.4.33</a></font></span></td>
+												<td class="style29" style="width: 151px"><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-linux-x86_64-1.4.33.tgz">1.4.33</a></font></span></td>
+												<td class="style29" style="width: 467px">
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-linux-arm-v7-sf-1.4.33.tgz">1.4.33 ARMv7 soft-float</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-linux-arm-v7-hf-uclibc-1.4.33.tgz">1.4.33 ARMv7 soft-float uClibc</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-linux-arm-v6-hf-1.4.33.tgz">1.4.33 ARMv6 hard-float ***</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-linux-arm-v7-hf-1.4.33.tgz">1.4.33 ARMv7 hard-float ***</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-linux-arm-v8-1.4.33.tgz">1.4.33 ARMv8 hard-float ***</a></font></span></p>
+												</td>
+												<td class="style29" style="width: 209px">
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-mips-eglibc-sf-1.4.27.tgz">1.4.27 MIPS32 soft-float</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-mips-eglibc-hf-1.4.27.tgz">1.4.27 MIPS32 hard-float</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Linux/libftd2xx-mips-openwrt-uclibc-1.4.27.tgz">1.4.27 MIPS openwrt-uclibc</a></font></span></p>
+												</td>
+												<td class="style29"></td>
+												<td class="style29" style="width: 548px"><span lang="EN-GB"><font size="2">如果不确定是哪个版本的ARM处理器，请比较<tt>readelf</tt> 和<tt>file</tt>命令的输出与每个软件包中 release/build/libftd2xx.txt 的内容。<br />
+												<a class="style1" href="D2XX/Linux/ReadMe-linux.txt" target="_blank">自述文件</a><br />
+												<span lang="EN-GB"><font size="2"><img height="33" src="../Images/New-button.png" /> <a class="style1" href="http://v.youku.com/v_show/id_XMzU4MzU1ODc5Ng==" target="_blank">视频安装指南</a></font></span></font></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 158px"><span lang="EN-GB"><font size="2">Mac OS X 10.4 Tiger or later</font></span></td>
+												<td class="style29" style="width: 104px"><span lang="EN-GB"><font size="2">2021-05-18</font></span></td>
+												<td class="style29" style="width: 154px"><span lang="EN-GB"><font size="2">-</font></span></td>
+												<td class="style29" style="width: 151px"><span lang="EN-GB"><font size="2"><a class="style1" href="https://ftdichip.com/wp-content/uploads/2021/05/D2XX1.4.24.zip">1.4.24</a></font></span></td>
+												<td class="style29" style="width: 151px"><span lang="EN-GB"><font size="2"><a class="style1" href="https://ftdichip.com/wp-content/uploads/2021/05/D2XX1.4.24.zip">1.4.24</a></font></span></td>
+												<td class="style29" style="width: 209px"><span lang="EN-GB"><font size="2">-</font></span></td>
+												<td class="style29" style="width: 90px"><span lang="EN-GB"><font size="2">-</font></span></td>
+												<td class="style29" style="width: 548px"><span lang="EN-GB"><font size="2">如果使用带有标准FTDI供应商和产品标识符的设备，请安装 <a class="style1" href="D2XX/MacOSX/D2xxHelper_v2.0.0.pkg">D2xxHelper</a> <span lang="en-sg">以防止Mac OS将该设备声明为串行端口（锁定D2XX程序）。 <span class="style3">如果使用标准FTDI的VID与PID，请安装</span></span><br />
+												<a class="style1" href="D2XX/MacOSX/ReadMe.rtf" target="_blank">自述文件</a><br />
+												<img height="33" src="../Images/New-button.png" /> <a class="style1" href="http://v.youku.com/v_show/id_XMzE4OTkwNzA0OA" target="_blank">视频安装指南</a></font></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 158px"><span lang="EN-GB"><font size="2">Windows CE 4.2-5.2**</font></span></td>
+												<td class="style29" style="width: 104px"><span lang="EN-GB"><font size="2">2015-11-03</font></span></td>
+												<td class="style29" style="width: 154px"><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE4252/x86D2XXDriver.zip">1.0.1.12</a></font></span></td>
+												<td class="style29" style="width: 151px"><span lang="EN-GB"><font size="2">-</font></span></td>
+												<td class="style29" style="width: 467px"><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE4252/ARMv4D2XXDriver.zip">1.0.1.12</a></font></span></td>
+												<td class="style29" style="width: 209px">
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE4252/MIPSIID2XXDriver.zip">1.0.1.6 MIPS&nbsp;II</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE4252/MIPSIVD2XXDriver.zip">1.0.1.6 MIPS&nbsp;IV</a></font></span></p>
+												</td>
+												<td class="style29"><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE4252/SH4D2XXDriver.zip">1.0.1.6</a></font></span></td>
+												<td class="style29" style="width: 548px"><span lang="EN-GB"><font size="2">-</font></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="height: 84px; width: 158px;"><span lang="EN-GB"><font size="2">Windows CE 6.0/7.0</font></span></td>
+												<td class="style29" style="height: 84px; width: 104px;"><span lang="EN-GB"><font size="2">2015-11-03</font></span></td>
+												<td class="style29" style="width: 80px; height: 84px;">
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE60/x86D2XXDriver60.zip">1.0.1.12</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE60/WinCE 6.0 x86 d2xx.zip">CE 6.0 CAT</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE70/WinCE 7.0 x86 d2xx.zip">CE 7.0 CAT</a></font></span></p>
+												</td>
+												<td class="style29" style="width: 151px">
+												<p><span lang="EN-GB"><font size="2">-</font></span></p>
+												</td>
+												<td class="style29" style="height: 84px; width: 467px;">
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE60/ARMv4D2XXDriver60.zip">1.0.1.12</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE60/WinCE 6.0 ARM d2xx.zip">CE 6.0 CAT</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE70/WinCE 7.0 ARM d2xx.zip">CE 7.0 CAT</a></font></span></p>
+												</td>
+												<td class="style29" style="height: 84px; width: 209px;">
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE60/MIPSIID2XXDriver60.zip">1.0.1.6 MIPS&nbsp;II</a></font></span></p>
+
+												<p><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE60/MIPSIVD2XXDriver60.zip">1.0.1.6 MIPS&nbsp;IV</a></font></span></p>
+												</td>
+												<td class="style29" style="height: 84px"><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/CE60/SH4D2XXDriver60.zip">1.0.1.6</a></font></span></td>
+												<td class="style29" style="width: 548px"><span lang="EN-GB"><font size="2">若想要使用ARM和x86的CAT文件，请参阅 <a class="style1" href="../Support/Documents/InstallGuides/AN_319_Windows_CE_Driver_Catalog_Item_Usage.pdf" target="_blank">AN_319</a></font></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="height: 84px; width: 158px;"><span lang="EN-GB"><font size="2">Windows CE 2013</font></span></td>
+												<td class="style29" style="height: 84px; width: 104px;"><span lang="EN-GB"><font size="2">&nbsp;</font></span></td>
+												<td class="style29" style="width: 154px; height: 84px;"><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/WinCE2013/x86D2XXDriver2013.zip">1.0.0</a></font></span></td>
+												<td class="style29" style="width: 151px"><span lang="EN-GB"><font size="2">-</font></span></td>
+												<td class="style29" style="height: 84px; width: 467px;"><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/WinCE/WinCE2013/ARMD2XXDriver2013.zip">1.0.0</a></font></span></td>
+												<td class="style29" style="height: 84px; width: 209px;"><span lang="EN-GB"><font size="2">&nbsp;</font></span></td>
+												<td class="style29" style="height: 84px"><span lang="EN-GB"><font size="2">&nbsp;</font></span></td>
+												<td class="style29" style="width: 548px"><span lang="EN-GB"><font size="2">支持WinCE 2013的D2xx驱动程序</font></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 158px"><span lang="EN-GB"><font size="2">Android (Java D2XX)</font></span></td>
+												<td class="style29" style="width: 104px"><span lang="EN-GB"><font size="2">2023-<span lang="en-sg">12</span>-04</font></span></td>
+												<td class="style29" style="width: 154px"><span lang="EN-GB"><font size="2">&nbsp;</font></span></td>
+												<td class="style29" style="width: 151px"><span lang="EN-GB"><font size="2">-</font></span></td>
+												<td class="style29" style="width: 467px"><span lang="EN-GB"><font size="2"><a class="style1" href="D2XX/Android_Java_D2xx_2.13.zip" target="_blank">Java Driver</a><br />
+												2.13</font></span></td>
+												<td class="style29" style="width: 209px"><span lang="EN-GB"><font size="2">&nbsp;</font></span></td>
+												<td class="style29"><span lang="EN-GB"><font size="2">&nbsp;</font></span></td>
+												<td class="style29" style="width: 548px"><br />
+												<span lang="EN-GB"><font size="2">该库不需要Android的根访问权限<br />
+												请参阅技术说明&nbsp;<a class="style1" href="../Support/Documents/TechnicalNotes/TN_147_Java_D2xx_for_Android.pdf" target="_blank"> TN_147</a>.<br />
+												请参阅 <a class="style1" href="../Support/Documents/AppNotes/AN_357%20Android%20Java%20D2xx%20Demo%20Application%20for%20FT4222.pdf" target="_blank">AN_357</a>，針對FT4222H的使用。</font></span></td>
+											</tr>
+										</tbody>
+									</table>
+
+									<p><br />
+									<span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">*包括以下的Windows作业系统：Windows 7, Windows 8/8.1, Windows 10, Windows 11, Windows Server 2008 R2, Windows server 2012 R2。 另外，由于Windows 8 RT是一个封闭系统，不允许安装第三方驱动程序， 所以我们的Windows 8驱动程序不支持该作业系统，而是使用Windows RT的驱动程序来支持该作业系统。<br />
+									**包括以下基于Windows CE 4.2-5.2的作业系统：Windows Mobile 2003，Windows Mobile 2003 SE， Windows Mobile 5，Windows Mobile 6，Windows Mobile 6.1和Windows Mobile 6.5。<br />
+									*** 适用于树莓派，请检查您的模型实现的指令集。<br />
+									****仅限Windows 10 和 Windows 11。Windows通用驱动让开发者可以创建一个，从嵌入式系统到平板，乃至桌面系统的，可跨多设备的单一软件包。</span></span></span></span></span></span></span></span></span><br />
+									<span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">*****</span></span></span></span></span></span></span></span></span>适用于基于ARM64的Windows 10和Windows 11，也适用于运行与Windows并行的VM的Mac M1。<br />
+									<span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">注意：微软已经结束他们对XP和VISTA的WHCK认证的测试程序，目前的版本仍然可以在XP和VISTA上运行，但是没有经过微软的认证。</span></span></span></span></span></span></span></span></span><br />
+									<br />
+									<br />
+									<span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><!-- <span LANG="EN-GB"><font SIZE="2">
+		**includes the following versions of Windows CE 4.2-5.2 based operating 
+		systems: Windows Mobile 2003, Windows Mobile 2003 SE, Windows Mobile 5, 
+		Windows Mobile 6, Windows Mobile 6.1 ,Windows Mobile 6.5</font></span> --><br />
+									<b>不再支持：</b></span></span></span></span></span></span></span></span></span></p>
+
+									<table align="center" cellpadding="4" cellspacing="0" class="style23" style="font-family: Arial; font-size: 10pt" width="100%">
+										<tbody>
+											<tr>
+												<td class="style22" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style24"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16" colspan="8"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">处理器架构</span></span></span></span></span></span></span></span></span></td>
+												<td class="style25"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style16" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">作业系统</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">发布日期</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">x86 (32位)</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">x64 (64位)</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">PPC</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16" style="width: 181px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">ARM</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16" style="width: 145px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">MIPS</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">MIPSII</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">MIPSIV</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">SH4</span></span></span></span></span></span></span></span></span></td>
+												<td class="style16"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">注记</span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">以前版本的 Windows</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><font size="2">201<span lang="en-sg">7</span>-<span lang="en-sg">03</span>-10</font></span></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><font size="2"><a class="style1" href="CDM/CDM v2.12.26 WHQL Certified.zip">2.12.26</a></font></span></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><font size="2"><a class="style1" href="CDM/CDM v2.12.26 WHQL Certified.zip">2.12.26</a></font></span></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 181px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 145px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><font size="2">WHQL认证。包括VCP和D2XX。<br />
+												也可以取得 <a class="style1" href="CDM/CDM21226_Setup.zip">安装执行档</a><br />
+												Please read the <a class="style1" href="CDM/CDM 2 12 26 Release Info.rtf" target="_blank">发行说明</a> and <a class="style1" href="../Support/Documents/InstallGuides.htm">安装指南</a>。</font></span></span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">Windows XP, Vista, Server&nbsp;2003, Server&nbsp;2008</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">2012-04-13</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="CDM/CDM 2.08.24 WHQL Certified.zip">2.08.24</a></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="CDM/CDM 2.08.24 WHQL Certified.zip">2.08.24</a></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 181px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 145px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">WHQL<span lang="en-sg"> </span>认证<br />
+												也可以取得 <a class="style1" href="CDM/CDM20824_Setup.exe">安装执行档</a><br />
+												<a class="style1" href="CDM/CDM 2 08 24 Release Info.rtf">发行说明</a><br />
+												这是FTDI在微软停止认证之前的最终版本。</span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">Windows 2000</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">2009-10-22</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="CDM/Win2k/CDM%202.06.00%20WHQL%20Certified.zip">2.06.00</a></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 181px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 145px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">WHQL 认证<br />
+												也可以取得 <span class="style30"> <a href="CDM/Win2k/CDM20600.exe"><span class="style1">安装执行档</span></a></span><br />
+												<span class="style30"><a href="CDM/Win2k/CDM%202%2006%2000%20Release%20Info.rtf"><span class="style1">发行说明</span></a></span></span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">Windows 98/ME</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">2005-12-21</span></span></span></span></span></span></span></span></span></td>
+												<td class="style31"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a href="D2XX/Win98/D30104.zip"><span class="style1">3.01.04</span></a></span></span></span></span></span></span></span></span></span></td>
+												<td class="style32"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 181px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 145px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 43px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">Linux</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">2009-05-14</span></span></span></span></span></span></span></span></span></td>
+												<td class="style31"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a href="D2XX/Linux/libftd2xx0.4.16.tar.gz"><span class="style1">0.4.16</span></a></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span class="style30"><a href="D2XX/Linux/libftd2xx0.4.16_x86_64.tar.gz"><span class="style1">0.4.16</span></a></span></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 181px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 145px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style31" style="width: 43px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a href="D2XX/Linux/README.dat"><span class="style1">自述文件</span></a></span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">Linux</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">20<span lang="en-sg">15</span>-0<span lang="en-sg">8</span>-21</span></span></span></span></span></span></span></span></span></td>
+												<td class="style31"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="D2XX/Linux/libftd2xx-i386-1.3.6.tgz">1.3.6</a></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span class="style30"><a class="style1" href="D2XX/Linux/libftd2xx-x86_64-1.3.6.tgz">1.3.6</a></span></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 181px">
+												<p><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="D2XX/Linux/libftd2xx-arm-v5-sf-1.3.6.tgz">1.3.6 ARMv5 soft-float</a></span></span></span></span></span></span></span></span></span></p>
+
+												<p><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="D2XX/Linux/libftd2xx-arm-uclibc-1.3.6.tgz">1.3.6 ARMv5 soft-float uClibc</a></span></span></span></span></span></span></span></span></span></p>
+
+												<p><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="D2XX/Linux/libftd2xx-arm-v6-hf-1.3.6.tgz">1.3.6 ARMv6 hard-float</a> (suits Raspberry Pi)</span></span></span></span></span></span></span></span></span></p>
+
+												<p><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="D2XX/Linux/libftd2xx-arm-v7-hf-1.3.6.tgz">1.3.6 ARMv7 hard-float</a></span></span></span></span></span></span></span></span></span></p>
+												</td>
+												<td class="style29" style="width: 145px">
+												<p><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="D2XX/Linux/libftd2xx-mips-eglibc-sf-1.3.6.tgz">1.3.6 MIPS32 soft-float</a></span></span></span></span></span></span></span></span></span></p>
+
+												<p><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="D2XX/Linux/libftd2xx-mips-eglibc-hf-1.3.6.tgz">1.3.6 MIPS32 hard-float</a></span></span></span></span></span></span></span></span></span></p>
+												</td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style31"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">如果不确定是哪个版本的ARM处理器，请比较 <tt>readelf</tt> 和 <tt>file</tt> 命令的输出与每个软件包中 release/build/libftd2xx.txt 的内容。<br />
+												<a class="style1" href="D2XX/Linux/ReadMe-linux.txt" target="_blank">自述文件</a></span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">Mac OS X</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">2009-10-23</span></span></span></span></span></span></span></span></span></td>
+												<td class="style31"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a href="D2XX/MacOSX/UniBin/D2XX0.1.7.dmg"><span class="style1">0.1.7</span></a></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><font size="2"><a href="D2XX/MacOSX/UniBin/D2XX0.1.7.dmg"><span class="style1">0.1.7</span></a></font></span></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a href="https://www.ftdichip.com/Drivers/D2XX/MacOSX/D2XX1.2.2.dmg"><span class="style1">1.2.2</span></a></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 181px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 145px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">-</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">需要Mac OS X 10.3 (Panther)或更高的版本</span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">Android (D2XX)</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">2011-09-11</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 181px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="D2XX/D2XXSample/D2XXSample.zip" target="_blank">BETA</a></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 145px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><br />
+												<span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">必需有Android设备的根访问权限。<br />
+												请参阅技术说明&nbsp;<a class="style1" href="../Support/Documents/TechnicalNotes/TN_134_FTDI_Android_D2XX_Driver.pdf" target="_blank">TN_134</a></span></span></span></span></span></span></span></span></span></td>
+											</tr>
+											<tr>
+												<td class="style29" style="width: 80px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">Android (Java D2XX)</span></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">201</span><span lang="en-sg">6</span><span lang="EN-GB">-10-</span>28</span></span></span></span></span></span></span></span></span></td>
+												<td class="style31"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style32"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 181px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><a class="style1" href="D2XX/Android_Java_D2xx_2.06.zip">Java Driver</a><br />
+												2.0<span lang="en-sg">6</span>.00.000</span></span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 145px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+												<td class="style29" style="width: 43px"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB">&nbsp;</span></span></span></span></span></span></span></span></span></td>
+											</tr>
+										</tbody>
+									</table>
+									<span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"><span lang="EN-GB"> </span></span></span></span></span></span></span></span></span></td>
+								</tr>
+							</tbody>
+						</table>
+						</div>
+						<!-- Finish --></td>
+					</tr>
+					<tr>
+						<td align="left" height="50" style="font-family: Arial; font-size: 10pt; text-align: left; text-indent: 0; word-spacing: 0; line-height: 150%; margin: 0" valign="top">
+						<p style="margin-top: 0; margin-bottom: 0"></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+			<!-- Finish --></td>
+		</tr>
+	</tbody>
+</table>
+
+<div align="left">
+<table border="0" bordercolor="#111111" cellpadding="0" cellspacing="0" style="border-collapse: collapse" width="100%">
+	<tbody>
+		<tr>
+			<td width="175">
+			<p align="center"><br />
+			<br />
+			&nbsp;</p>
+			</td>
+			<td>
+			<p align="center"><span style="font-size: 10.0pt; font-family: Arial; color: navy">&copy; Future Technology Devices International Ltd. (飞特蒂亚)</span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+
+<p></p>
+
+<div align="center"></div>
+
+<p></p>
+</body>
+</html>

@@ -1,0 +1,852 @@
+make all MODE=release BUILD=build/release
+make[1]: Entering directory '/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux'
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FTCJTAG.cpp -o build/release/FTCJTAG.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232c.cpp -o build/release/FT2232c.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232h.cpp -o build/release/FT2232h.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/FT2232hMpsseJtag.cpp -o build/release/FT2232hMpsseJtag.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O2 -g -MMD -MP -c src/linux_platform.cpp -o build/release/linux_platform.o
+g++ -shared -Wl,--no-undefined -Wl,-z,relro,-z,now  -Wl,--enable-new-dtags -Wl,-soname,libftcjtag.so -Wl,--version-script=scripts/exports.map -Wl,-rpath,'$ORIGIN:$ORIGIN/../../third_party/d2xx/lib' -o build/release/libftcjtag.so build/release/FTCJTAG.o build/release/FT2232c.o build/release/FT2232h.o build/release/FT2232hMpsseJtag.o build/release/linux_platform.o -Lthird_party/d2xx/lib -lftd2xx -pthread
+make[1]: Leaving directory '/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux'
+make all MODE=debug BUILD=build/debug
+make[1]: Entering directory '/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux'
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FTCJTAG.cpp -o build/debug/FTCJTAG.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232c.cpp -o build/debug/FT2232c.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232h.cpp -o build/debug/FT2232h.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232hMpsseJtag.cpp -o build/debug/FT2232hMpsseJtag.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/linux_platform.cpp -o build/debug/linux_platform.o
+g++ -shared -Wl,--no-undefined -Wl,-z,relro,-z,now  -Wl,--enable-new-dtags -Wl,-soname,libftcjtag.so -Wl,--version-script=scripts/exports.map -Wl,-rpath,'$ORIGIN:$ORIGIN/../../third_party/d2xx/lib' -o build/debug/libftcjtag.so build/debug/FTCJTAG.o build/debug/FT2232c.o build/debug/FT2232h.o build/debug/FT2232hMpsseJtag.o build/debug/linux_platform.o -Lthird_party/d2xx/lib -lftd2xx -pthread
+make[1]: Leaving directory '/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux'
+gcc -Iinclude -Ithird_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_ftcjtag.c -Lbuild/release -lftcjtag -Wl,-rpath,'$ORIGIN/release' -o build/test_ftcjtag
+gcc -Iinclude -Ithird_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_jtag_idcode.c -Lbuild/release -lftcjtag -Wl,-rpath,'$ORIGIN/release' -o build/test_jtag_idcode
+gcc -Iinclude -Ithird_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_d2xx.c -Lthird_party/d2xx/lib -lftd2xx -Wl,-rpath,'$ORIGIN/../third_party/d2xx/lib' -o build/test_d2xx
+gcc -Iinclude -Ithird_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_mpsse.c -Lthird_party/d2xx/lib -lftd2xx -Wl,-rpath,'$ORIGIN/../third_party/d2xx/lib' -o build/test_mpsse
+make all BUILD=build/test MODE=debug D2XX_LIB=build/mock D2XX_RUNPATH='/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/build/mock'
+make[1]: Entering directory '/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux'
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FTCJTAG.cpp -o build/test/FTCJTAG.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232c.cpp -o build/test/FT2232c.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232h.cpp -o build/test/FT2232h.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/FT2232hMpsseJtag.cpp -o build/test/FT2232hMpsseJtag.o
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -fPIC -fvisibility=hidden -Wall -Wextra -Wformat=2 -Werror=return-type -pthread  -O0 -g3 -MMD -MP -c src/linux_platform.cpp -o build/test/linux_platform.o
+g++ -shared -Wl,--no-undefined -Wl,-z,relro,-z,now  -Wl,--enable-new-dtags -Wl,-soname,libftcjtag.so -Wl,--version-script=scripts/exports.map -Wl,-rpath,'/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/build/mock' -o build/test/libftcjtag.so build/test/FTCJTAG.o build/test/FT2232c.o build/test/FT2232h.o build/test/FT2232hMpsseJtag.o build/test/linux_platform.o -Lbuild/mock -lftd2xx -pthread
+make[1]: Leaving directory '/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux'
+gcc -Iinclude -Ithird_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_api_link.c -Lbuild/release -lftcjtag -Wl,-rpath,'/mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/build/release' -o build/test_api_link
+gcc -Iinclude -Ithird_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_smoke.c -Lbuild/release -lftcjtag -Wl,-rpath,'$ORIGIN/release' -o build/test_smoke
+g++ -Iinclude -Ithird_party/d2xx/include -Isrc -std=c++11 -Wall -Wextra -pthread -g  tests/unit/test.cpp -Lbuild/test -lftcjtag -Lbuild/mock -lftd2xx -Wl,-rpath,'$ORIGIN/test:$ORIGIN/mock' -o build/test_unit
+gcc -Iinclude -Ithird_party/d2xx/include -Isrc -std=c11 -Wall -Wextra tests/test_lifecycle.c -ldl -o build/test_lifecycle
+bash scripts/verify_exports.sh build/release/libftcjtag.so
+PASS: 18 mandatory C API exports
+PASS: all public header functions exported
+./build/test_api_link
+./build/test_smoke
+PASS: real D2XX-linked library load, version, clocks and invalid handle (no USB access)
+./build/test_unit
+PASS: 221 scan/state cases; ABI, clocks, GPIO, short I/O, queue growth/bounds, selection, thread serialization, faults, timeouts, cleanup
+./build/test_lifecycle build/mock/libftd2xx.so build/test/libftcjtag.so
+PASS: dlopen/dlclose cleans an unclosed native handle and queue resources
+bash scripts/verify_compatibility.sh build/release/libftcjtag.so third_party/d2xx/lib/libftd2xx.so
+=== build/release/libftcjtag.so ===
+build/release/libftcjtag.so: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=32a3677758eb2a76b4852f8ccd1a7fb527ec8cd9, with debug_info, not stripped
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x21d0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          661208 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         7
+  Size of section headers:           64 (bytes)
+  Number of section headers:         36
+  Section header string table index: 35
+
+Dynamic section at offset 0x15b98 contains 33 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libftd2xx.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000e (SONAME)             Library soname: [libftcjtag.so]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN:$ORIGIN/../../third_party/d2xx/lib]
+ 0x000000000000000c (INIT)               0x1e30
+ 0x000000000000000d (FINI)               0xdb3c
+ 0x0000000000000019 (INIT_ARRAY)         0x215b80
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x215b88
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x1f0
+ 0x0000000000000005 (STRTAB)             0xd60
+ 0x0000000000000006 (SYMTAB)             0x358
+ 0x000000000000000a (STRSZ)              2229 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x215de8
+ 0x0000000000000002 (PLTRELSZ)           1320 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x1908
+ 0x0000000000000007 (RELA)               0x17a0
+ 0x0000000000000008 (RELASZ)             360 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+ 0x000000006ffffffe (VERNEED)            0x16f0
+ 0x000000006fffffff (VERNEEDNUM)         4
+ 0x000000006ffffff0 (VERSYM)             0x1616
+ 0x000000006ffffff9 (RELACOUNT)          3
+ 0x0000000000000000 (NULL)               0x0
+
+Version symbols section '.gnu.version' contains 107 entries:
+ Addr: 0000000000001616  Offset: 0x001616  Link: 3 (.dynsym)
+  000:   0 (*local*)       2 (GLIBC_2.2.5)   1 (*global*)      3 (GLIBC_2.2.5)
+  004:   4 (GLIBCXX_3.4)   1 (*global*)      2 (GLIBC_2.2.5)   5 (GLIBCXX_3.4.21) 
+  008:   6 (CXXABI_1.3)    3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  00c:   1 (*global*)      6 (CXXABI_1.3)    2 (GLIBC_2.2.5)   4 (GLIBCXX_3.4)
+  010:   1 (*global*)      2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)   
+  014:   1 (*global*)      6 (CXXABI_1.3)    6 (CXXABI_1.3)    6 (CXXABI_1.3) 
+  018:   1 (*global*)      1 (*global*)      1 (*global*)      2 (GLIBC_2.2.5)
+  01c:   1 (*global*)      3 (GLIBC_2.2.5)   1 (*global*)      7 (GLIBC_2.17) 
+  020:   3 (GLIBC_2.2.5)   4 (GLIBCXX_3.4)   4 (GLIBCXX_3.4)   4 (GLIBCXX_3.4)
+  024:   4 (GLIBCXX_3.4)   5 (GLIBCXX_3.4.21)    2 (GLIBC_2.2.5)   1 (*global*)   
+  028:   4 (GLIBCXX_3.4)   4 (GLIBCXX_3.4)   1 (*global*)      2 (GLIBC_2.2.5)
+  02c:   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  030:   2 (GLIBC_2.2.5)   1 (*global*)      3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  034:   6 (CXXABI_1.3)    4 (GLIBCXX_3.4)   6 (CXXABI_1.3)    1 (*global*)   
+  038:   4 (GLIBCXX_3.4)   6 (CXXABI_1.3)    1 (*global*)      8 (GCC_3.0)    
+  03c:   2 (GLIBC_2.2.5)   6 (CXXABI_1.3)    3 (GLIBC_2.2.5)   1 (*global*)   
+  040:   1 (*global*)      4 (GLIBCXX_3.4)   1 (*global*)      1 (*global*)   
+  044:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  048:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  04c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  050:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  054:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  058:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  05c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  060:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  064:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  068:   1 (*global*)      1 (*global*)      1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 4 entries:
+ Addr: 0x00000000000016f0  Offset: 0x0016f0  Link: 4 (.dynstr)
+  000000: Version: 1  File: libgcc_s.so.1  Cnt: 1
+  0x0010:   Name: GCC_3.0  Flags: none  Version: 8
+  0x0020: Version: 1  File: libstdc++.so.6  Cnt: 3
+  0x0030:   Name: CXXABI_1.3  Flags: none  Version: 6
+  0x0040:   Name: GLIBCXX_3.4.21  Flags: none  Version: 5
+  0x0050:   Name: GLIBCXX_3.4  Flags: none  Version: 4
+  0x0060: Version: 1  File: libc.so.6  Cnt: 2
+  0x0070:   Name: GLIBC_2.17  Flags: none  Version: 7
+  0x0080:   Name: GLIBC_2.2.5  Flags: none  Version: 3
+  0x0090: Version: 1  File: libpthread.so.0  Cnt: 1
+  0x00a0:   Name: GLIBC_2.2.5  Flags: none  Version: 2
+0000000000005be0 T JTAG_AddDeviceReadCmd
+0000000000005af0 T JTAG_AddDeviceWriteCmd
+0000000000005cb0 T JTAG_AddDeviceWriteReadCmd
+0000000000005930 T JTAG_AddReadCmd
+00000000000058a0 T JTAG_AddWriteCmd
+00000000000059b0 T JTAG_AddWriteReadCmd
+0000000000005830 T JTAG_ClearCmdSequence
+0000000000005a40 T JTAG_ClearDeviceCmdSequence
+0000000000004760 T JTAG_Close
+0000000000004810 T JTAG_CloseDevice
+0000000000005da0 T JTAG_ExecuteCmdSequence
+00000000000056b0 T JTAG_GenerateClockPulses
+0000000000005760 T JTAG_GenerateClockPulsesHiSpeedDevice
+0000000000004db0 T JTAG_GetClock
+0000000000004cf0 T JTAG_GetDeviceLatencyTimer
+0000000000004370 T JTAG_GetDeviceNameLocID
+0000000000005e70 T JTAG_GetDllVersion
+0000000000005ef0 T JTAG_GetErrorCodeString
+00000000000051f0 T JTAG_GetGPIOs
+0000000000004e40 T JTAG_GetHiSpeedDeviceClock
+00000000000052c0 T JTAG_GetHiSpeedDeviceGPIOs
+0000000000004410 T JTAG_GetHiSpeedDeviceNameLocIDChannel
+00000000000046a0 T JTAG_GetHiSpeedDeviceType
+0000000000004250 T JTAG_GetNumDevices
+00000000000042e0 T JTAG_GetNumHiSpeedDevices
+00000000000048d0 T JTAG_InitDevice
+00000000000044e0 T JTAG_Open
+0000000000004570 T JTAG_OpenEx
+0000000000004600 T JTAG_OpenHiSpeedDevice
+0000000000005480 T JTAG_Read
+0000000000004ed0 T JTAG_SetClock
+0000000000004c40 T JTAG_SetDeviceLatencyTimer
+0000000000005050 T JTAG_SetGPIOs
+0000000000005120 T JTAG_SetHiSpeedDeviceGPIOs
+0000000000004fa0 T JTAG_SetLoopback
+0000000000004b90 T JTAG_TurnOffAdaptiveClockingHiSpeedDevice
+0000000000004a30 T JTAG_TurnOffDivideByFiveClockingHiSpeedDevice
+0000000000004ae0 T JTAG_TurnOnAdaptiveClockingHiSpeedDevice
+0000000000004980 T JTAG_TurnOnDivideByFiveClockingHiSpeedDevice
+0000000000005390 T JTAG_Write
+0000000000005590 T JTAG_WriteRead
+	linux-vdso.so.1 (0x00007ffdc1d54000)
+	libftd2xx.so => /mnt/c/Users/PunsaraMahawela/Desktop/jtag/FTCJTAG_Linux/build/release/../../third_party/d2xx/lib/libftd2xx.so (0x00007dcfe2e66000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x00007dcfe2600000)
+	libm.so.6 => /lib64/libm.so.6 (0x00007dcfe2200000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00007dcfe1e00000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00007dcfe1a00000)
+	libc.so.6 => /lib64/libc.so.6 (0x00007dcfe1600000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007dcfe2c00000)
+GLIBC maximum required: (2, 17) (Rocky 8 baseline (2, 28))
+GLIBCXX maximum required: (3, 4, 21) (Rocky 8 baseline (3, 4, 25))
+CXXABI maximum required: (1, 3) (Rocky 8 baseline (1, 3, 11))
+=== third_party/d2xx/lib/libftd2xx.so ===
+third_party/d2xx/lib/libftd2xx.so: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=0ee3d18aa259b1afc12397f68e9db8335d147a3f, not stripped
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0xc0d0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          377960 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         12
+  Size of section headers:           64 (bytes)
+  Number of section headers:         32
+  Section header string table index: 31
+
+Dynamic section at offset 0x50968 contains 27 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000000e (SONAME)             Library soname: [libftd2xx.so]
+ 0x000000000000000c (INIT)               0xa000
+ 0x000000000000000d (FINI)               0x42a0c
+ 0x0000000000000019 (INIT_ARRAY)         0x51520
+ 0x000000000000001b (INIT_ARRAYSZ)       16 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x51530
+ 0x000000000000001c (FINI_ARRAYSZ)       16 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x328
+ 0x0000000000000005 (STRTAB)             0x41d0
+ 0x0000000000000006 (SYMTAB)             0x1038
+ 0x000000000000000a (STRSZ)              8872 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x52000
+ 0x0000000000000002 (PLTRELSZ)           6240 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x8308
+ 0x0000000000000007 (RELA)               0x6940
+ 0x0000000000000008 (RELASZ)             6600 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x68a0
+ 0x000000006fffffff (VERNEEDNUM)         3
+ 0x000000006ffffff0 (VERSYM)             0x6478
+ 0x000000006ffffff9 (RELACOUNT)          126
+ 0x0000000000000000 (NULL)               0x0
+
+Version symbols section '.gnu.version' contains 529 entries:
+ Addr: 0000000000006478  Offset: 0x006478  Link: 4 (.dynsym)
+  000:   0 (*local*)       2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  004:   3 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  008:   0 (*local*)       2 (GLIBC_2.2.5)   4 (GLIBC_2.3.2)   2 (GLIBC_2.2.5)
+  00c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  010:   2 (GLIBC_2.2.5)   5 (GLIBC_2.17)    3 (GLIBC_2.2.5)   4 (GLIBC_2.3.2)
+  014:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  018:   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  01c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  020:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  024:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  028:   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   6 (GLIBC_2.3)     4 (GLIBC_2.3.2)
+  02c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   0 (*local*)    
+  030:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   4 (GLIBC_2.3.2)
+  034:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  038:   2 (GLIBC_2.2.5)   7 (GLIBC_2.7)     2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  03c:   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  040:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   4 (GLIBC_2.3.2)
+  044:   4 (GLIBC_2.3.2)   3 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  048:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  04c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   0 (*local*)       2 (GLIBC_2.2.5)
+  050:   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   3 (GLIBC_2.2.5)
+  054:   3 (GLIBC_2.2.5)   8 (GLIBC_2.3)     2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)
+  058:   2 (GLIBC_2.2.5)   1 (*global*)      1 (*global*)      1 (*global*)   
+  05c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  060:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  064:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  068:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  06c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  070:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  074:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  078:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  07c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  080:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  084:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  088:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  08c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  090:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  094:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  098:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  09c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0a0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0a4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0a8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0ac:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0b0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0b4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0b8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0bc:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0c0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0c4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0c8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0cc:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0d0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0d4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0d8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0dc:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0e0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0e4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0e8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0ec:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0f0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0f4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0f8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  0fc:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  100:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  104:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  108:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  10c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  110:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  114:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  118:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  11c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  120:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  124:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  128:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  12c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  130:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  134:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  138:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  13c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  140:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  144:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  148:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  14c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  150:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  154:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  158:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  15c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  160:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  164:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  168:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  16c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  170:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  174:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  178:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  17c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  180:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  184:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  188:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  18c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  190:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  194:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  198:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  19c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1a0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1a4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1a8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1ac:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1b0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1b4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1b8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1bc:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1c0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1c4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1c8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1cc:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1d0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1d4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1d8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1dc:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1e0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1e4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1e8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1ec:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1f0:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1f4:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1f8:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  1fc:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  200:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  204:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  208:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  20c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   
+  210:   1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 3 entries:
+ Addr: 0x00000000000068a0  Offset: 0x0068a0  Link: 5 (.dynstr)
+  000000: Version: 1  File: ld-linux-x86-64.so.2  Cnt: 1
+  0x0010:   Name: GLIBC_2.3  Flags: none  Version: 6
+  0x0020: Version: 1  File: libpthread.so.0  Cnt: 2
+  0x0030:   Name: GLIBC_2.3.2  Flags: none  Version: 4
+  0x0040:   Name: GLIBC_2.2.5  Flags: none  Version: 3
+  0x0050: Version: 1  File: libc.so.6  Cnt: 4
+  0x0060:   Name: GLIBC_2.3  Flags: none  Version: 8
+  0x0070:   Name: GLIBC_2.7  Flags: none  Version: 7
+  0x0080:   Name: GLIBC_2.17  Flags: none  Version: 5
+  0x0090:   Name: GLIBC_2.2.5  Flags: none  Version: 2
+000000000001df0a T Add
+000000000001ea55 T AddBmAttributes
+0000000000018776 T AddDevice
+000000000001eab5 T AddMaxPower
+000000000001ea11 T AddOemProductId
+000000000001e9cd T AddOemVendorId
+000000000001e8fe T AddOptions
+000000000001e88e T AddPortNamePrefixDescriptor
+000000000001e78f T AddSerialStringDescriptor
+000000000001ed61 T AddUserArea
+0000000000025775 T AddUserArea2232
+00000000000278d7 T AddUserArea2232H
+0000000000023d3e T AddUserArea232H
+0000000000029bb0 T AddUserArea4232H
+000000000001421f T Baud_getDivisor
+00000000000143a4 T Baud_getDivisorHi
+000000000002fb28 T Build
+00000000000173e5 T CancelReadRequest
+000000000001e023 T Check
+000000000001ec49 T CheckSerialised
+00000000000139bb T CloseDevice
+00000000000154ba T ClrDtr
+00000000000155cc T ClrRts
+000000000001dd21 T Confirm
+000000000001eb49 T DescStrCopyToStr
+000000000001deca T Erase
+000000000001e737 T EraseSerialStringDescriptor
+0000000000015add T Erase_EE
+0000000000014573 T EventDestroy
+0000000000014526 T EventInit
+0000000000014600 T EventReset
+00000000000145ab T EventSet
+0000000000014650 T EventWait
+000000000000fe30 T FT_Close
+0000000000010c3c T FT_ClrDtr
+0000000000010cb6 T FT_ClrRts
+000000000001322c T FT_ComPortCancelIdle
+0000000000013219 T FT_ComPortIdle
+0000000000012b70 T FT_CreateDeviceInfoList
+0000000000011f57 T FT_CyclePort
+000000000001d1ac T FT_EEPROM_Program
+000000000001c77d T FT_EEPROM_Read
+0000000000018d08 T FT_EE_Program
+000000000001ad8d T FT_EE_ProgramEx
+000000000001ae23 T FT_EE_Read
+000000000001c726 T FT_EE_ReadConfig
+000000000001c761 T FT_EE_ReadECC
+000000000001b4c7 T FT_EE_ReadEx
+000000000001c241 T FT_EE_UARead
+000000000001b53e T FT_EE_UASize
+000000000001ba29 T FT_EE_UAWrite
+000000000001c742 T FT_EE_WriteConfig
+0000000000018ccb T FT_EraseEE
+0000000000011444 T FT_GetBitMode
+0000000000013202 T FT_GetComPortNumber
+00000000000115ea T FT_GetDeviceInfo
+0000000000012f6e T FT_GetDeviceInfoDetail
+0000000000012e71 T FT_GetDeviceInfoList
+0000000000011bea T FT_GetDeviceLocId
+000000000001316a T FT_GetDriverVersion
+00000000000112e2 T FT_GetEventStatus
+0000000000011390 T FT_GetLatencyTimer
+00000000000131a3 T FT_GetLibraryVersion
+0000000000010cf3 T FT_GetModemStatus
+0000000000010e72 T FT_GetQueueStatus
+0000000000010f92 T FT_GetQueueStatusEx
+0000000000011146 T FT_GetStatus
+000000000000fdb4 T FT_GetVIDPID
+00000000000109d5 T FT_IoCtl
+000000000000fbe2 T FT_ListDevices
+000000000000fbb2 T FT_Open
+000000000000fb7e T FT_OpenEx
+0000000000010ddd T FT_Purge
+0000000000010247 T FT_Read
+0000000000018b8e T FT_ReadEE
+00000000000131e7 T FT_Reload
+00000000000131d8 T FT_Rescan
+0000000000010b98 T FT_ResetDevice
+0000000000011f44 T FT_ResetPort
+0000000000011ebc T FT_RestartInTask
+0000000000010a43 T FT_SetBaudRate
+00000000000113e6 T FT_SetBitMode
+0000000000011273 T FT_SetBreakOff
+0000000000011231 T FT_SetBreakOn
+0000000000010d68 T FT_SetChars
+0000000000010a88 T FT_SetDataCharacteristics
+000000000001158b T FT_SetDeadmanTimeout
+00000000000109fa T FT_SetDivisor
+0000000000010bff T FT_SetDtr
+0000000000011084 T FT_SetEventNotification
+0000000000010aee T FT_SetFlowControl
+0000000000011348 T FT_SetLatencyTimer
+0000000000011f2e T FT_SetResetPipeRetryCount
+0000000000010c79 T FT_SetRts
+0000000000010e22 T FT_SetTimeouts
+000000000001149a T FT_SetUSBParameters
+000000000000fd08 T FT_SetVIDPID
+00000000000112b5 T FT_SetWaitMask
+0000000000011e55 T FT_StopInTask
+000000000001323f T FT_VendorCmdGet
+00000000000134b0 T FT_VendorCmdGetEx
+0000000000013374 T FT_VendorCmdSet
+00000000000135e6 T FT_VendorCmdSetEx
+0000000000012241 T FT_W32_CancelIo
+0000000000012285 T FT_W32_ClearCommBreak
+00000000000122e4 T FT_W32_ClearCommError
+00000000000120b6 T FT_W32_CloseHandle
+0000000000011ffb T FT_W32_CreateFile
+00000000000123f7 T FT_W32_EscapeCommFunction
+0000000000012531 T FT_W32_GetCommModemStatus
+00000000000125ae T FT_W32_GetCommState
+000000000001262d T FT_W32_GetCommTimeouts
+00000000000126b1 T FT_W32_GetLastError
+00000000000121f2 T FT_W32_GetOverlappedResult
+0000000000011fb3 T FT_W32_OpenFile
+00000000000126ec T FT_W32_PurgeComm
+0000000000012100 T FT_W32_ReadFile
+0000000000012776 T FT_W32_SetCommBreak
+00000000000127d5 T FT_W32_SetCommMask
+0000000000012878 T FT_W32_SetCommState
+0000000000012906 T FT_W32_SetCommTimeouts
+000000000001297a T FT_W32_SetupComm
+00000000000129b6 T FT_W32_WaitCommEvent
+0000000000012179 T FT_W32_WriteFile
+00000000000112cb T FT_WaitOnMask
+0000000000010872 T FT_Write
+0000000000018c43 T FT_WriteEE
+0000000000010761 T FT_WriteMultiThread
+0000000000010801 T FT_WriteSingleThread
+00000000000186e4 T FindDevice
+000000000001df8e T Get
+000000000001655e T GetBitMode
+000000000001ea97 T GetBmAttributes
+0000000000017eb7 T GetBytesPerTransfer
+000000000001e6f6 T GetChecksum
+0000000000021d2a T GetChipID232R
+000000000002f6ff T GetChipIDPD
+0000000000021ccc T GetChipType232R
+000000000002f6e0 T GetChipTypePD
+000000000000c2ff T GetConfigFlags
+000000000000c2b3 T GetConfigType
+000000000000c5c5 T GetDeviceConfigSettings
+00000000000139f4 T GetDeviceDescription
+0000000000013609 T GetDeviceType
+000000000001eefa T GetIsoIn
+000000000001ef41 T GetIsoOut
+0000000000015eb1 T GetLatencyTimer
+000000000001e500 T GetManufacturerIDString
+000000000001e49b T GetManufacturerString
+000000000001eb0f T GetMaxPower
+0000000000015763 T GetModemStatus
+0000000000013908 T GetOpenDeviceName
+000000000001e973 T GetOptions
+000000000001e47a T GetProductId
+000000000001e55c T GetProductString
+000000000001ef8a T GetPullDownEnable
+000000000001eed4 T GetRev4
+000000000000c22b T GetSectionType
+000000000002fb0e T GetSerialNo
+000000000002fac0 T GetSerialNoAndLength
+000000000001efb1 T GetSerialNumberEnable
+000000000001e5c1 T GetSerialString
+000000000001e717 T GetSerialStringOffset
+000000000000c189 T GetString
+000000000001f045 T GetUSBVersion
+000000000001effb T GetUSBVersionEnable
+000000000001ee1a T GetUserArea
+0000000000025995 T GetUserArea2232
+0000000000027af7 T GetUserArea2232H
+0000000000023f66 T GetUserArea232H
+0000000000029dd0 T GetUserArea4232H
+000000000001eca5 T GetUserAreaOffset
+00000000000258d5 T GetUserAreaOffset2232
+0000000000027a37 T GetUserAreaOffset2232H
+0000000000023e84 T GetUserAreaOffset232H
+0000000000029d10 T GetUserAreaOffset4232H
+000000000001ed11 T GetUserAreaSize
+000000000002592c T GetUserAreaSize2232
+0000000000027a8e T GetUserAreaSize2232H
+0000000000023eec T GetUserAreaSize232H
+0000000000029d67 T GetUserAreaSize4232H
+000000000001e459 T GetVendorId
+00000000000189db T IdTable_add
+0000000000018868 T IdTable_create
+00000000000188fb T IdTable_destroy
+0000000000018ad0 T IdTable_finalEntry
+000000000001895f T IdTable_find
+0000000000017232 T InRequest
+000000000001711e T InRequestCompletion
+000000000001dc00 T Init
+000000000002439c T Init2232
+0000000000025db5 T Init2232H
+000000000001f3e9 T Init232
+0000000000021f3a T Init232H
+00000000000204d6 T Init232R
+0000000000027f17 T Init4232H
+000000000002baa7 T InitPD
+000000000001f091 T InitiailiseE2DATAStructure
+0000000000027d65 T Initialise2232HStructure
+0000000000025c03 T Initialise2232Structure
+00000000000241ea T Initialise232HStructure
+0000000000021dbe T Initialise232RStructure
+000000000002039a T Initialise232Structure
+000000000002a03e T Initialise4232HStructure
+000000000001e1f1 T InitialiseEEDATAStructure
+000000000002b893 T InitialiseFTXStructure
+000000000002f805 T InitialisePDStructure
+000000000002fcc9 T InitialiseSerialNumberStructure
+000000000001e036 T Invalidate
+0000000000018728 T IsDeviceValid
+000000000001e003 T IsErased
+000000000001eb36 T IsValid
+00000000000256a9 T MoveStrings2232
+000000000002780b T MoveStrings2232H
+000000000002038b T MoveStrings232
+0000000000023c61 T MoveStrings232H
+0000000000021cbd T MoveStrings232R
+0000000000029ae4 T MoveStrings4232H
+000000000002f6d1 T MoveStringsPD
+000000000001707b T ProcessReadConditionFlag
+0000000000017426 T ProcessReadRequest
+000000000001f7e4 T Program
+00000000000157df T Purge
+000000000001dc4b T Read
+0000000000025b1e T Read2232
+0000000000027c80 T Read2232H
+00000000000240b5 T Read232H
+0000000000029f59 T Read4232H
+0000000000024e09 T ReadAndParse2232
+0000000000026b3a T ReadAndParse2232H
+000000000001fd40 T ReadAndParse232
+0000000000022dbe T ReadAndParse232H
+00000000000212f1 T ReadAndParse232R
+0000000000028cb0 T ReadAndParse4232H
+000000000002db4c T ReadAndParsePD
+000000000001dcdb T ReadWord
+00000000000159fd T Read_EE
+00000000000187d5 T RemoveDevice
+000000000001dbdb T Reset
+0000000000012b29 T ResetAttachedList
+0000000000016afc T ResetDevice
+0000000000014880 T SetBaudRate
+00000000000161e8 T SetBitMode
+0000000000015985 T SetBreak
+0000000000015655 T SetChars
+000000000001e626 T SetChecksum
+000000000000c356 T SetConfigData
+0000000000015232 T SetDivisor
+0000000000015431 T SetDtr
+0000000000015360 T SetFlowControl
+0000000000015b31 T SetLatencyTimer
+000000000001528e T SetLineControl
+000000000002f71e T SetPDChecksum
+0000000000025551 T SetRomType2232
+00000000000276b3 T SetRomType2232H
+0000000000020367 T SetRomType232
+0000000000023b5e T SetRomType232H
+0000000000021c99 T SetRomType232R
+000000000002998c T SetRomType4232H
+000000000002f6ad T SetRomTypePD
+0000000000015543 T SetRts
+0000000000016895 T SetState
+000000000001ebc3 T StrCopyToDescStr
+000000000001e0cb T TEeDataConstr
+000000000001e183 T TEeDataConstrH
+000000000001e126 T TEeDataConstrI
+000000000001e33a T TFtE2DataConstr
+000000000001e383 T TFtE2DataConstrH
+00000000000242fb T TFtEE2232Constr
+0000000000024346 T TFtEE2232ConstrH
+0000000000025d14 T TFtEE2232HConstr
+0000000000025d5f T TFtEE2232HConstrH
+000000000001f364 T TFtEE232Constr
+000000000001f3a1 T TFtEE232ConstrH
+0000000000021e99 T TFtEE232HConstr
+0000000000021ee4 T TFtEE232HConstrH
+0000000000020451 T TFtEE232RConstr
+000000000002048e T TFtEE232RConstrH
+0000000000027e76 T TFtEE4232HConstr
+0000000000027ec1 T TFtEE4232HConstrH
+000000000002ba1a T TFtEEPDConstr
+000000000002ba5b T TFtEEPDConstrH
+000000000002fa54 T TSerialNumberConstrCW
+00000000000170a8 T UpdateDeadmanTimeout
+0000000000016db9 T VendorCmdGet
+0000000000016b48 T VendorCmdSet
+000000000001ddf9 T Write
+000000000001e049 T WriteToFile
+000000000001de86 T WriteWord
+0000000000015a5f T Write_EE
+000000000002fd1c T __wrap_memcpy
+000000000002fa1f T _i64toa
+0000000000052ac0 B active_contexts_list
+0000000000052980 B active_contexts_lock
+000000000000ce2a T constructD2xx
+000000000000d272 T destroyD2xx
+0000000000030b42 T discovered_devs_append
+00000000000528e8 B dwNumberOfAttachedDevices
+000000000001e3d7 T fte2Read
+000000000002f93b T i64toa
+0000000000032874 T libusb_alloc_streams
+000000000003748a T libusb_alloc_transfer
+0000000000032c93 T libusb_attach_kernel_driver
+000000000003b163 T libusb_bulk_transfer
+0000000000037b63 T libusb_cancel_transfer
+00000000000323db T libusb_claim_interface
+000000000003272c T libusb_clear_halt
+0000000000031ff1 T libusb_close
+000000000003ad31 T libusb_control_transfer
+0000000000032bc7 T libusb_detach_kernel_driver
+0000000000032a2b T libusb_dev_mem_alloc
+0000000000032aa4 T libusb_dev_mem_free
+0000000000034005 T libusb_error_name
+0000000000038265 T libusb_event_handler_active
+00000000000381dc T libusb_event_handling_ok
+000000000003384f T libusb_exit
+0000000000035eea T libusb_free_bos_descriptor
+000000000003572d T libusb_free_config_descriptor
+0000000000036261 T libusb_free_container_id_descriptor
+00000000000311c3 T libusb_free_device_list
+0000000000036ae6 T libusb_free_interface_association_descriptors
+00000000000363bd T libusb_free_platform_descriptor
+0000000000039845 T libusb_free_pollfds
+0000000000035905 T libusb_free_ss_endpoint_companion_descriptor
+000000000003614e T libusb_free_ss_usb_device_capability_descriptor
+0000000000032957 T libusb_free_streams
+0000000000037595 T libusb_free_transfer
+000000000003603b T libusb_free_usb_2_0_extension_descriptor
+000000000003545a T libusb_get_active_config_descriptor
+0000000000036a1c T libusb_get_active_interface_association_descriptors
+0000000000035cd3 T libusb_get_bos_descriptor
+0000000000031231 T libusb_get_bus_number
+0000000000035513 T libusb_get_config_descriptor
+0000000000035619 T libusb_get_config_descriptor_by_value
+00000000000321b2 T libusb_get_configuration
+000000000003616d T libusb_get_container_id_descriptor
+000000000003219c T libusb_get_device
+0000000000031382 T libusb_get_device_address
+00000000000353f8 T libusb_get_device_descriptor
+0000000000030fa8 T libusb_get_device_list
+0000000000031398 T libusb_get_device_speed
+0000000000036905 T libusb_get_interface_association_descriptors
+0000000000031775 T libusb_get_max_alt_packet_size
+00000000000316c8 T libusb_get_max_iso_packet_size
+0000000000031486 T libusb_get_max_packet_size
+0000000000039140 T libusb_get_next_timeout
+000000000003136c T libusb_get_parent
+0000000000036280 T libusb_get_platform_descriptor
+0000000000039721 T libusb_get_pollfds
+0000000000031247 T libusb_get_port_number
+000000000003125d T libusb_get_port_numbers
+0000000000031336 T libusb_get_port_path
+0000000000035761 T libusb_get_ss_endpoint_companion_descriptor
+000000000003605a T libusb_get_ss_usb_device_capability_descriptor
+00000000000363dc T libusb_get_string_descriptor_ascii
+0000000000035f47 T libusb_get_usb_2_0_extension_descriptor
+0000000000034111 T libusb_get_version
+0000000000038fff T libusb_handle_events
+0000000000039039 T libusb_handle_events_completed
+0000000000039076 T libusb_handle_events_locked
+0000000000038fd1 T libusb_handle_events_timeout
+0000000000038dfd T libusb_handle_events_timeout_completed
+0000000000033afd T libusb_has_capability
+000000000003a614 T libusb_hotplug_deregister_callback
+000000000003a76c T libusb_hotplug_get_user_data
+000000000003a34c T libusb_hotplug_register_callback
+0000000000033260 T libusb_init
+0000000000033288 T libusb_init_context
+00000000000382f3 T libusb_interrupt_event_handler
+000000000003b1b8 T libusb_interrupt_transfer
+0000000000032afb T libusb_kernel_driver_active
+000000000003839a T libusb_lock_event_waiters
+0000000000038120 T libusb_lock_events
+0000000000031b0a T libusb_open
+0000000000031cd7 T libusb_open_device_with_vid_pid
+0000000000039112 T libusb_pollfds_handle_timeouts
+000000000003182c T libusb_ref_device
+0000000000032504 T libusb_release_interface
+00000000000327cc T libusb_reset_device
+0000000000032d5f T libusb_set_auto_detach_kernel_driver
+0000000000032357 T libusb_set_configuration
+0000000000032d99 T libusb_set_debug
+0000000000032603 T libusb_set_interface_alt_setting
+0000000000032e1d T libusb_set_log_cb
+0000000000032e4d T libusb_set_option
+0000000000039407 T libusb_set_pollfd_notifiers
+000000000003a859 T libusb_setlocale
+000000000003a98b T libusb_strerror
+0000000000037947 T libusb_submit_transfer
+0000000000037cf1 T libusb_transfer_get_stream_id
+0000000000037cc9 T libusb_transfer_set_stream_id
+0000000000038067 T libusb_try_lock_events
+00000000000383cf T libusb_unlock_event_waiters
+0000000000038163 T libusb_unlock_events
+0000000000031881 T libusb_unref_device
+0000000000038404 T libusb_wait_for_event
+0000000000031991 T libusb_wrap_sys_device
+000000000003d86b T linux_device_disconnected
+000000000003d621 T linux_enumerate_device
+000000000003c310 T linux_get_device_address
+000000000003d7d3 T linux_hotplug_enumerate
+0000000000052a80 B linux_hotplug_lock
+00000000000429cf T linux_netlink_hotplug_poll
+0000000000041da9 T linux_netlink_start_event_monitor
+000000000004203c T linux_netlink_stop_event_monitor
+00000000000528e0 B pgAttachedList
+0000000000018309 T processor_thread
+0000000000017eea T reader_thread
+000000000002f8f2 T strupr
+00000000000394b2 T usbi_add_event_source
+0000000000030c63 T usbi_alloc_device
+000000000003031d T usbi_alloc_event_data
+0000000000051840 D usbi_backend
+00000000000302c4 T usbi_clear_event
+000000000002fd90 T usbi_cond_init
+000000000002fdd7 T usbi_cond_timedwait
+0000000000030d14 T usbi_connect_device
+000000000002ff52 T usbi_create_event
+0000000000052ad0 B usbi_default_context
+00000000000301d2 T usbi_destroy_event
+0000000000030db7 T usbi_disconnect_device
+0000000000052ad8 B usbi_fallback_context
+0000000000030f0f T usbi_get_device_by_session_id
+000000000002fe88 T usbi_get_tid
+0000000000039864 T usbi_handle_disconnect
+0000000000037efe T usbi_handle_transfer_cancellation
+0000000000037d12 T usbi_handle_transfer_completion
+0000000000039cf7 T usbi_hotplug_exit
+0000000000039c7b T usbi_hotplug_init
+000000000003a00d T usbi_hotplug_notification
+000000000003a125 T usbi_hotplug_process
+00000000000372cc T usbi_io_exit
+00000000000370a4 T usbi_io_init
+0000000000033f4c T usbi_log
+00000000000395b9 T usbi_remove_event_source
+0000000000030e43 T usbi_sanitize_device
+0000000000030262 T usbi_signal_event
+0000000000037fb3 T usbi_signal_transfer_completion
+0000000000030487 T usbi_wait_for_events
+000000000001060f T write_thread
+	linux-vdso.so.1 (0x00007ffe055cf000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x0000719740600000)
+	libc.so.6 => /lib64/libc.so.6 (0x0000719740200000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000719740a00000)
+GLIBC maximum required: (2, 17) (Rocky 8 baseline (2, 28))
+GLIBCXX maximum required: None (Rocky 8 baseline (3, 4, 25))
+CXXABI maximum required: None (Rocky 8 baseline (1, 3, 11))
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN:$ORIGIN/../../third_party/d2xx/lib]
+PASS: 18 mandatory C API exports
+PASS: all public header functions exported
+PASS: x86-64 ELF, dependencies resolved, symbol versions within Rocky 8 baseline, origin RUNPATH
